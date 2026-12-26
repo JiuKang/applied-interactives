@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星灯邮局 · 九封夜信</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--text:#f3ede2;--muted:#abbdc9;--night:#0a1728;--green:#9dedcf;--gold:#ffce70;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{color:var(--text);background:radial-gradient(ellipse farthest-side at 28% 38%,#21344e 0,#102039 50%,#091529 100%);min-height:100svh;margin:0;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;border:1px solid #52667a;border-radius:8px;min-height:43px;background:#1b3046;padding:8px 15px;cursor:pointer}button:hover:not(:disabled){background:#304b65}button:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button:disabled{opacity:.43;cursor:default}
+main{width:min(1120px,94vw);margin:auto;padding:18px 0 29px}.row,.cluster,header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.row,header{justify-content:space-between}header{border-bottom:1px solid #496075;padding-bottom:14px}
+.stamp{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.1em}.stamp svg{width:40px;height:36px;color:var(--green)}.stamp .mono{letter-spacing:.15em;font-weight:500;font-size:11px;color:var(--muted)}
+.mono,output{font:13px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+header div:last-child{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(288px,1fr);gap:clamp(18px,4vw,70px);align-items:center;padding:19px 0}
+.board{position:relative;margin:0;min-width:0}canvas{display:block;aspect-ratio:9/8;width:100%;touch-action:manipulation;cursor:crosshair;border-radius:14px}
+figcaption{display:flex;justify-content:center;gap:20px;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap}figcaption span{display:flex;gap:7px;align-items:center}figcaption i{background:var(--green);width:16px;height:4px;display:inline-block;transform:rotate(-45deg);border-radius:5px}figcaption span:nth-child(2) i{background:none;height:11px;width:11px;border:2px solid var(--gold);border-radius:1px}figcaption span:nth-child(3) i{background:#766b95;transform:rotate(40deg);width:12px;height:12px;border-radius:3px}
+section{min-width:0}h1{font:700 clamp(30px,3.1vw,45px)/1.2 "Songti SC","STSong",serif;margin:10px 0 12px;letter-spacing:.025em}p{margin:6px 0;color:var(--muted)}.kicker{color:var(--green);font:13px var(--mono);letter-spacing:.1em}.brief{min-height:50px;margin-bottom:19px;color:#c2d3dc;max-width:31em}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0 14px;border-block:1px solid #455c71;gap:12px}.readouts div{display:grid;gap:5px}.readouts span{color:var(--muted);font-size:12px}
+.readouts b{font:500 24px var(--mono);white-space:nowrap}.readouts div:first-child b{color:var(--gold)}
+.msg{font-size:14px;line-height:1.6;margin:15px 0;min-height:45px;color:#d3e2e7}
+.msg.good{color:var(--green);font-weight:bold}#controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#controls button{padding:7px 4px;font-size:14px}
+#advance{background:var(--gold);color:#182437;display:block;width:100%;margin-top:11px;border:none;font-weight:bold}
+#advance[hidden]{display:none}#advance:hover{background:#ffe2a4}
+.levels{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:12px 0 8px}.levels button{font:14px var(--mono);border-radius:7px;min-height:39px;padding:6px 0;background:none;position:relative}.levels button[aria-current=step]{border-color:var(--green);background:var(--green);color:#102539;font-weight:650}.levels button.done:after{content:"";display:block;width:5px;height:5px;background:currentColor;border-radius:50%;position:absolute;bottom:4px;left:calc(50% - 2.5px)}.levels .done{color:var(--green)}
+.lower{margin-top:20px;color:var(--muted);font-size:13px}.lower strong{color:var(--text);font-weight:550}details{border-top:1px solid #455c71;padding:15px 0 8px;font-size:13px;color:var(--muted)}summary{cursor:pointer;color:#cce0df;display:list-item}details p{max-width:58rem;margin:10px 0}
+footer{font:11px var(--mono);color:#a9bac2;letter-spacing:.1em;display:flex;justify-content:space-between;padding-top:10px;gap:10px;flex-wrap:wrap}
+#mirrorKeys{display:flex;gap:7px;flex-wrap:wrap;margin:14px 2px}#mirrorKeys button{font-size:13px;padding:5px 12px}
+@media(max-width:810px){main{max-width:594px;padding-top:12px}.layout{display:flex;flex-direction:column;gap:14px}.board{width:100%;max-width:520px}section{width:96%}.stamp .mono{display:none}header{padding:0 7px 9px}.kicker{font-size:12px}h1{margin:6px 0;font-size:28px}.brief{min-height:0;margin:3px 0 11px;font-size:14px}.readouts{padding:10px 0}.readouts div{gap:3px}.readouts b{font-size:21px}.msg{margin:10px 0;min-height:0}.lower{margin-top:14px}.levels{margin:8px 0 2px}.levels button{min-height:36px}figcaption{gap:12px;font-size:12px}.stamp svg{width:30px}.stamp{gap:7px}.layout{padding:4px 0 15px}details{padding-top:10px}header div:last-child{font-size:12px}}
+</style>
+<main>
+<header><div class="stamp"><svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h27v21H3z M3 10l14 11L30 10 M3 30l10-11m17 11L20 19 M35 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>星灯邮局 <span class="mono">NIGHT MAIL</span></div><div>已送达　<output id="count">0 / 9</output></div></header>
+<div class="layout">
+<figure class="board">
+<canvas id="panel" width="900" height="800" tabindex="0" aria-label="七乘七光路棋盘。点击镜片翻转，键盘用方向键选择、空格旋转，也可展开下方文字操作。"></canvas>
+<figcaption><span><i></i>可旋转镜片</span><span><i></i>必经邮戳</span><span><i></i>挡光礁石</span></figcaption>
+</figure>
+<section aria-label="关卡信息">
+<div class="kicker" id="idx"></div><h1 id="title"></h1>
+<p class="brief" id="brief"></p>
+<div class="readouts">
+<div><span>转动次数</span><b id="moves">0</b></div>
+<div><span>最少步数</span><b id="par"></b></div>
+<div><span>已盖邮戳</span><b id="stamps"></b></div>
+</div>
+<p id="status" class="msg" role="status"></p>
+<div id="controls"><button id="undo">↶ 撤销</button><button id="restart">重置本关</button><button id="tip">提示一步</button></div>
+<button hidden id="advance">下一封信 →</button>
+<div class="lower"><div class="row"><strong>九封夜信</strong><span id="best">可任选关卡</span></div><div id="levels" class="levels" aria-label="选择关卡"></div></div>
+</section></div>
+<details><summary>玩法、快捷键与文字操作</summary>
+<p>每次点击一枚青绿色镜片会翻转它的方向。让左边的星光依次反射，照亮沿途全部菱形邮戳并从右边信封处离开。邮戳可按任意顺序收集，同一条光路收齐才算。遇到礁石或从其他位置离开就需要调整。选关不会清除已完成关卡的最佳步数。</p>
+<p>棋盘获得焦点后用方向键移动，空格或回车翻转，Z 撤销，R 重开，H 获取一个仍需调整的镜片位置。也能直接点下面的坐标按钮。字母从左到右，数字从上到下。</p>
+<p id="positions"></p><div id="mirrorKeys"></div>
+</details>
+<footer><span>STARLIGHT POST　/　VOL. 01</span><span>本机记录　·　离线单人解谜</span></footer>
+</main>
+<script id="mapdata" type="application/json">[{"source":2,"exit":5,"mirrors":[[2,2],[2,5]],"initial":1,"stations":[],"rocks":[],"par":1},{"source":4,"exit":1,"mirrors":[[4,4],[4,1],[2,2]],"initial":3,"stations":[[4,3]],"rocks":[],"par":2},{"source":1,"exit":3,"mirrors":[[5,1],[1,3],[6,4],[5,6],[1,6]],"initial":9,"stations":[[4,6]],"rocks":[[3,2]],"par":2},{"source":2,"exit":5,"mirrors":[[1,2],[2,5],[4,4],[1,4],[2,4],[0,1]],"initial":8,"stations":[[3,5],[5,5]],"rocks":[[2,2],[5,4]],"par":3},{"source":5,"exit":4,"mirrors":[[1,5],[2,4],[4,2],[1,2],[2,6],[1,1],[4,4]],"initial":73,"stations":[[1,3],[4,3]],"rocks":[[4,6],[5,0],[0,0]],"par":3},{"source":1,"exit":2,"mirrors":[[1,1],[5,2],[1,6],[6,4],[0,6],[4,6],[5,0],[4,0]],"initial":96,"stations":[[1,5],[4,2]],"rocks":[[5,6],[6,3],[3,4],[2,5]],"par":4},{"source":2,"exit":1,"mirrors":[[2,2],[4,1],[0,2],[3,1],[0,6],[4,5],[5,2],[3,5],[3,6]],"initial":160,"stations":[[0,4],[2,6],[4,2]],"rocks":[[5,3],[1,4],[0,1],[3,2],[6,4]],"par":4},{"source":1,"exit":4,"mirrors":[[5,1],[4,4],[6,5],[1,6],[4,5],[0,1],[0,0],[3,1],[4,1],[6,0]],"initial":38,"stations":[[2,0],[6,1],[5,5]],"rocks":[[0,6],[3,4],[1,2],[5,3],[5,2],[2,4]],"par":5},{"source":1,"exit":4,"mirrors":[[5,1],[1,4],[4,2],[0,5],[1,1],[5,2],[5,6],[4,4],[0,1],[4,5],[2,2]],"initial":542,"stations":[[0,4],[2,4],[4,1]],"rocks":[[4,6],[3,2],[4,0],[6,2],[5,5],[3,0],[2,0]],"par":6}]</script>
+<script>
+'use strict';
+const $=x=>document.getElementById(x), maps=JSON.parse($('mapdata').textContent);
+const names=['写给远方','北坡一站','折返山谷','二次投递','短暂停靠','雾中灯屋','三枚印章','沿岸航线','星港末班'];
+const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
+const key=(x,y)=>7*y+x,coord=(x,y)=>String.fromCharCode(65+x)+(y+1);
+function trace(m,bits){
+ let x=-1,y=m.source,d=0,reason='edge';
+ const path=[[-1,y]],hits=[],stamps=new Set(),seen=new Set(),mirrors=new Map(m.mirrors.map((q,j)=>[key(...q),j])),rocks=new Set(m.rocks.map(q=>key(...q))),marks=new Set(m.stations.map(q=>key(...q)));
+ for(let i=0;i<200;i++){
+  x+=dirs[d][0];y+=dirs[d][1];path.push([x,y]);
+  if(x<0||y<0||x>=7||y>=7){if(x===7&&y===m.exit)reason=stamps.size===marks.size?'sent':'stamp';break}
+  const k=key(x,y),a=4*k+d;
+  if(seen.has(a)){reason='loop';break}seen.add(a);
+  if(rocks.has(k)){reason='rock';break}
+  if(marks.has(k))stamps.add(k);
+  if(mirrors.has(k)){const j=mirrors.get(k);hits.push(j);d=(bits&(1<<j))?(5-d)%4:3-d}
+ }
+ return {path,hits,stamps,reason};
+}
+function nearest(m,bits){
+ const q=[bits],seen=new Set(q),first=new Map([[bits,-1]]);
+ for(let i=0;i<q.length;i++){
+  const a=q[i],r=trace(m,a);if(r.reason==='sent')return {first:first.get(a),solution:a};
+  for(const j of new Set(r.hits)){
+   const b=a^(1<<j);if(seen.has(b))continue;seen.add(b);q.push(b);first.set(b,i?first.get(a):j);
+  }
+ }
+ return null;
+}
+const cv=$('panel'),ctx=cv.getContext('2d'),pi=Math.PI;
+const keep='star-mail-best-v1';
+let best=Array(9).fill(0),persistent=true;
+try{let saved=JSON.parse(localStorage.getItem(keep)||'null');if(Array.isArray(saved)&&saved.length===9&&saved.every(n=>Number.isSafeInteger(n)&&n>=0&&n<100000))best=saved}catch(e){persistent=false}
+let level=0,m=maps[0],bits=m.initial,hist=[],beam,focus=[2,2],hint=-1,hover=-1,raf=0,elapsed=0,origin=0;
+const prefers=matchMedia('(prefers-reduced-motion: reduce)');
+const px=x=>150+x*100,py=y=>100+y*100;
+const line=(pts,color,w=2)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()};
+function box(x,y,w,h,r,fill,edge,width=1){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.stroke()}}
+function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*pi);ctx.fillStyle=color;ctx.fill()}
+function poly(points,c){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+function spark(x,y,r,c){poly([[x,y-r],[x+r*.25,y-r*.25],[x+r,y],[x+r*.25,y+r*.25],[x,y+r],[x-r*.25,y+r*.25],[x-r,y],[x-r*.25,y-r*.25]],c)}
+function tag(t,x,y,c,size=18){ctx.fillStyle=c;ctx.font='500 '+size+'px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+function render(ms){
+ const unit=Math.min(2,Math.max(1,window.devicePixelRatio||1)),width=Math.max(450,Math.round(cv.clientWidth*unit/9)*9);
+ if(cv.width!==width){cv.width=width;cv.height=width*8/9}
+ ctx.setTransform(cv.width/900,0,0,cv.width/900,0,0);ctx.clearRect(0,0,900,800);ctx.lineJoin=ctx.lineCap='round';
+ for(let i=0;i<82;i++){let x=(137*i+15)%898,y=(397*i+3)%798;if((x<92||x>810||y<36||y>765)&&Math.abs(y-py(m.source))>40&&Math.abs(y-py(m.exit))>40)spark(x,y,2+i%5,'#7190ad88')}
+ box(92,42,716,716,32,'#0b192c','#455d77',2);
+ for(let i=0;i<7;i++){tag('ABCDEFG'[i],px(i),20,'#a5b6c8');tag(String(i+1),824,py(i),'#94a9bf',17)}
+ for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+  const a=px(x),b=py(y);box(a-47,b-47,94,94,13,(x+y)%2?'#12263a':'#14293e');
+  circle(a,b,2.4,'#385067')
+ }
+ for(const [x,y]of m.rocks){let a=px(x),b=py(y);poly([[a-34,b-6],[a-14,b-31],[a+17,b-28],[a+34,b-4],[a+18,b+27],[a-12,b+33],[a-31,b+15]],'#635e7a');poly([[a-34,b-6],[a-14,b-31],[a+17,b-28],[a+4,b],[a-8,b+8]],'#8f87a1');poly([[a+4,b],[a+34,b-4],[a+18,b+27],[a-12,b+33]],'#534b68');circle(a-9,b-11,5,'#615b76')}
+ const route=beam.path.map(([x,y])=>[px(x),py(y)]);route[0][0]=50;const end=route[route.length-1];end[0]=Math.max(78,Math.min(end[0],beam.reason==='sent'||beam.reason==='stamp'?853:822));end[1]=Math.max(38,Math.min(end[1],762));
+ const winning=beam.reason==='sent',light=winning?'#afffc9':'#ffcd6c';
+ ctx.save();ctx.shadowBlur=13;ctx.shadowColor=light;line(route,light+'38',15);line(route,light,5);ctx.restore();
+ const total=route.length-1;
+ if(!prefers.matches&&ms<2700){let z=(ms/210)%total,j=Math.floor(z),u=z-j;const [x,y]=route[j],[X,Y]=route[j+1];circle(x+u*(X-x),y+u*(Y-y),7,'#fff9da')}
+ if(beam.reason==='edge'||beam.reason==='rock'){circle(...end,8,'#fb9177');circle(...end,3,'#401b20')}
+ for(const [x,y]of m.stations){let a=px(x),b=py(y),on=beam.stamps.has(key(x,y));ctx.save();ctx.translate(a,b);ctx.rotate(pi/4);box(-19,-19,38,38,5,on?'#ffcf6e':'#243950','#ffcf6e',3);ctx.restore();spark(a,b,14,on?'#674312':'#ffd584')}
+ m.mirrors.forEach(([x,y],i)=>{
+  let a=px(x),b=py(y),alt=(bits>>i)&1,glow=hint===i,hit=beam.hits.includes(i);
+  box(a-41,b-41,82,82,18,glow?'#685838':hover===i?'#225462':'#123845',glow?'#ffe298':hit?'#6bc8b1':'#386074',glow?4:2);
+  ctx.save();ctx.translate(a,b);ctx.rotate(alt?pi/4:-pi/4);
+  box(-43,-8,86,16,6,'#579a9c');box(-43,-9,86,10,5,'#b6f5dd');line([[-34,-5],[30,-5]],'#f3fff3',2);circle(0,3,5,'#438286');ctx.restore();
+  if(glow){tag('!',a+29,b-26,'#ffe598',21)}
+ });
+ if(document.activeElement===cv){let[x,y]=focus;ctx.save();ctx.setLineDash([5,5]);box(px(x)-45,py(y)-45,90,90,16,'#0000','#fff9d6',3);ctx.restore()}
+ const a=py(m.source),b=py(m.exit);
+ circle(46,a,33,'#3e3935');circle(46,a,24,'#ffb24f');spark(46,a,19,'#fff2ce');
+ box(834,b-20,56,40,6,winning?'#bffada':'#223c4e',winning?'#c1f8dc':'#e7e6ce',3);
+ line([[837,b-15],[862,b+3],[887,b-15]],winning?'#183348':'#f4e8c6',3);
+ if(winning){for(let j=0;j<16;j++){let f=2*pi*j/16,r=41+(j%3)*6+Math.min(ms/12,15);spark(859+Math.cos(f)*r,b+Math.sin(f)*r,5+j%4,'#fddb91')}}
+}
+function animate(){
+ cancelAnimationFrame(raf);origin=performance.now();render(0);
+ if(!prefers.matches&&!document.hidden)raf=requestAnimationFrame(function loop(t){elapsed=t-origin;render(elapsed);if(elapsed<2700&&!prefers.matches&&!document.hidden)raf=requestAnimationFrame(loop)});
+}
+function refresh(){
+ beam=trace(m,bits);const won=beam.reason==='sent';const count=hist.length;
+ if(won&&(!best[level]||count<best[level])){best[level]=count;try{localStorage.setItem(keep,JSON.stringify(best))}catch(e){persistent=false}}
+ $('idx').textContent='LETTER '+String(level+1).padStart(2,'0')+' / 09';
+ $('title').textContent=names[level];
+ $('brief').textContent=level===0?'轻触镜片，把左边的星光送到右侧信封。试着翻转下方那一枚。':m.stations.length?'星光要经过全部 '+m.stations.length+' 枚邮戳，再抵达右边的信封。'+(m.rocks.length?'礁石会挡住光。':''):'翻转镜片把光送到信封。';
+ $('moves').textContent=count;$('par').textContent=m.par;$('stamps').textContent=beam.stamps.size+' / '+m.stations.length;
+ $('count').textContent=best.filter(Boolean).length+' / 9';$('best').textContent=best[level]?'本站最佳 '+best[level]+' 步':'可任选关卡';
+ const reasons={sent:'夜信送达！'+(count===m.par?'恰好用最少步数完成。':'这次用了 '+count+' 步，可再试更短路线。'),rock:'光撞上了礁石。试试更早转向。',edge:'星光离开了棋盘，尚未抵达信封。',stamp:'信封已亮，还要让光路盖齐邮戳。',loop:'光路绕成了圈，请调整路径。'};
+ $('status').textContent=hint>=0?'先转动 '+coord(...m.mirrors[hint])+' 的镜片。已在棋盘上标黄。':reasons[beam.reason];$('status').className='msg'+(won?' good':'');
+ $('undo').disabled=!count;$('tip').disabled=won;$('advance').hidden=!won;$('advance').textContent=level===8?(best.every(Boolean)?'九封信全部送达 · 回到起点':'继续未完成的信件 →'):'下一封信 →';
+ Array.from($('levels').children).forEach((b,i)=>{b.className=best[i]?'done':'';b.setAttribute('aria-current',i===level?'step':'false');b.setAttribute('aria-label','第 '+(i+1)+' 关 '+names[i]+(best[i]?' 已完成':''))});
+ const namesOf=arr=>arr.map(p=>coord(...p)).join('、')||'无';
+ $('positions').textContent='光源在第 '+(m.source+1)+' 行左侧，信封在第 '+(m.exit+1)+' 行右侧。邮戳 '+namesOf(m.stations)+'。礁石 '+namesOf(m.rocks)+'。当前路径 '+beam.path.slice(1,-1).map(p=>coord(...p)).join(' → ')+'。'+(persistent?'':'记录只在本次打开期间保留。');
+ const old=document.activeElement?.dataset?.mirror;
+ $('mirrorKeys').innerHTML=m.mirrors.map((q,i)=>'<button data-mirror="'+i+'">'+coord(...q)+' '+((bits>>i)&1?'左上至右下':'左下至右上')+'</button>').join('');
+ if(old!==undefined)$('mirrorKeys').children[+old]?.focus({preventScroll:true});
+ animate()
+}
+function load(i){level=i;m=maps[i];bits=m.initial;hist=[];focus=[...m.mirrors[0]];hover=hint=-1;refresh()}
+function flip(i){if(i<0||i>=m.mirrors.length||beam.reason==='sent')return;hist.push(bits);bits^=1<<i;focus=[...m.mirrors[i]];hint=-1;refresh()}
+function undo(){if(!hist.length)return;bits=hist.pop();hint=-1;refresh()}
+function hintOne(){if(beam.reason==='sent')return;const answer=nearest(m,bits);if(answer){hint=answer.first;focus=[...m.mirrors[hint]];refresh()}}
+function hit(e){
+ const b=cv.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)/b.width*900-100)/100),y=Math.floor(((e.clientY-b.top)/b.height*800-50)/100);
+ return m.mirrors.findIndex(([xx,yy])=>xx===x&&yy===y)
+}
+cv.onclick=e=>flip(hit(e));cv.onpointermove=e=>{let i=hit(e);if(i!==hover){hover=i;cv.style.cursor=i<0?'default':'pointer';render(2800)}};
+cv.onpointerleave=()=>{hover=-1;render(2800)};cv.onfocus=cv.onblur=()=>render(2800);
+cv.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ const i=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);
+ if(i>=0){e.preventDefault();focus=focus.map((v,k)=>Math.min(6,Math.max(0,v+dirs[i][k])));render(2800)}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)flip(m.mirrors.findIndex(([x,y])=>x===focus[0]&&y===focus[1]))}
+ else if(e.key.toLowerCase()==='z')undo();else if(e.key.toLowerCase()==='r')load(level);else if(e.key.toLowerCase()==='h')hintOne();
+};
+$('levels').innerHTML=names.map((n,i)=>'<button data-level="'+i+'">'+(i+1)+'</button>').join('');
+$('levels').onclick=e=>{if(e.target.dataset.level!==undefined)load(+e.target.dataset.level)};
+$('mirrorKeys').onclick=e=>{if(e.target.dataset.mirror!==undefined)flip(+e.target.dataset.mirror)};
+$('advance').onclick=()=>load(level<8?level+1:Math.max(0,best.findIndex(v=>!v)));
+$('tip').onclick=hintOne;$('undo').onclick=undo;$('restart').onclick=()=>load(level);
+new ResizeObserver(()=>render(2800)).observe(cv);prefers.addEventListener('change',()=>render(2800));
+load(0);
+</script></html>
