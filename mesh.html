@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>啮合台 · 外啮合直齿轮</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f2ec;--ink:#183533;--rust:#ae3a14;--rule:#b8c1b6;--ash:#536965;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1380px;margin:0 auto;padding:24px 4vw 48px}
+header,.row,.actions,.presets,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:3px solid var(--ink);padding:13px 0;font-weight:650}
+.brand{display:flex;gap:10px;align-items:center;letter-spacing:.08em;font:700 13px var(--mono)}
+.brand svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:2}
+.meta,.caption{font:12px/1.55 var(--mono);color:var(--ash)}
+h1{font:700 clamp(29px,3.35vw,51px)/1.22 "Songti SC","STSong",serif;letter-spacing:-.035em;margin:10px 0 14px}
+h1 small{font:500 14px/1.2 var(--mono);letter-spacing:0;display:inline-block;color:var(--ash);margin-left:12px}
+button,select{color:inherit;font:inherit;background:transparent;cursor:pointer;border:1px solid var(--rule);border-radius:4px;padding:8px 13px;min-height:39px}
+button:hover,select:hover{background:#e4e8df;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b84a17;outline-offset:3px}
+button.main{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
+button.main:hover{background:#305753}
+button[aria-pressed=true]{background:#e1e9dd;border-color:#477567}
+.presets{gap:6px}
+.presets button{font-size:13px;padding:6px 12px;min-height:35px}
+.top{margin:4px 0 13px}
+.grid{border-block:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 302px}
+.visual{min-width:0;display:flex;flex-direction:column;padding-right:22px}
+.instrument{position:relative;flex:1;display:flex;align-items:center;min-height:0;isolation:isolate;background-image:radial-gradient(#37504227 .76px,transparent .8px);background-size:16px 16px;background-position:center}
+.drawing{width:100%;display:block;overflow:visible;margin:35px 0 21px;aspect-ratio:810/430;min-height:240px}
+.legend{position:absolute;inset:13px 0 auto 0;font:12px var(--mono);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.legend span{display:flex;gap:7px;align-items:center;background:var(--paper)}
+i{width:9px;height:9px;border-radius:50%;background:var(--ink);display:inline-block}
+.hot i{background:var(--rust)}.hot{color:var(--rust)}
+#contactStatus{position:absolute;left:0;bottom:12px;font:12px var(--mono);letter-spacing:.025em}
+.controls{border-left:1px solid var(--rule);padding:20px 0 12px 23px}
+h2{margin:0;font-size:16px;font-weight:680}
+.tiny{font-size:12px;color:var(--ash)}
+.field{display:block;padding-top:14px;font-size:14px;cursor:pointer}
+output,.value,.meter{font-family:var(--mono);font-variant-numeric:tabular-nums}
+output{font-size:15px;font-weight:650}
+output small,.value small{font:12px var(--mono);color:var(--ash)}
+input[type=range]{margin:4px 0;width:100%;display:block;height:18px;accent-color:var(--ink);cursor:pointer}
+#driver{accent-color:var(--rust)}
+.options{margin:15px 0 5px;border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.options label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input[type=checkbox]{margin:0;accent-color:var(--ink);width:17px;height:17px}
+.actions{gap:8px;font-size:13px;border-top:1px solid var(--rule);padding:13px 0}
+.actions div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.actions button,.actions select{padding:7px 11px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--rule)}
+.measure{padding:18px 10px 18px 0;min-width:0}
+.measure+.measure{border-left:1px solid var(--rule);padding-left:20px}
+.value{font-size:clamp(21px,2.25vw,31px);font-weight:550;letter-spacing:-.06em;line-height:1.7;white-space:nowrap}
+.value small{letter-spacing:0;font-size:11px}
+.measure label{display:block;font-size:13px;color:var(--ash)}
+#summary{font-size:14px;max-width:68ch}
+summary{cursor:pointer;padding:8px 0;font-weight:650}
+details{font-size:14px;max-width:85ch;color:var(--ash)}
+details p{margin:8px 0}
+.rule{border:0;border-bottom:1px solid var(--rule);height:0}
+.formula{font:13px/1.8 var(--mono);overflow-wrap:anywhere}
+#export,#reset{font-size:13px}
+#reset{min-height:33px;padding:5px 11px}
+.report{padding-top:10px}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr) 254px}.visual{padding-right:14px}.controls{padding-left:15px}.measure+.measure{padding-left:12px}.actions{gap:6px}.legend{font-size:11px}.actions button,.actions select{padding:6px 9px}}
+@media(max-width:760px){main{padding:14px 4vw 34px}.grid{grid-template-columns:1fr}.controls{border-left:0;border-top:1px solid var(--rule);padding:15px 0 10px}.visual{padding-right:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.bar{grid-template-columns:repeat(3,minmax(0,1fr))}.measure{padding:10px 3px 8px 0}.measure:nth-child(4){border-left:0;padding-left:0}.measure+.measure{border-color:transparent}.measure:nth-child(4),.measure:nth-child(5){border-top:1px solid var(--rule)}.measure label{font-size:12px}.meta{display:none}.drawing{min-height:0;margin:42px 0 34px}.actions{justify-content:start}.field{font-size:13px}.field .row{gap:4px}.value{font-size:22px}.top{gap:1px}h1 small{font-size:12px;margin-left:6px}.options{gap:17px}output{font-size:13px}.report{gap:2px}.legend span:nth-child(2){display:none}.presets button{padding:5px 10px}.actions button.main{min-width:84px}}
+@media(max-width:420px){.fields{gap:0 14px}.field .row{align-items:start;flex-direction:column;gap:2px}.measure+.measure{padding-left:4px}.measure:nth-child(4){padding-left:0}.value{font-size:19px}.value small{font-size:10px}h1 small{display:none}.actions div{gap:4px}.actions button,.actions select{padding:6px 9px;min-height:40px}.actions{padding:10px 0}.options{gap:9px}.options label{font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="17" r="9"/><circle cx="25" cy="13" r="4.6"/><path d="M12 3v28M1 17h22M24 2v5M24 19v5"/></svg>MECHANISM NOTES</div><div class="meta">01 &nbsp; / &nbsp; SPUR PAIR &nbsp; · &nbsp; 20°</div><button id="export">导出参数 CSV ↓</button></header>
+<div class="row top"><h1>直齿轮啮合台<small>外啮合 · 零变位</small></h1><div class="presets" aria-label="示例工况"><button data-set="0" aria-pressed="true">减速 2∶1</button><button data-set="1" aria-pressed="false">等速反向</button><button data-set="2" aria-pressed="false">增速 1∶3</button></div></div>
+<div class="grid">
+<section class="visual" aria-label="运动与啮合示意">
+<div class="instrument">
+<div class="legend"><span class="hot"><i></i><b id="leftLegend">A 输入</b></span><span>· 作用线上的实心点为接触位置 ·</span><span><i></i><b id="rightLegend">B 输出</b></span></div>
+<svg class="drawing" id="drawing" viewBox="0 0 810 430" role="img" aria-label="两只渐开线直齿轮按齿数反比转动，节圆相切">
+<defs>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(40)"><path d="M0 0V6" stroke="#325c52" opacity=".13" stroke-width="1"/></pattern>
+<marker id="dim" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#526963" d="M0 1L7 4L0 7Z"/></marker>
+</defs>
+<g id="gearArt"></g><g id="pitchArt"></g><g id="contactArt"></g><g id="dimensionArt"></g>
+</svg>
+<div id="contactStatus" aria-live="off"></div>
+</div>
+<div class="actions"><div><button class="main" id="play">暂停</button><button id="step" title="暂停并前进八分之一齿距">步进 ⅛ 齿</button><button id="reverse">反向</button></div><div><label for="scale">慢放</label><select id="scale"><option value="0.02">0.02×</option><option selected value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="1">1× 实速</option></select></div></div>
+</section>
+<section class="controls"><div class="row"><h2>传动参数</h2><button id="reset">恢复默认</button></div>
+<div class="fields" id="fields"></div>
+<div class="options"><label><input type="checkbox" checked id="pitch">分度圆</label><label><input type="checkbox" checked id="action">接触点</label><label><input type="checkbox" id="base">基圆</label></div>
+</section>
+</div>
+<section class="bar" aria-label="计算结果">
+<div class="measure"><label>传动比 |i|</label><div class="value" id="ratio"></div></div>
+<div class="measure"><label>输出转速</label><div class="value hot" id="outRpm"></div></div>
+<div class="measure"><label>输出转矩幅值</label><div class="value" id="outT"></div></div>
+<div class="measure"><label>中心距 a</label><div class="value" id="center"></div></div>
+<div class="measure"><label>端面重合度 εα</label><div class="value" id="epsilon"></div></div>
+</section>
+<div class="row report"><p id="summary" role="status"></p><span class="caption" id="pitchInfo"></span></div>
+<details><summary>计算假设与读图方法</summary>
+<p>视图以顺时针为正。A 和 B 共用模数，压力角固定 20°，标准中心距，忽略弹性、侧隙与惯性。节圆相切，基圆用于构造渐开线，齿顶高为 m，齿根高为 1.25m。基圆以下采用简化的径向过渡。黑点只示意一侧齿面上的几何接触，反向时沿同一作用线回放，不模拟换向冲击。</p>
+<p class="formula">i = z₂/z₁ · n₂ = −n₁/i · |T₂| = |T₁| i η · a = m(z₁+z₂)/2</p>
+<p class="formula">r = mz/2 · rᵦ = r cos α · rₐ = r + m · pᵦ = πm cos α</p>
+<p class="formula">εα = [√(rₐ₁²−rᵦ₁²) + √(rₐ₂²−rᵦ₂²) − a sin α] / pᵦ</p>
+<p>节距单位为毫米。虚线圆为分度圆，点线圆为基圆，细实线为作用线。步进每次移动八分之一基节。换模数会改变实际尺寸，视图自动缩放。慢放只影响演示速度。该模型用于运动教学，强度、寿命和制造公差需另行校核。</p>
+</details></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), PI=Math.PI, tau=2*PI, alpha=20*PI/180, c=Math.cos(alpha), sn=Math.sin(alpha);
+const fields=[
+ ['driver','输入齿数 z₁',18,54,1,'齿',0],['driven','输出齿数 z₂',18,80,1,'齿',0],
+ ['module','模数 m',1,4,.25,'mm',2],['rpm','输入转速幅值',0,120,1,'rpm',0],
+ ['torque','输入转矩幅值',.25,12,.25,'N·m',2],['eff','传动效率 η',70,100,1,'%',0]
+];
+const presets=[[24,48,2,60,3,96],[36,36,1.5,45,4,98],[54,18,2.5,30,6,93]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=!reduce.matches, sign=1, phase=0, drive, draw, anim=0, last=0;
+$('fields').innerHTML=fields.map(([k,title,min,max,step,u])=>'<label class="field" for="'+k+'"><span class="row"><span>'+title+'</span><output id="'+k+'Value" for="'+k+'"></output></span><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('');
+function calculate([z1,z2,m,rpm,t,eff],dir){
+ const gear=z=>{const r=m*z/2, rb=r*c, ra=r+m, rf=r-1.25*m;return {z,r,rb,ra,rf,travel:Math.sqrt(ra*ra-rb*rb)-r*sn}};
+ const A=gear(z1),B=gear(z2),pb=PI*m*c,ratio=z2/z1;
+ return {A,B,m,pb,ratio,a:A.r+B.r,n1:dir*rpm,n2:-dir*rpm/ratio,t1:t,t2:t*ratio*eff/100,eff,eps:(A.travel+B.travel)/pb,meshHz:rpm*z1/60};
+}
+function outline(g,s){
+ const {z,r,rb,ra,rf}=g,low=Math.max(rf,rb), half=PI/(2*z),inv=t=>Math.tan(t)-t;
+ const edge=rr=>half+inv(alpha)-inv(Math.acos(Math.min(1,rb/rr)));
+ const point=(rr,a)=>[(s*rr*Math.cos(a)).toFixed(3),(s*rr*Math.sin(a)).toFixed(3)].join(' ');
+ let d='';
+ for(let j=0;j<z;j++){
+  const a=tau*j/z,base=edge(low),tip=edge(ra), span=tau/z-2*base;
+  d+=(j?'L':'M')+point(rf,a-base);
+  for(let k=0;k<=11;k++){const v=low+(ra-low)*k/11;d+='L'+point(v,a-edge(v))}
+  for(let k=1;k<5;k++)d+='L'+point(ra,a-tip+2*tip*k/5);
+  for(let k=11;k>=0;k--){const v=low+(ra-low)*k/11;d+='L'+point(v,a+edge(v))}
+  d+='L'+point(rf,a+base);
+  for(let k=1;k<5;k++)d+='L'+point(rf,a+base+span*k/5);
+ }
+ return d+'Z';
+}
+function art(g,x,y,s,name,ink,fill){
+ const r=s*g.r,R=s*g.rf, hub=R*.255;
+ const wheel=Array.from({length:6},(_,j)=>'<circle cx="'+(R*.58)+'" r="'+(R*.165)+'" fill="#f4f2ec" stroke-width="1.3" transform="rotate('+(j*60+30)+')"/>').join('');
+ return '<g transform="translate('+x+' '+y+')" stroke="'+ink+'" fill="none"><g id="rot'+name+'"><path fill="'+fill+'" stroke-linejoin="round" stroke-width="1.55" d="'+outline(g,s)+'"/><circle r="'+R*.864+'" fill="url(#hatch)" stroke-width=".8"/>'+wheel+'<circle r="'+hub+'" fill="#f4f2ec" stroke-width="1.8"/><path d="M0 '+(-hub*.72)+'V'+(-hub)+' M'+hub+' 0H'+(r*.83)+'" stroke-width="1.7"/><circle cx="'+(r*.86)+'" r="3.5" fill="'+ink+'"/></g><path d="M-8 0H8M0 -8V8" stroke-width="1.3"/><circle r="2.25" fill="'+ink+'"/></g>';
+}
+function render(){
+ const {A,B,m,a,pb}=drive, s=Math.min(748/(a+A.ra+B.ra),176/Math.max(A.ra,B.ra)),left=(810-s*(a+A.ra+B.ra))/2,x=left+s*A.ra,b=x+s*a,y=192,p=x+s*A.r;
+ draw={s,x,b,y,p};
+ $('gearArt').innerHTML=art(A,x,y,s,'A','#a13916','#f2c8a9')+art(B,b,y,s,'B','#1f4742','#bcd1ca');
+ $('pitchArt').innerHTML=[[A,x],[B,b]].map(([g,px])=>'<circle class="ref" cx="'+px+'" cy="'+y+'" r="'+g.r*s+'" stroke-dasharray="8 5" stroke="#193531" stroke-width="1.3" fill="none"/><circle class="base" cx="'+px+'" cy="'+y+'" r="'+g.rb*s+'" fill="none" stroke="#193531" stroke-dasharray="2 3" stroke-width="1.4"/>').join('');
+ const ln=(t,u,color,w)=>'<line x1="'+(p+t*sn*s)+'" y1="'+(y+t*c*s)+'" x2="'+(p+u*sn*s)+'" y2="'+(y+u*c*s)+'" stroke="'+color+'" stroke-width="'+w+'"/>';
+ $('contactArt').innerHTML=ln(-B.travel-pb*.85,A.travel+pb*.85,'#142c2e',1)+ln(-B.travel,A.travel,'#17221c',3)+'<g id="dots" fill="#141f1d" stroke="white" stroke-width="1.8"><circle r="5"/><circle r="5"/><circle r="5"/></g>';
+ $('dimensionArt').innerHTML='<g stroke="#526963" stroke-width="1" fill="none"><path stroke-dasharray="4 5" d="M'+x+' '+(y+10)+'V415M'+b+' '+(y+10)+'V415"/><path marker-start="url(#dim)" marker-end="url(#dim)" d="M'+x+' 401H'+b+'"/></g><rect x="'+((x+b)/2-66)+'" y="388" width="132" height="26" fill="#f4f2ec"/><text x="'+(x+b)/2+'" y="407" fill="#183533" text-anchor="middle" font-size="17" font-family="monospace">'+a.toFixed(3)+' mm</text>';
+ guides();
+}
+function guides(){
+ for(const k of ['pitch','base']) document.querySelectorAll(k=='pitch'?'.ref':'.base').forEach(el=>el.style.display=$(k).checked?'':'none');
+ $('contactArt').style.display=$('action').checked?'':'none';paint()
+}
+function paint(){
+ const {A,B,pb}=drive,{s,y,p}=draw;
+ $('rotA').setAttribute('transform','rotate('+((phase-.25)*360/A.z)+')');
+ $('rotB').setAttribute('transform','rotate('+(180-(phase+.25)*360/B.z)+')');
+ const u=phase-Math.floor(phase);let n=0;
+ for(let k=-2;k<=2;k++){
+  const t=(u+k)*pb;
+  if(t< -B.travel-1e-8||t>A.travel+1e-8)continue;
+  const pt=$('dots').children[n++];pt.setAttribute('cx',p+t*sn*s);pt.setAttribute('cy',y+t*c*s);pt.style.display='';
+ }
+ for(let k=n;k<3;k++)$('dots').children[k].style.display='none';
+ const label=($('action').checked?n+' 对齿接触  ·  ':'')+'啮合频率 '+drive.meshHz.toFixed(2)+' Hz';
+ if($('contactStatus').textContent!==label)$('contactStatus').textContent=label;
+}
+const val=(x,dec,u='')=>x.toFixed(dec)+(u?' <small>'+u+'</small>':'');
+function refresh(resetPhase=false){
+ const inputs=fields.map(([key,,,,,u,dec])=>{const v=+$(key).value;$(key+'Value').innerHTML=val(v,dec,u);return v});
+ drive=calculate(inputs,sign); if(resetPhase)phase=0;
+ const {A,B,n1,n2,ratio,t2,eps,pb,a}=drive;
+ $('ratio').innerHTML=val(ratio,3);$('outRpm').innerHTML=val(n2,1,'rpm');$('outT').innerHTML=val(t2,2,'N·m');$('center').innerHTML=val(a,3,'mm');$('epsilon').innerHTML=val(eps,3);
+ $('leftLegend').textContent='A  /  '+A.z+' 齿  '+(n1===0?'静止':(n1>0?'↻':'↺')+' '+Math.abs(n1)+' rpm');
+ $('rightLegend').textContent='B  /  '+B.z+' 齿  '+(n2===0?'静止':(n2>0?'↻':'↺')+' '+Math.abs(n2).toFixed(1)+' rpm');
+ $('summary').textContent='输入每转一圈，输出反向旋转 '+(1/ratio).toFixed(3)+' 圈。'+(ratio===1?'两轮等速。':ratio>1?'输出减速，转矩随速比和效率变化。':'输出增速，转矩随之降低。');
+ $('pitchInfo').textContent='基节 '+pb.toFixed(3)+' mm　/　压力角 20°';
+ document.querySelectorAll('[data-set]').forEach((el,i)=>el.setAttribute('aria-pressed',String(presets[i].every((v,j)=>v===inputs[j]))));
+ render();schedule();
+}
+function tick(t){
+ anim=0;
+ if(!playing||document.hidden||!drive.n1)return;
+ if(last) phase+=Math.min(t-last,100)*drive.n1*drive.A.z*(+$('scale').value)/60000;
+ last=t;paint();anim=requestAnimationFrame(tick)
+}
+function schedule(){
+ cancelAnimationFrame(anim);last=0;$('play').textContent=playing?'Ⅱ 暂停':'▶ 运行';
+ if(playing&&drive.n1&&!document.hidden)anim=requestAnimationFrame(tick)
+}
+function preset(i){fields.forEach(([k],j)=>$(k).value=presets[i][j]);sign=1;refresh(true)}
+fields.forEach(([k],i)=>$(k).addEventListener('input',()=>refresh(i<2)));
+['pitch','base','action'].forEach(k=>$(k).addEventListener('change',guides));
+document.querySelectorAll('[data-set]').forEach((b,i)=>b.onclick=()=>preset(i));
+$('step').onclick=()=>{playing=false;schedule();phase+=sign/8;paint()};
+$('reverse').onclick=()=>{sign=-sign;refresh()};
+$('play').onclick=()=>{playing=!playing;schedule()};
+$('reset').onclick=()=>{$('pitch').checked=$('action').checked=true;$('base').checked=false;$('scale').value='0.1';playing=!reduce.matches;preset(0)};
+$('export').onclick=()=>{
+ const {A,B,m,n1,n2,t1,t2,ratio,eff,a,pb,eps,meshHz}=drive;
+ const csv=['driver_teeth,driven_teeth,module_mm,pressure_deg,input_rpm,output_rpm,input_Nm,output_Nm,ratio_abs,eff_pct,center_mm,base_pitch_mm,contact_ratio,mesh_Hz', [A.z,B.z,m,20,n1,n2,t1,t2,ratio,eff,a,pb,eps,meshHz].map(v=>+v.toFixed(8)).join(',')].join('\r\n')+'\r\n';
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='mesh-'+A.z+'-'+B.z+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+document.addEventListener('visibilitychange',schedule);reduce.addEventListener('change',e=>{if(e.matches){playing=false;schedule()}});
+preset(0);
+</script></html>
