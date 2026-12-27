@@ -1,0 +1,268 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>定价与销量差额 | 区域毛利复盘</title>
+<style>
+:root{font:15px/1.58 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--text:#20303e;--sub:#526578;--up:#096959;--down:#ac3926;--blue:#24497b;--rule:#dce2e7;--bg:#f5f6f7;color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}main{max-width:1270px;margin:auto;padding:27px 38px 36px}button,input,select{border:1px solid #b5c3ce;border-radius:5px;background:white;padding:7px 12px;font:inherit;font-size:14px;color:inherit;min-height:39px;max-width:100%}button,select{cursor:pointer}button{font-weight:540}button:hover,select:hover{border-color:var(--blue);background:#f0f5f9}button.main{background:var(--blue);color:#fff;border-color:var(--blue)}button.main:hover{background:#173762}button:disabled{color:#6d7984;cursor:default;border-color:#d5dce0;background:#eef1f4}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #cc722b;outline-offset:3px}h1{font-size:clamp(26px,2.9vw,36px);line-height:1.25;letter-spacing:-.03em;font-weight:650}h2{font-size:17px;font-weight:640;line-height:1.45}h3{font-size:15px}.sub{font-size:13px;color:var(--sub);line-height:1.65}header,.sel,.line,.tools,.legend,.action,.headline,.formrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}header{margin-bottom:20px}header p{margin-top:7px;color:var(--sub);font-size:14px}.tools{gap:7px}.sel{justify-content:flex-start;gap:15px;margin-bottom:17px}.sel label{display:flex;gap:9px;align-items:center;font-size:14px}.sel select{min-width:150px}.sel select#sku{min-width:220px}.sel .sub{margin-left:auto}.shell{background:#fff;border:1px solid #d4dde4;border-radius:9px;overflow:hidden}
+.headline{padding:17px 22px 18px;align-items:center;border-bottom:1px solid var(--rule);background:#fafcfd}.headline h2{font-size:19px}.headline p{margin-top:3px}.diff{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub)}.diff output{display:inline-block;color:var(--text);font:600 clamp(23px,3vw,36px)/1.2 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.02em}.up,.diff .up{color:var(--up)}.down,.diff .down{color:var(--down)}.whole{display:grid;grid-template-columns:1.8fr 1fr}.chart{padding:18px 21px 14px;min-width:0;border-right:1px solid var(--rule)}.legend{font-size:12px;color:var(--sub);justify-content:start;gap:16px}.legend i{display:inline-block;vertical-align:-1px;background:var(--bgk);width:11px;height:11px;margin-right:5px;border-radius:2px}#bridge{width:100%;display:block;height:278px;overflow:visible}
+#bridge text{font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}#bridge .tick{font-size:12px;fill:#556778}#bridge .ylabel{font-weight:600;fill:#273947}#bridge [role=button]{cursor:pointer}#bridge [role=button]:focus-visible{outline:none}#bridge [role=button]:focus-visible .mark,#bridge [role=button]:hover .mark{stroke:#131f32;stroke-width:2px}#bridge [role=button].choice .line{stroke:#273b61;stroke-width:3.2}
+#chartHint{font-size:13px;line-height:1.6;background:#f1f5f8;padding:9px 11px;color:#425874;min-height:42px}.side{padding:19px 22px;min-width:0}.side .sub{margin:4px 0 12px}.side h2{display:flex;align-items:center;gap:9px}.small{font-size:12px;color:#4a6577;font-weight:480}.side dl{margin:8px 0 13px}.side dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0}.side dt{font-size:14px;color:#475c6e}.side dd{font-size:17px;font-weight:560}.side dl>div:last-child{border-block:1px solid var(--rule);padding:9px 0;margin-top:7px}.balance{padding:9px 12px;background:#e6f3ee;color:#155a4a;font-size:13px;border-left:3px solid #267461}.balance.fail{background:#fff2ec;border-color:var(--down);color:#89351e}.band{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:15px}.band p{font-size:12px;color:var(--sub)}.band strong{display:block;font-size:17px;margin-top:3px}
+.bottom{margin-top:18px;display:grid;grid-template-columns:1.8fr 1fr;gap:18px;align-items:start}.block{padding:18px 19px;min-width:0}.block>.sub{margin:5px 0 12px}.scroll{overflow-x:auto}.table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;white-space:nowrap}.table th{font-weight:540;background:#f1f5f7;color:#485d6b;font-size:12px}.table th,.table td{padding:10px 7px;border-bottom:1px solid var(--rule)}.table th:first-child,.table td:first-child{text-align:left}.table .row:last-child td{border-bottom:0}.item{border:none;padding:0;background:none;text-align:left;min-height:27px;color:#254e76;font-size:13px;white-space:nowrap}.item[aria-expanded=true]{font-weight:650}.item:before{display:inline-block;content:"+";width:16px;text-align:center;margin-right:4px}.item[aria-expanded=true]:before{content:"−"}.table .detail td{text-align:left;white-space:normal;background:#f4f8fb;padding:12px}.steps{display:grid;gap:5px;font-size:13px;line-height:1.6;color:#3c5568}.steps strong{color:var(--blue);font-weight:600}.table .active{background:#edf4fc}.model select{width:100%;margin:3px 0 8px}.edit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;font-size:13px}.edit input{display:block;min-width:0;width:100%;text-align:right;padding:7px 6px;margin-top:5px}.action{gap:6px;margin-top:14px;justify-content:flex-start}.action button{font-size:13px;flex:1;padding-inline:7px}.ref{font-size:12px;background:#f0f3f5;color:#495f70;padding:9px;margin-top:13px}.explain{font-size:13px;line-height:1.65;color:#415972;padding-top:13px}.exception{color:var(--down);font-size:13px;margin-top:7px}.exception:empty{display:none}#notice{margin-top:10px;font-size:13px;color:#276255}#notice:empty{display:none}
+footer{display:flex;align-items:start;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 0 6px;color:var(--sub);font-size:13px}summary{font-weight:600;cursor:pointer}details{max-width:720px}details p{margin-top:8px;line-height:1.7}
+@media(max-width:1050px){main{padding:18px 21px}.whole,.bottom{grid-template-columns:minmax(0,1.35fr) minmax(304px,1fr)}.chart,.side,.block{padding:15px}.bottom{gap:14px}.sel{gap:11px}.legend{gap:10px}.headline{padding:16px}.table{font-size:13px}.table th,.table td{padding:8px 5px}#bridge{height:262px}}
+@media(max-width:875px){main{max-width:720px;padding:16px}.whole,.bottom{grid-template-columns:minmax(0,1fr)}.chart{border-right:0;border-bottom:1px solid var(--rule)}.side dl>div{padding:3px 0}.side .sub{margin:3px 0 6px}.side dl{margin:5px 0 10px}.side dd{font-size:16px}.headline h2{font-size:17px}.diff output{font-size:28px}.sel{display:grid;grid-template-columns:.85fr 1.25fr;gap:10px}.sel label{display:block}.sel select,.sel select#sku{min-width:0;display:block;width:100%;margin-top:4px;padding:7px 6px}.sel .sub{margin:0;grid-column:1/-1}header{margin-bottom:14px}.chart .line{gap:7px}.action button{font-size:14px}.bottom{margin-top:14px}.side{padding:15px 17px}.legend{font-size:12px}.table th,.table td{padding-inline:6px}}
+@media(max-width:520px){main{padding:14px 11px}.tools{width:100%}.tools button{flex:1;font-size:13px;padding:6px 8px}.headline{padding:13px}.diff{gap:9px}.chart,.side,.block{padding:13px}header p{font-size:13px}#bridge{height:238px}#bridge .tick{font-size:10px}.sel select{font-size:13px}.sel{grid-template-columns:.8fr 1.4fr}.band{gap:9px}.side dt,.side dd{font-size:14px}.edit label{font-size:12px}.item{font-size:13px}.table,.table tbody{display:block;width:100%}.table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.table .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);gap:7px;padding:10px 0}.table .row td{display:block;border:0;text-align:left;font-size:13px;padding:0;white-space:normal;overflow-wrap:anywhere}.table .row td:not(:first-child):before{display:block;content:attr(data-caption);font-size:11px;color:var(--sub)}.table .row td:first-child{grid-column:1/-1}.table .row .active{padding-left:5px}.table .detail{display:block}.table .detail td{display:block;padding:10px}.steps{font-size:12px}.action button{padding-inline:5px;font-size:13px}.legend{gap:8px}.action{gap:5px}.diff output{font-size:27px}}
+@media(max-width:360px){main{padding:12px 8px}.edit{gap:6px}.edit input{font-size:13px;padding:5px}.action button{font-size:12px}.legend{gap:6px;font-size:11px}.diff output{font-size:23px}.headline,.block,.chart,.side{padding:11px}.table .row{gap:3px}.table .row td{font-size:12px}.sel{grid-template-columns:90px minmax(0,1fr)}}
+@media(min-width:1051px){#bridge{height:350px}}
+@media(max-width:875px){#all{grid-column:1/-1;width:100%}}
+@media(max-width:360px){.sel{grid-template-columns:103px minmax(0,1fr)}}
+</style></head><body>
+<main>
+<header><div><h1>定价与销量差额</h1><p>区域毛利复盘　比较预算和实际，逐件核算销量、售价与单位成本的影响。</p></div>
+ <div class="tools"><button id="reset">还原原始数据</button><button id="export" class="main">导出当前明细</button></div>
+</header>
+<div class="sel">
+ <label>品类<select id="category" aria-label="筛选品类"></select></label>
+ <label>产品<select id="sku" aria-label="筛选产品"></select></label>
+ <button id="all">查看全部产品</button><span class="sub" id="sourceTag">合成样本</span>
+</div>
+<section class="shell">
+ <div class="headline">
+  <div><h2 id="title"></h2><p class="sub" id="subtitle"></p></div>
+  <div class="diff" aria-live="polite">毛利变化<output id="diff"></output></div>
+ </div>
+ <div class="whole">
+  <figure class="chart">
+   <div class="line"><h2>毛利差额桥图</h2><div class="legend"><span><i style="--bgk:#24497b"></i>毛利（元）</span><span><i style="--bgk:#13806e"></i>增加</span><span><i style="--bgk:#c65840"></i>减少</span></div></div>
+   <svg id="bridge" role="group" aria-label="毛利金额从预算、销量、售价、成本到实际，单位为元" xmlns="http://www.w3.org/2000/svg"></svg>
+   <figcaption id="chartHint" aria-live="polite"></figcaption>
+  </figure>
+  <aside class="side">
+   <h2>金额复核<span class="small">人民币元</span></h2>
+   <p class="sub">三项贡献逐产品计算后加总。</p>
+   <dl>
+    <div><dt>预算毛利</dt><dd id="budget"></dd></div>
+    <div><dt>销量影响</dt><dd id="quantity"></dd></div>
+    <div><dt>售价影响</dt><dd id="price"></dd></div>
+    <div><dt>成本影响</dt><dd id="cost"></dd></div>
+    <div><dt>实际毛利</dt><dd id="actual"></dd></div>
+   </dl>
+   <div id="balance" class="balance" role="status"></div>
+   <div class="band"><div><p>预算加权售价</p><strong id="p0"></strong></div><div><p>实际加权售价</p><strong id="p1"></strong></div></div>
+   <p class="explain" id="weighted"></p>
+  </aside>
+ </div>
+</section>
+<div class="bottom">
+ <section class="shell block">
+  <h2>逐产品核算</h2><p class="sub">金额单位为元。展开产品查看两期输入和每一项的算式。</p>
+  <div class="scroll" tabindex="0" aria-label="逐产品表格">
+   <table class="table"><thead><tr><th>产品</th><th>预算毛利</th><th>销量影响</th><th>售价影响</th><th>成本影响</th><th>实际毛利</th><th>差额</th></tr></thead><tbody id="body"></tbody></table>
+  </div>
+ </section>
+ <aside class="shell block model">
+  <h2>单品试算</h2>
+  <p class="sub">仅改选中产品的实际值。预算保持原样。</p>
+  <label class="small" for="editSku">试算产品</label><select id="editSku"></select>
+  <form id="edit" novalidate>
+   <div class="edit"><label>销量（件）<input id="qtyInput" type="number" step="1" min="0" max="9999" required></label><label>售价（元）<input id="pInput" type="number" step="0.01" min="0" max="9999.99" required></label><label>成本（元）<input id="cInput" type="number" step="0.01" min="0" max="9999.99" required></label></div>
+   <div class="action"><button type="submit" class="main">应用试算</button><button type="button" id="zero">销量置零</button><button type="button" id="recover">还原单品</button></div>
+  </form>
+  <p id="err" role="alert" class="exception"></p>
+  <p id="ref" class="ref"></p>
+  <p id="notice" role="status"></p>
+ </aside>
+</div>
+<footer><details><summary>计算约定与异常处理</summary>
+ <p>数量项按预算单位毛利计算。价格和成本项按实际销量计算。单位成本上升减少毛利。所有金额以整数分参与计算，只有显示时转换为元。加权售价用收入除以销量，销量为零时显示“无销量”。</p>
+ <p>换产品时沿用各单品试算值。“还原原始数据”清除全部试算并返回 A01。导出只包含当前筛选范围，列明每一行是否有试算。</p>
+ </details><span>虚构实验器材样本，仅在本机运行。</span></footer>
+</main>
+<script type="text/plain" id="csv">sku,category,product,budget_units,budget_price,budget_cost,actual_units,actual_price,actual_cost
+A01,采集附件,屏蔽测试线,100,12.00,7.00,120,11.00,6.50
+A02,采集附件,四芯转接座,40,22.00,12.00,45,23.00,12.80
+A03,采集附件,磁吸探头夹,22,18.00,9.00,0,18.00,9.00
+B01,装配耗材,导热贴片,65,9.90,5.80,80,9.70,5.55
+B02,装配耗材,铝制固定架,45,35.50,23.20,39,34.80,24.00
+B03,装配耗材,机箱密封条,0,6.25,4.10,55,6.50,4.00
+C01,校准工具,标准阻值板,15,115.50,74.00,18,112.00,70.25
+C02,校准工具,温度参考块,26,58.30,41.50,21,60.25,44.55
+C03,校准工具,电源校验线,0,24.00,18.00,0,25.00,17.50</script>
+<script id="model">
+'use strict';
+const Margins=(()=>{
+ const parseUnits=s=>{if(!/^\d{1,4}$/.test(s))throw Error('销量应为 0 至 9999 的整数。');return Number(s)};
+ function parseMoney(s){if(!/^\d{1,4}(?:\.\d{1,2})?$/.test(s))throw Error('单价和成本应为 0 至 9999.99 元，最多两位小数。');const [a,b='']=s.split('.');return Number(a)*100+Number(b.padEnd(2,'0'))}
+ function read(csv){
+  const lines=csv.trim().split(/\r?\n/);
+  if(lines.shift()!=='sku,category,product,budget_units,budget_price,budget_cost,actual_units,actual_price,actual_cost')throw Error('字段不符');
+  const seen=new Set();
+  return lines.map(line=>{
+   const cols=line.split(','),[sku,category,product,q,p,c,Q,P,C]=cols;
+   if(cols.length!==9||!sku||!category||!product||seen.has(sku))throw Error('产品缺失或重复');
+   seen.add(sku);
+   return Object.freeze({sku,category,product,q:parseUnits(q),p:parseMoney(p),c:parseMoney(c),Q:parseUnits(Q),P:parseMoney(P),C:parseMoney(C)});
+  });
+ }
+ function evaluate(x){
+  const {q,p,c,Q,P,C}=x;
+  if(![q,Q].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=9999)||![p,c,P,C].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=999999))throw Error('试算输入越界');
+  const budget=q*(p-c),actual=Q*(P-C),quantity=(Q-q)*(p-c),price=Q*(P-p),cost=Q*(c-C);
+  return {budget,quantity,price,cost,actual,diff:actual-budget,q,Q,revenue0:q*p,revenue1:Q*P};
+ }
+ function sum(xs){
+  if(!xs.length)throw Error('缺少明细');
+  const stats=xs.map(evaluate);
+  const obj={};for(const key of Object.keys(stats[0]))obj[key]=stats.reduce((s,t)=>s+t[key],0);
+  obj.check=obj.diff-(obj.quantity+obj.price+obj.cost);
+  obj.p0=obj.q?obj.revenue0/obj.q:null;obj.p1=obj.Q?obj.revenue1/obj.Q:null;
+  return obj;
+ }
+ function filter(xs,cat,sku){return xs.filter(x=>(cat==='*'||x.category===cat)&&(sku==='*'||x.sku===sku))}
+ return {read,evaluate,sum,filter,parseUnits,parseMoney};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),m=Margins,raw=m.read($('csv').textContent);
+const labels=['预算毛利','销量影响','售价影响','成本影响','实际毛利'],keys=['budget','quantity','price','cost','actual'];
+const svgNS='http://www.w3.org/2000/svg';
+const edits=new Map();let visible=[],result,expand=new Set(['A01']),chosen=1;
+const sign=x=>x<0?'−':x>0?'+':'';
+const number=(x,showSign=false,group=true)=>{
+ if(x===null)return '无销量';
+ const n=Math.round(Math.abs(x)+.0000001);
+ const a=String(Math.floor(n/100)),w=group?a.replace(/\B(?=(\d{3})+(?!\d))/g,','):a;
+ return (x<0?'−':showSign&&x>0?'+':'')+w+'.'+String(n%100).padStart(2,'0');
+};
+const value=x=>number(x,false,false), tone=x=>x>0?'up':x<0?'down':'';
+const option=(key,caption)=>new Option(caption,key);
+function allRows(){return raw.map(x=>({...x,...edits.get(x.sku)}))}
+function populateSku(key){
+ const select=$('sku');select.replaceChildren(option('*','全部产品'));
+ for(const r of m.filter(raw,$('category').value,'*'))select.add(option(r.sku,r.sku+'　'+r.product));
+ select.value=key;
+}
+function loadEditor(){
+ const row=visible.find(r=>r.sku===$('editSku').value);if(!row)return;
+ const base=raw.find(r=>r.sku===row.sku);
+ $('qtyInput').value=row.Q;$('pInput').value=value(row.P);$('cInput').value=value(row.C);
+ $('ref').textContent='原始实际值　'+base.Q+' 件，单价 '+value(base.P)+' 元，成本 '+value(base.C)+' 元。';$('err').textContent='';
+ $('recover').disabled=!edits.has(row.sku);
+}
+function describe(){
+ const s=result,p=labels[chosen],x=s[keys[chosen]];
+ const details=['按预算销量乘预算单位毛利。','用实际与预算的销量差乘预算单位毛利。','按实际销量，计算售价变动带来的毛利差额。','按实际销量，单位成本降低会增加毛利。','用实际销量乘实际单位毛利，并独立与预算比较。'];
+ $('chartHint').textContent=p+' '+number(x,chosen>0&&chosen<4)+' 元。'+details[chosen];
+ for(const el of document.querySelectorAll('.colKey'))el.classList.toggle('active',Number(el.dataset.k)===chosen);
+}
+function plot(){
+ const root=$('bridge');root.replaceChildren();
+ const w=Math.round(root.getBoundingClientRect().width),h=Math.round(root.getBoundingClientRect().height);
+ root.setAttribute('viewBox','0 0 '+w+' '+h);
+ const svg=(parent,type,props,txt)=>{const e=document.createElementNS(svgNS,type);for(const [k,v]of Object.entries(props))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;parent.append(e);return e};
+ const fit=(text,max,font)=>{if(text.getComputedTextLength()>max)text.style.fontSize=Math.max(8,font*(max/text.getComputedTextLength()))+'px'};
+ const s=result,levels=[s.budget,s.budget+s.quantity,s.budget+s.quantity+s.price,s.actual,s.actual];
+ const hi=Math.max(0,...levels),lo=Math.min(0,...levels),range=hi-lo||100;
+ const wide=w>485,large=range>9999999,left=wide?65:large?52:39,right=w-6,bottom=h-36,top=31;
+ const step=(right-left)/5,bw=Math.min(87,step*.62);
+ const Y=v=>top+(hi===lo?(100-v)/100:(hi-v)/range)*(bottom-top);
+ for(let i=0;i<=4;i++){
+  const v=lo+range*i/4,y=Y(v);
+  svg(root,'line',{x1:left,x2:right,y1:y,y2:y,stroke:'#d9e3e8'});
+  const tick=svg(root,'text',{x:left-6,y:y+4,class:'tick','text-anchor':'end'},+(v/100).toFixed(2));fit(tick,left-9,wide?12:10);
+ }
+ svg(root,'line',{x1:left,x2:right,y1:Y(0),y2:Y(0),stroke:'#708798','stroke-width':1.2});
+ for(let i=0;i<5;i++){
+  const x=left+(i+.5)*step,total=i===0||i===4,a=total?0:levels[i-1],b=levels[i],v=b-a,topEdge=Y(Math.max(a,b)),base=Y(Math.min(a,b));
+  const positive=v>0,fill=total?'#24497b':v<0?'#c65840':v>0?'#13806e':'#788b99';
+  const g=svg(root,'g',{role:'button',tabindex:0,'data-point':i,'aria-label':labels[i]+' '+number(v,!total)+' 元','aria-pressed':String(i===chosen),class:i===chosen?'choice':''});
+  svg(g,'rect',{x:x-step/2+1,y:5,width:step-2,height:h-9,fill:'transparent'});
+  if(i>0)svg(g,'path',{d:'M'+(x-step+bw/2)+' '+Y(levels[i-1])+'H'+(x-bw/2),stroke:'#758ba0','stroke-dasharray':'4 3'});
+  svg(g,'rect',{class:'mark',x:x-bw/2,y:topEdge,width:bw,height:Math.max(1.35,base-topEdge),fill,rx:2,'data-start':a,'data-end':b});
+  const amount=number(v,!total,false).replace(/\.00$/,'');
+  const lab=svg(g,'text',{x,y:topEdge-9,'text-anchor':'middle',class:'ylabel',style:'font-size:'+(wide?15:12)+'px;fill:'+(total?'#1c3d69':v<0?'#9f3524':positive?'#086355':'#465a6a')},amount);
+  fit(lab,step-4,wide?15:12);
+  const xt=svg(g,'text',{x,y:h-13,'text-anchor':'middle',class:'tick'},wide?labels[i]:['预算','销量','售价','成本','实际'][i]);fit(xt,step-2,wide?12:10);
+  svg(g,'path',{class:'line',d:'M'+(x-bw/2)+' '+(h-6)+'h'+bw,stroke:'transparent'});
+  const pick=()=>{chosen=i;for(const t of root.querySelectorAll('[role=button]')){t.setAttribute('aria-pressed',String(t===g));t.classList.toggle('choice',t===g)}describe()};
+  g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+ }
+}
+function table(){
+ const tb=$('body');tb.replaceChildren();
+ for(const r of visible){
+  const x=m.evaluate(r),tr=tb.insertRow();tr.className='row';
+  const b=document.createElement('button');b.className='item';b.dataset.sku=r.sku;
+  b.textContent=r.sku+' '+r.product+(edits.has(r.sku)?'（试算）':'');
+  b.setAttribute('aria-expanded',String(expand.has(r.sku)));tr.insertCell().append(b);
+  b.onclick=()=>{
+   if(expand.has(r.sku))expand.delete(r.sku);else expand.add(r.sku);
+   $('editSku').value=r.sku;loadEditor();table();describe();
+   $('body').querySelector('[data-sku="'+r.sku+'"]').focus({preventScroll:true});
+  };
+  [...keys,'diff'].forEach((key,i)=>{const cell=tr.insertCell();const signed=i!==0&&i!==4;cell.dataset.caption=labels[i]||'差额';cell.dataset.k=i;cell.textContent=number(x[key],signed);cell.className='colKey '+(signed?tone(x[key]):'')});
+  if(expand.has(r.sku)){
+   const detail=tb.insertRow();detail.className='detail';
+   const td=detail.insertCell();td.colSpan=7;
+   const block=document.createElement('div');block.className='steps';td.append(block);
+   const formulas=[
+    ['预算',r.q+' × ('+value(r.p)+' − '+value(r.c)+') = '+value(x.budget)],
+    ['销量','('+r.Q+' − '+r.q+') × ('+value(r.p)+' − '+value(r.c)+') = '+number(x.quantity,true)],
+    ['售价',r.Q+' × ('+value(r.P)+' − '+value(r.p)+') = '+number(x.price,true)],
+    ['成本',r.Q+' × ('+value(r.c)+' − '+value(r.C)+') = '+number(x.cost,true)],
+    ['实际',r.Q+' × ('+value(r.P)+' − '+value(r.C)+') = '+value(x.actual)]
+   ];
+   for(const [name,details]of formulas){
+    const part=document.createElement('div'),tag=document.createElement('strong');
+    tag.textContent=name+'　';part.append(tag,details+' 元');block.append(part);
+   }
+  }
+ }
+}
+function render(){
+ const cat=$('category').value,key=$('sku').value,editing=$('editSku').value;
+ visible=m.filter(allRows(),cat,key);result=m.sum(visible);const s=result,n=visible.length;
+ $('title').textContent=(n===1?visible[0].sku+'　'+visible[0].product:cat==='*'?'全部品类':cat)+'的毛利变化';
+ $('subtitle').textContent='预算 '+number(s.budget)+' 元，实际 '+number(s.actual)+' 元。'+(s.diff===0?'两期持平。':s.diff>0?'实际高于预算。':'实际低于预算。');
+ $('diff').textContent=(s.diff>0?'+':s.diff<0?'−':'')+'¥'+number(Math.abs(s.diff));$('diff').className=tone(s.diff);
+ for(const [i,key]of keys.entries()){const signed=i>0&&i<4;$(key).textContent=number(s[key],signed);$(key).className=signed?tone(s[key]):''}
+ $('balance').textContent=(s.check===0?'已对齐。':'请复核。')+'实际减预算与三项之和相差 '+number(s.check)+' 元。';$('balance').classList.toggle('fail',s.check!==0);
+ $('sourceTag').textContent='合成数据　'+n+' 个产品，当前范围 '+visible.filter(r=>edits.has(r.sku)).length+' 项试算';
+ $('p0').textContent=number(s.p0);$('p1').textContent=number(s.p1);
+ $('weighted').textContent='预算 '+s.q+' 件，实际 '+s.Q+' 件。'+(s.Q===0||s.q===0?'零销量期间显示“无销量”。':'加权单价按各期销售额除以销量计算。');
+ $('editSku').replaceChildren(...visible.map(r=>option(r.sku,r.sku+'　'+r.product)));
+ if(visible.some(r=>r.sku===editing))$('editSku').value=editing;
+ loadEditor();table();plot();describe();$('notice').textContent='';
+}
+function selectAll(){$('category').value='*';populateSku('*');expand.clear();render()}
+function setRow(){
+ const r=raw.find(r=>r.sku===$('editSku').value);
+ try{
+  const [Q,P,C]=[m.parseUnits($('qtyInput').value),m.parseMoney($('pInput').value),m.parseMoney($('cInput').value)];
+  if(Q===r.Q&&P===r.P&&C===r.C)edits.delete(r.sku);else edits.set(r.sku,{Q,P,C});
+  expand.add(r.sku);render();$('notice').textContent='已重新核算 '+r.sku+' 及当前筛选范围。';
+ }catch(e){$('err').textContent=e.message}
+}
+$('category').append(option('*','全部品类'),...[...new Set(raw.map(x=>x.category))].map(k=>option(k,k)));
+$('category').onchange=()=>{populateSku('*');expand.clear();render()};
+$('sku').onchange=()=>{expand=$('sku').value==='*'?new Set():new Set([$('sku').value]);render()};
+$('all').onclick=selectAll;$('reset').onclick=()=>{edits.clear();$('category').value='*';populateSku('A01');expand=new Set(['A01']);chosen=1;render()};
+$('editSku').onchange=loadEditor;
+$('edit').onsubmit=e=>{e.preventDefault();setRow()};
+$('zero').onclick=()=>{$('qtyInput').value=0;setRow()};
+$('recover').onclick=()=>{edits.delete($('editSku').value);render()};
+$('export').onclick=()=>{
+ const title='sku,category,product,budget_units,budget_price,budget_cost,actual_units,actual_price,actual_cost,budget_margin,volume_change,price_change,cost_change,actual_margin,total_change,check,scenario';
+ const rows=[title];
+ const rawNumber=v=>(v/100).toFixed(2);
+ for(const a of visible){
+  const z=m.sum([a]);rows.push([a.sku,a.category,a.product,a.q,rawNumber(a.p),rawNumber(a.c),a.Q,rawNumber(a.P),rawNumber(a.C),...[...keys,'diff','check'].map(k=>rawNumber(z[k])),edits.has(a.sku)?'trial':'source'].join(','));
+ }
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='margin-waterfall-review.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ $('notice').textContent='已生成 '+visible.length+' 行明细，包含试算标记与核对差额。';
+};
+window.addEventListener('resize',plot);populateSku('A01');render();
+</script></body></html>

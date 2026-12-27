@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>原币与折算差异 | 两期报表复核</title>
+<style>
+:root{font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--bg:#f4f6f7;--sub:#526673;--ink:#223141;--navy:#132f47;--green:#006c60;--line:#d4dfe4;--ruby:#9b3827;--blue:#265b99;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p,dl,dd,figure,ul{margin:0}main{max-width:1290px;margin:auto;padding:27px 40px 38px}button,select{font:inherit;font-size:14px;max-width:100%;border:1px solid #afbec9;background:white;color:inherit;min-height:39px;border-radius:5px;padding:6px 13px;cursor:pointer;font-weight:530}button:hover,select:hover{background:#eaf0f7;border-color:#315481}button.primary,button[aria-pressed=true]{background:#214c73;color:#fff;border-color:#214c73}button.primary:hover{background:#163a61}button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #c57226;outline-offset:3px}header,.row,.ctrl,.actions,.buttons,.meta,.pick,.top,.info,.twist,.head{display:flex;flex-wrap:wrap;gap:11px;align-items:center;justify-content:space-between}header{margin-bottom:19px}h1{font-size:clamp(25px,3vw,35px);font-weight:680;line-height:1.3;letter-spacing:-.04em}header p{font-size:14px;color:var(--sub);margin-top:6px}.sub,footer,.tagline,summary{font-size:13px;color:var(--sub);line-height:1.66}h2{font-weight:640;font-size:17px;line-height:1.45}.actions,.buttons{gap:7px}.buttons{padding:4px;background:#e5ebef;border-radius:7px;gap:3px}.buttons button{min-height:34px;padding:5px 13px}.buttons button[aria-pressed=false]{background:none;border-color:transparent}.ctrl{margin-bottom:14px}.ctrl label{font-size:14px}.pick{gap:9px}.pick button{font-size:13px}.pick select{margin-left:7px}
+.summary{background:#16364c;color:#fff;border-radius:10px;overflow:hidden}.meta{padding:15px 21px 12px;gap:10px;border-bottom:1px solid #3e5668}.meta p{font-size:13px;color:#c6d8de}.meta .ok{color:#92e2d2}.meta .warn{color:#ffca81}
+.values{display:grid;grid-template-columns:1.2fr 1.15fr 1.08fr 1fr 1fr;gap:10px;padding:17px 21px 20px}.values div{min-width:0}.values dt{font-size:13px;color:#cddbe6}.values dd{font:590 clamp(23px,2.3vw,31px)/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}.values dd.up{color:#91e8d3}.values dd.down{color:#ffc198}.values dd.na{font-size:23px;color:#ffd39b}
+.problem{display:block;background:#fff1dc;border-left:3px solid #b05c18;color:#854215;padding:10px 14px;margin-top:12px;font-size:14px;line-height:1.65}.problem:empty{display:none}.cols{display:grid;grid-template-columns:1.23fr 1fr;gap:17px;margin-top:17px}.block{border:1px solid var(--line);border-radius:9px;background:white;padding:18px 20px;min-width:0}.block .sub{margin:5px 0 11px}.lineproof{border-top:1px solid var(--line);margin-top:13px;padding-top:13px;color:#334e65;font-size:14px;font-weight:530}.tracks{display:grid;gap:11px;margin:14px 0 12px}.track{display:grid;grid-template-columns:minmax(90px,auto) minmax(50px,1fr) minmax(84px,auto);gap:10px;align-items:center;font-size:14px}.track .bg{height:19px;position:relative;background:#f0f3f6}.bg i{position:absolute;top:1px;bottom:1px;background:var(--fill);border-radius:2px}.bg b{position:absolute;width:1px;top:-3px;bottom:-3px;z-index:1;background:#5e7681}.track strong{text-align:right;font-size:16px}.track>.down,.down{color:var(--ruby)}.up{color:var(--green)}.mini{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}.mini span{padding:2px 8px;border-radius:4px;background:#e1f2ed;color:#12594e}.flag{color:#954313;background:#ffefdc;font-size:12px;font-weight:600;border-radius:4px;padding:2px 6px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:9px 8px;border-bottom:1px solid #dce3e7}th{color:#526977;font-size:12px;font-weight:560;background:#f1f4f7}td:first-child,th:first-child{text-align:left}.chooseLine{border-color:transparent;color:#1c5b89;text-decoration:underline;text-underline-offset:3px;padding:2px 0;min-height:25px}.data,.factors{margin-top:17px}.data table{min-width:875px}.data .row p{margin:0}.focusrow{background:#ebf4f8}.missing{background:#fff7ec}.missing td{color:#8e411a}.explain{background:#f1f6f8;margin-top:12px;padding:12px 14px;border-left:3px solid #567fa0;font-size:14px;color:#2b526e}.explain b{font-weight:620}.explain p{margin-top:4px}.small{font-size:12px;color:var(--sub)}.factors details summary{font-size:15px;color:#1d425d;font-weight:600;cursor:pointer}.factors table{max-width:730px;margin:14px 0}.factors p{max-width:89ch}.factors details[open]{padding-bottom:2px}.amounts td{font-weight:530}.narrow{white-space:normal;font-size:12px;line-height:1.6}.tableLabel{font-size:12px;color:var(--muted);margin:10px 0}#exportStatus{margin:8px 0 0;color:var(--green);font-size:13px}#exportStatus:empty{display:none}footer{margin-top:14px}.basis{font-weight:600}
+@media(max-width:1050px){main{padding:21px}.block{padding:15px}.values{padding:15px 17px}.values dd{font-size:24px}.cols{grid-template-columns:1.12fr 1fr;gap:13px}.track{grid-template-columns:80px 1fr 78px}.track strong{font-size:14px}td,th{padding-inline:6px}table{font-size:13px}.buttons button{padding-inline:11px}.ctrl{gap:9px}.data,.factors{margin-top:13px}}
+@media(max-width:835px){main{max-width:720px;padding:17px 14px 34px}header{margin-bottom:14px}.values{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.values dd{font-size:24px}.cols{grid-template-columns:minmax(0,1fr)}.meta{padding:14px 17px}.ctrl .buttons{width:100%}.ctrl .buttons button{flex:auto}.pick{width:100%}.pick button{flex:auto}.pick select{min-width:146px}.data table{min-width:0;white-space:normal}.data table,.data tbody{display:block}.data thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.data tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:7px 12px;padding:11px 8px;border-top:1px solid var(--line)}.data tbody td{display:block;border:none;padding:0;text-align:left;overflow-wrap:anywhere}.data td:before{content:attr(data-k);font-size:11px;display:block;color:#526374}.data td:first-child:before{content:none}.data td:first-child{display:flex;align-items:center}.data .row{gap:5px}.data .scroll{max-height:505px;overflow:auto;margin-top:12px}.chooseLine{min-height:35px}.ctrl label{font-size:13px}.data .explain{font-size:13px}}
+@media(max-width:490px){main{padding-inline:11px}.actions{width:100%}.actions button{flex:auto}.values{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 16px;padding:12px 14px}.values dd{font-size:23px}.meta{padding:12px 14px}.meta h2{font-size:16px}.meta .small{font-size:12px}.columns{gap:13px}.buttons{gap:2px}.ctrl .buttons button{font-size:13px;padding:5px 6px}.ctrl .pick{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pick label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.pick select{flex:1}.pick button{font-size:13px;padding-inline:7px}.block{padding:13px}.track{gap:6px;grid-template-columns:77px 1fr 72px;font-size:13px}.track strong{font-size:14px}.amounts td,.amounts th{padding-inline:5px;font-size:12px}.data table{font-size:13px}.factors table{font-size:12px}.factors th,.factors td{padding-inline:4px}.block h2{font-size:16px}.data td:before{font-size:11px}header p{font-size:13px}}
+@media(max-width:350px){.values dd{font-size:21px}.track{grid-template-columns:68px 1fr 65px;font-size:12px}.track strong{font-size:12px}.block{padding:11px}.meta{padding:13px}main{padding-inline:9px}.data tbody tr{gap:6px}.data td{font-size:12px}.buttons button{font-size:12px!important}} 
+</style></head>
+<body><main>
+<header><div><h1>原币与折算差异</h1><p>9 月到 10 月的内部报表。用 9 月因子重算 10 月，再分开看业务变化和折算变化。</p></div><div class="actions"><button id="reset">恢复样本</button><button id="export" class="primary">导出当前口径</button></div></header>
+<section class="ctrl" aria-label="币种与版本">
+ <div class="buttons" role="group" aria-label="筛选币种"><button data-tag="甲币">甲币</button><button data-tag="乙币">乙币</button><button data-tag="丙币">丙币</button><button data-tag="*">全部币种</button></div>
+ <div class="pick"><label>折算因子<select id="version"><option value="base">初版</option><option value="adjusted">修订版</option><option value="missing">缺项演示</option></select></label><button id="dup">测试重复键</button><button id="gap">定位缺口</button></div>
+</section>
+<div class="problem" id="error" role="alert"></div>
+<section class="summary">
+ <div class="meta"><h2 id="scope"></h2><p>以下金额统一为汇总单位，按交易逐笔取整到分。</p><p id="count" class="ok" role="status"></p></div>
+ <dl class="values" aria-live="polite"><div><dt>基期折算</dt><dd id="base"></dd></div><div><dt>本期按基期因子</dt><dd id="fixed"></dd></div><div><dt>本期折算</dt><dd id="now"></dd></div><div><dt>业务变化</dt><dd id="operating"></dd></div><div><dt>因子影响</dt><dd id="conversion"></dd></div></dl>
+</section>
+<div id="gaps" class="problem" role="status"></div>
+<div class="cols">
+ <section class="block"><div class="top"><h2>变动拆分</h2><div class="mini"><span id="closed">差额核对</span></div></div>
+  <p class="sub">零线右侧为增加，左侧为减少。两项之和应等于本期减基期。</p>
+  <figure class="tracks" id="tracks"></figure>
+  <p class="lineproof" id="proof"></p>
+ </section>
+ <section class="block">
+  <div class="top"><h2>按原币核对</h2><span class="small">保留所有原始行</span></div>
+  <p class="sub">原币按币种分别相加。切换因子版本时，原始金额保持不变。</p>
+  <div class="scroll" tabindex="0" aria-label="各币种原币金额">
+   <table class="amounts"><thead><tr><th>币种</th><th>9 月</th><th>10 月</th><th>原币变化</th></tr></thead><tbody id="currency"></tbody></table>
+  </div><p class="small" id="coverage"></p>
+ </section>
+</div>
+<section class="block data">
+ <div class="row"><h2>从汇总追到流水</h2><p class="sub">选择模拟编号，查看双因子来源和逐笔算式。</p></div>
+ <div class="scroll" tabindex="0" aria-label="流水及因子映射">
+  <table><thead><tr><th>编号</th><th>日期</th><th>币种</th><th>原币金额</th><th>基期因子</th><th>当期因子</th><th>按基期折算</th><th>按当期折算</th><th>计入口径</th></tr></thead><tbody id="ledger"></tbody></table>
+ </div>
+ <div class="explain" id="formula" aria-live="polite"></div>
+ <p id="exportStatus" role="status"></p>
+</section>
+<section class="block factors"><details><summary>因子版本与可比口径</summary><p class="sub">折算键为币种和日期。每 1 原币单位乘以对应因子，得到汇总单位。本期固定因子取同币种上月同日。每一币种的同一日号构成一个可比组，若组内缺少任一所需因子，整个组在三列汇总中同步排除。原币明细和可核的单列金额仍保留。仅当筛选范围内各组齐备，才显示完整汇总。</p>
+ <div class="scroll" tabindex="0" aria-label="版本对照"><table><thead><tr><th>币种</th><th>日期</th><th>初版</th><th>所选版本</th><th>状态</th></tr></thead><tbody id="rates"></tbody></table></div></details>
+</section>
+<footer>甲币、乙币、丙币、折算因子与交易均为虚构。样例只用于比较报表口径，未连接真实账户或市场行情。</footer>
+</main>
+<script type="application/json" id="input">{"scale":10000,"basis":"汇总单位","base":"2026-09","now":"2026-10","ledger":[["L01","甲币","2026-09-04",10000],["L02","甲币","2026-10-04",12000],["L03","乙币","2026-09-09",42000],["L04","乙币","2026-09-09",-2500],["L05","乙币","2026-10-09",38000],["L06","丙币","2026-09-16",7012],["L07","丙币","2026-10-16",8425],["L08","丙币","2026-10-24",3760],["L09","丙币","2026-10-24",-800]],"rates":[["甲币","2026-09-04",70000],["甲币","2026-10-04",72000],["乙币","2026-09-09",32000],["乙币","2026-10-09",31000],["丙币","2026-09-16",11250],["丙币","2026-10-16",11750],["丙币","2026-09-24",11500],["丙币","2026-10-24",12000]],"versions":{"adjusted":[["甲币","2026-10-04",71500],["乙币","2026-10-09",31500],["丙币","2026-10-16",12100]],"missing":[["乙币","2026-10-09"],["丙币","2026-09-24"]],"duplicate":["甲币","2026-10-04",72200]}}</script>
+<script id="engine">
+'use strict';
+const FX=(()=>{
+ function key(c,day){return c+'@'+day}
+ function validDay(day){const n=Date.parse(day+'T00:00:00Z');return /^\d{4}-\d\d-\d\d$/.test(day)&&Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===day}
+ function index(rows){
+  const table=new Map();
+  for(const [currency,date,rate]of rows){
+   const k=key(currency,date);if(table.has(k))throw Error('重复因子 '+currency+' '+date+'。本次版本已拒绝，仍显示上一个有效版本。');
+   if(!currency||!validDay(date)||!Number.isSafeInteger(rate)||rate<=0||rate>10000000)throw Error('因子或日期无效。');table.set(k,rate);
+  }
+  return table;
+ }
+ function factorSet(config,version){
+  if(!['base','adjusted','missing','duplicate'].includes(version))throw Error('版本不匹配');
+  const v=config.versions,base=config.rates.map(r=>r.slice());index(base);
+  if(version==='adjusted'){
+   const revised=index(v.adjusted);
+   for(const pair of base){const k=key(pair[0],pair[1]);if(revised.has(k)){pair[2]=revised.get(k);revised.delete(k)}}
+   if(revised.size)throw Error('修订键未找到。');
+  }
+  if(version==='missing'){
+   const missing=new Set(v.missing.map(a=>key(...a)));return index(base.filter(r=>!missing.has(key(r[0],r[1]))))
+  }
+  if(version==='duplicate')base.push(v.duplicate);
+  return index(base);
+ }
+ function convert(cents,factor){
+  if(factor===undefined)return null;
+  if(!Number.isSafeInteger(cents)||Math.abs(cents)>999999999||!Number.isSafeInteger(factor)||factor<=0||factor>10000000)throw Error('原币金额或折算因子越界');
+  const x=BigInt(Math.abs(cents))*BigInt(factor),v=Number((x+5000n)/10000n);
+  return v===0?0:cents<0?-v:v;
+ }
+ function report(cfg,version,selection){
+  if(cfg.scale!==10000)throw Error('因子精度不符');
+  const rates=factorSet(cfg,version),groups=new Set(),incomplete=new Set(),ids=new Set(),details=[],source=new Map(),missing=new Map();
+  for(const [id,unit,date,amount]of cfg.ledger){
+   if(ids.has(id)||!id||!unit||!validDay(date)||![cfg.base,cfg.now].includes(date.slice(0,7))||!Number.isSafeInteger(amount))throw Error('流水编号或日期有误');
+   ids.add(id);if(selection!=='*'&&unit!==selection)continue;
+   const active=date.startsWith(cfg.now),day=date.slice(-2),fixedDay=cfg.base+'-'+day,group=key(unit,day);
+   const a=rates.get(key(unit,fixedDay)),b=rates.get(key(unit,date));
+   const fixed=convert(amount,a),current=convert(amount,b);groups.add(group);
+   if(fixed===null||current===null){
+    incomplete.add(group);
+    if(fixed===null)missing.set(key(unit,fixedDay),unit+' '+fixedDay);
+    if(current===null)missing.set(key(unit,date),unit+' '+date);
+   }
+   if(!source.has(unit))source.set(unit,[0,0]);source.get(unit)[active?1:0]+=amount;
+   details.push({id,unit,date,amount,active,fixedDay,group,a,b,fixed,current});
+  }
+  const stats={base:0,fixed:0,now:0,operating:0,conversion:0,diff:0,check:0};let used=0;
+  for(const r of details){
+   r.use=!incomplete.has(r.group);
+   if(!r.use)continue;
+   used++;
+   if(r.active){stats.now+=r.current;stats.fixed+=r.fixed}else stats.base+=r.current;
+  }
+  stats.operating=stats.fixed-stats.base;stats.conversion=stats.now-stats.fixed;
+  stats.diff=stats.now-stats.base;stats.check=stats.diff-stats.operating-stats.conversion;
+  if(!used)for(const k of Object.keys(stats))stats[k]=null;
+  return {rates,details,stats,source,used,missing,incomplete,groupCount:groups.size};
+ }
+ return {report,key,convert,index,factorSet};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),input=JSON.parse($('input').textContent);
+const format=(n,s=false)=>n===null?'待核':(n<0?'−':s&&n?'+':'')+(Math.abs(n)/100).toFixed(2);
+const fx=v=>v==null?'缺因子':(v/10000).toFixed(4),tone=n=>n===null?'na':n>0?'up':n<0?'down':'';
+let coin='甲币',version='base',result,focus='L02';
+const append=(g,k,cls,txt)=>{const el=document.createElement(k);el.className=cls;el.textContent=txt;g.append(el);return el};
+function showRow(id){
+ const r=result.details.find(x=>x.id===id);if(!r)return;
+ focus=id;document.querySelectorAll('#ledger tr').forEach(row=>row.classList.toggle('focusrow',row.dataset.row===id));
+ const show=$('formula');show.replaceChildren();
+ append(show,'b','',r.id+'　'+r.date+'　'+r.unit+' '+format(r.amount)+'　'+(r.use?'计入汇总':'同组待核'));
+ const statement=(date,factor,n)=>r.unit+' '+date+'　'+(n===null?'缺因子，保留待核。':format(r.amount)+' × '+fx(factor)+' ≈ '+format(n)+' 汇总单位。');
+ append(show,'p','','基期因子　'+statement(r.fixedDay,r.a,r.fixed));
+ if(r.active)append(show,'p','','本期因子　'+statement(r.date,r.b,r.current));
+ else append(show,'p','','此笔属于基期，只计入基期折算。');
+}
+function draw(){
+ const r=result,a=r.stats,partial=r.incomplete.size>0;
+ document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tag===coin)));
+ $('version').value=version;$('scope').textContent=(coin==='*'?'全部币种':coin)+'　'+(!r.used?'缺少可比组':partial?'部分汇总':'完整汇总');
+ $('count').textContent='纳入 '+r.used+' / '+r.details.length+' 笔';$('count').className=partial?'warn':'ok';
+ for(const k of ['base','fixed','now','operating','conversion']){
+  const effect=k==='operating'||k==='conversion';$(k).textContent=format(a[k],effect);$(k).className=effect?tone(a[k]):a[k]===null?'na':'';
+ }
+ $('closed').textContent=!r.used?'等待补数':a.check===0?'核对差 0.00':'需核对';
+ $('proof').textContent=!r.used?'无完整可比组，暂停计算。':'本期减基期为 '+format(a.diff,true)+'。业务变化与因子影响合计 '+format(a.operating+a.conversion,true)+'。';
+ $('gaps').textContent=partial?'缺少 '+[...r.missing.values()].join('、')+' 的因子。已排除 '+r.incomplete.size+' 个可比组，合计 '+(r.details.length-r.used)+' 笔流水。':'';
+ $('coverage').textContent=partial?'原币行已保留，折算部分只覆盖证据完整的可比组。':'每个币种的原币单列，不同单位分别核对。';
+ const tracks=$('tracks');tracks.replaceChildren();
+ const hi=Math.max(1,...[a.operating,a.conversion,a.diff].map(n=>Math.abs(n||0)));
+ for(const [key,title]of [['operating','业务变化'],['conversion','因子影响'],['diff','总变化']]){
+  const amount=a[key],track=append(tracks,'div','track','');append(track,'span','',title);
+  const bg=append(track,'div','bg',''),zero=append(bg,'b','','');zero.style.left='50%';
+  if(amount!==null){const bar=append(bg,'i','','');bar.style.left=(50+Math.min(0,amount)*50/hi)+'%';bar.style.width=Math.abs(amount)*50/hi+'%';bar.style.setProperty('--fill',key==='diff'?'#315d89':amount<0?'#bf563e':'#148072')}
+  append(track,'strong',tone(amount),format(amount,true));
+ }
+ const raw=$('currency');raw.replaceChildren();
+ for(const [c,[u,v]]of r.source){const row=raw.insertRow();for(const s of [c,format(u),format(v),format(v-u,true)])row.insertCell().textContent=s}
+ const t=$('ledger');t.replaceChildren();
+ for(const item of r.details){
+  const tr=t.insertRow();tr.dataset.row=item.id;tr.className=item.use?'':'missing';
+  const btn=append(tr.insertCell(),'button','chooseLine',item.id);btn.onclick=()=>showRow(item.id);
+  const labels=['日期','币种','原币金额','基期因子','当期因子','按基期折算','按当期折算','计入口径'];
+  [item.date,item.unit,format(item.amount),fx(item.a),fx(item.b),format(item.fixed),format(item.current),item.use?(item.active?'本期':'基期'):(item.a&&item.b?'关联行待核':'缺因子')].forEach((v,j)=>{
+   const td=tr.insertCell();td.dataset.k=labels[j];td.textContent=v
+  });
+ }
+ const list=$('rates');list.replaceChildren();
+ for(const [unit,date,v]of input.rates){
+  if(coin!=='*'&&unit!==coin)continue;
+  const rate=r.rates.get(FX.key(unit,date)),tr=list.insertRow();
+  for(const z of [unit,date,fx(v),fx(rate),rate===undefined?'缺失':rate===v?'沿用':'已修订'])tr.insertCell().textContent=z;
+ }
+ const chosen=r.details.find(x=>x.id===focus)||r.details.find(r=>r.active)||r.details[0];if(chosen)showRow(chosen.id);
+ $('exportStatus').textContent='';
+}
+function switchTo(next,currency){
+ try{
+  const candidate=FX.report(input,next,currency);result=candidate;version=next;coin=currency;$('error').textContent='';draw();
+ }catch(err){$('error').textContent=err.message;$('version').value=version}
+}
+for(const b of document.querySelectorAll('[data-tag]'))b.onclick=()=>switchTo(version,b.dataset.tag);
+$('version').onchange=e=>switchTo(e.target.value,coin);
+$('reset').onclick=()=>{focus='L02';switchTo('base','甲币')};
+$('dup').onclick=()=>switchTo('duplicate',coin);
+$('gap').onclick=()=>{
+ const row=result.details.find(r=>!r.a||!r.b);
+ if(!row){$('error').textContent='当前条件没有缺口。切到全部币种并选择缺项演示，可以查看缺失记录。';return}
+ showRow(row.id);$('ledger').querySelector('[data-row="'+row.id+'"] button').focus();$('formula').scrollIntoView({block:'nearest'});
+};
+$('export').onclick=()=>{
+ const lines=['id,date,unit,native_cents,base_date,base_rate_1e4,current_rate_1e4,fixed_reporting_cents,dated_reporting_cents,version,in_comparable_set'];
+ for(const r of result.details)lines.push([r.id,r.date,r.unit,r.amount,r.fixedDay,r.a??'',r.b??'',r.fixed??'',r.current??'',version,r.use?'yes':'no'].join(','));
+ const u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download='fx-report-'+version+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ $('exportStatus').textContent='已导出 '+result.details.length+' 条模拟记录。金额以分、因子以万分之一为单位，缺失处留空。'
+};
+switchTo('base','甲币');
+</script></body></html>

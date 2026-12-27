@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>套色印坊 | 三合印社的三版套准</title>
+<style>
+:root{--paper:#f7f6f2;--ink:#222d3e;--sub:#505b68;--key:#263f86;--line:#d7d8db;font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f1f2f3}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dd,dl{margin:0}button,input,select{color:inherit;font:inherit}button,select,input[type=number]{border:1px solid #acb5c1;background:white;border-radius:5px;max-width:100%;min-height:39px;padding:7px 13px;font-size:14px;font-weight:520}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--key);background:#f5f7fc}button:disabled{color:#697583;cursor:default;background:#f2f4f7;border-color:#d5dde3}button.action{background:var(--key);color:#fff;border-color:var(--key)}button.action:hover{background:#172c6c}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #c27712;outline-offset:3px}input[type=range]{width:100%;accent-color:var(--key);min-height:27px;margin:0}input[type=checkbox]{width:16px;height:16px;accent-color:var(--key);margin:0}
+main{max-width:1300px;margin:auto;padding:26px 42px 36px}h1{font-size:clamp(28px,3vw,38px);font-weight:650;line-height:1.25;letter-spacing:-.035em}h2{font-size:17px;line-height:1.4;font-weight:650}p{font-size:14px;color:var(--sub)}header,.row,.tools,.cues,.levels,.lt,.buttons,.mode,.ctrl,.key,.brand{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{margin-bottom:20px}header p{font-size:14px;margin-top:6px}.brand{justify-content:start;gap:16px}.swatch{display:flex;gap:4px;transform:skew(-14deg);margin:0 4px}.swatch i{display:block;width:11px;height:41px;background:var(--c)}.tools{gap:8px}.sheet{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(335px,1fr);background:white;border:1px solid #cdd4dd;border-radius:10px;overflow:hidden}
+.work{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}.bed{padding:22px 26px;display:flex;align-items:center;justify-content:center;flex:1;background:#dee3e9;background-image:linear-gradient(135deg,#d8dfe5,#e9eaee)}
+#paper{width:100%;max-width:790px;display:block;aspect-ratio:800/520;background:#fffef9;box-shadow:0 1px 2px #29384e2b,0 5px 11px #29384e13;border:1px solid #bcc3cb;touch-action:none;cursor:grab;user-select:none}#paper:active{cursor:grabbing}#paper text{font-family:"Helvetica Neue","PingFang SC",Arial,sans-serif}.plate{cursor:grab}#helpers,#lines{pointer-events:none}.scale{font-size:15px;fill:#69717a}
+.player{padding:14px 20px 16px}.lt{gap:10px;flex-wrap:nowrap}.lt output{width:84px;font:540 16px ui-monospace,Menlo,monospace}.lt span{font-size:13px;white-space:nowrap;color:#4c5766}.cues{margin:11px 0 0;gap:7px}.buttons{gap:6px;justify-content:flex-start}.buttons button{min-height:36px;padding:5px 11px}.key{gap:5px}.key button{font-size:13px;color:var(--key);min-height:34px;border-width:0}.key button[aria-pressed=true]{background:#eaf0fa}.cap{margin-top:10px;font-size:13px;color:#47556a;min-height:23px}
+aside{padding:20px 22px;min-width:0}aside h2{margin:0}.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.mode button{padding-inline:5px;font-size:14px;display:flex;justify-content:center;align-items:center;gap:6px}.mode button i{background:var(--c);width:14px;height:14px;border-radius:3px}.mode button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 -2px var(--c);background:#f6f8fb}.levels{justify-content:flex-start;gap:15px;margin:11px 0 13px}.levels label{font-size:13px;display:flex;align-items:center;gap:6px}.ctrl{display:grid;grid-template-columns:75px 1fr 70px;gap:10px;margin-top:8px}.ctrl label{color:#38485b;font-size:13px}.ctrl input[type=number]{min-width:0;text-align:right;font-size:14px;padding:4px 7px;min-height:35px}
+.rule{margin:17px 0 0;border-top:1px solid var(--line);padding-top:15px}.val{font-size:13px;color:var(--sub)}.reads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:9px 0 10px}.reads dt{font-size:12px;color:var(--sub)}.reads dd{font:600 clamp(21px,2vw,27px)/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--ink)}.reads dd.good{color:#126351}.reads dd.bad{color:#983714}.result{background:#f1f4f8;color:#40516a;font-size:13px;padding:9px 11px;line-height:1.6;border-left:3px solid #6b82a7;min-height:53px}.do{display:flex;gap:8px;margin-top:15px}.do button{flex-grow:1}.help{font-size:13px;margin-top:10px}.error{font-size:13px;color:#a33919;margin-top:8px}.error:empty{display:none}
+.ledger{margin-top:18px;padding:18px 22px;background:white;border:1px solid #cdd4dd;border-radius:10px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr);gap:26px}.scroll{overflow:auto}table{width:100%;min-width:490px;border-collapse:collapse;margin-top:9px;font-size:14px;white-space:nowrap;text-align:right}th,td{border-bottom:1px solid #d9dfe5;padding:8px 7px}th{color:#506274;font-size:12px;font-weight:560;background:#f4f6f7}th:first-child,td:first-child{text-align:left}.dot{width:11px;height:11px;display:inline-block;margin-right:6px;border-radius:2px}.ledger section{min-width:0}.ledger p{margin-top:10px;font-size:13px;line-height:1.75}.ledger code{font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;display:block;color:#233e72;background:#f2f6fb;border-radius:4px;padding:9px 12px;margin-top:10px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:17px;font-size:13px;color:var(--sub)}summary{cursor:pointer;color:var(--ink);font-weight:550}details{max-width:735px}details p{font-size:13px;margin:7px 0}.feedback{font-size:13px;color:#126351}#notice{margin-top:6px}#notice:empty{display:none}
+@media(max-width:1080px){main{padding:22px 23px}.sheet{grid-template-columns:minmax(0,1.57fr) minmax(332px,1fr)}.bed{padding:18px}.player{padding:13px 15px}aside{padding:16px}.key button{padding-inline:8px}.ledger{padding:15px 17px;gap:15px}.controls button{padding:6px}.ctrl{grid-template-columns:72px 1fr 68px}}
+@media(max-width:840px){main{max-width:710px;padding:16px 14px 28px}.sheet,.ledger{grid-template-columns:minmax(0,1fr)}.work{border-right:0;border-bottom:1px solid var(--line)}.bed{padding:14px}.ledger{margin-top:13px}.reads dd{font-size:25px}.ctrl{grid-template-columns:83px 1fr 80px}.ctrl input[type=number]{height:37px}.mode{gap:9px}.levels{gap:15px}.reads{max-width:500px}.ledger p{margin:7px 0}.brand{gap:11px}header{margin-bottom:13px}.swatch i{height:34px;width:8px}.sheet .result{min-height:0}}
+@media(max-width:525px){main{padding:15px 10px 26px}.tools{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tools button{font-size:13px;padding-inline:3px}.brand{display:block}.swatch{display:none}.bed{padding:11px}.player,aside,.ledger{padding:13px}.lt output{font-size:13px}.lt span{font-size:12px}.lt input{min-width:0}.buttons,.key{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:5px}.key{grid-template-columns:repeat(4,1fr)}.key button{font-size:12px;padding-inline:4px}.cues{gap:6px}.cap{font-size:12px}.reads dd{font-size:22px}.levels{gap:11px}.ctrl{grid-template-columns:65px minmax(0,1fr) 65px}.reads dt{font-size:11px}.mode button{font-size:13px}.legend{font-size:12px}.row{gap:6px}.ctrl label{font-size:12px}header p{font-size:13px}.val{font-size:12px}.ledger code{font-size:12px}.scale{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><div class="swatch" aria-hidden="true"><i style="--c:#263f86"></i><i style="--c:#cd4529"></i><i style="--c:#e99c1e"></i></div>
+ <div><h1>套色印坊</h1><p>三合印社的三版套准演示。拖动任一色版，再用两个十字标记校正。</p></div></div>
+ <div class="tools"><button id="reset">恢复样本</button><button id="savePng">透明 PNG</button><button id="saveSvg" class="action">导出 SVG</button></div>
+</header>
+<div class="sheet">
+<div class="work">
+ <div class="bed">
+ <svg id="paper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">三合印社三版图形</title><desc id="desc">三张色版共用两个对位点。可用旁边的面板设定每版的水平、垂直偏移和旋转角。导出保留三版，隐藏工艺标记。</desc>
+  <g id="lines">
+   <path d="M54 24V64H22M746 24V64h32M22 456h32v40M746 496v-40h32" fill="none" stroke="#58656d" stroke-width="1.6"/>
+   <g stroke="#b9c0c2" fill="none" stroke-dasharray="5 9" stroke-width="1.2"><path d="M114 98L686 422M400 54V452M54 230H746"/></g>
+   <text x="56" y="43" class="scale">A</text><text x="744" y="486" class="scale" text-anchor="end">B</text>
+   <g id="target"></g>
+  </g>
+  <g id="art">
+   <g id="ink-blue" class="plate" data-index="0" fill="#263F86">
+    <g transform="translate(400 203) rotate(0)"><path d="M-129-80 -6-151Q0-155 6-151L129-80 86-55 0-105 -43-80 43-30 0-5Z"/><path d="M-42-80 0-104 42-80 0-56Z" transform="translate(0 -14) scale(.65)"/></g>
+    <g id="signature" transform="translate(0 18)" fill="none" stroke="#263F86" stroke-width="5.4" stroke-linejoin="miter" stroke-linecap="square">
+     <path d="M269 370H311M273 390H307M266 411H314"/>
+     <path d="M335 385L360 365 385 385M347 385H373M342 396H378V413H342Z"/>
+     <path d="M425 367L409 372V406L426 401M409 386H424M434 415V370H453V401H444"/>
+     <path d="M485 365L491 371M476 380H495L475 400M486 391V414M488 391L498 398M505 382H529M517 365V411M501 411H533"/>
+    </g>
+   </g>
+   <g id="ink-red" class="plate" data-index="1" fill="#CD4529">
+    <g transform="translate(400 203) rotate(120)"><path d="M-129-80 -6-151Q0-155 6-151L129-80 86-55 0-105 -43-80 43-30 0-5Z"/><path d="M-42-80 0-104 42-80 0-56Z" transform="translate(0 -14) scale(.65)"/></g>
+   </g>
+   <g id="ink-gold" class="plate" data-index="2" fill="#E99C1E">
+    <g transform="translate(400 203) rotate(240)"><path d="M-129-80 -6-151Q0-155 6-151L129-80 86-55 0-105 -43-80 43-30 0-5Z"/><path d="M-42-80 0-104 42-80 0-56Z" transform="translate(0 -14) scale(.65)"/></g>
+   </g>
+  </g>
+  <g id="helpers"></g>
+ </svg>
+ </div>
+ <section class="player" aria-label="套准回放">
+  <div class="lt"><output id="time" for="timebar"></output><input id="timebar" type="range" min="0" max="240" step="1" value="0" aria-label="回放位置"><span>4.00 秒</span></div>
+  <div class="cues">
+   <div class="buttons"><button id="play" class="action">播放</button><button id="prev">前一帧</button><button id="next">后一帧</button></div>
+   <div class="key"><button data-k="0">起始</button><button data-k="82">深蓝就位</button><button data-k="136">朱红就位</button><button data-k="240">成印</button></div>
+  </div>
+  <p class="cap" id="guide"></p>
+ </section>
+</div>
+<aside>
+ <div class="row"><h2>调整色版</h2><span class="val">800 × 520 px</span></div>
+ <div class="mode" role="group" aria-label="操作色版"><button data-idx="0" style="--c:#263F86"><i></i>深蓝</button><button data-idx="1" style="--c:#CD4529"><i></i>朱红</button><button data-idx="2" style="--c:#E99C1E"><i></i>金黄</button></div>
+ <div class="levels"><label><input type="checkbox" id="single">单独查看</label><label><input id="show" type="checkbox" checked>显示规线</label></div>
+ <div id="sliders"></div>
+ <p class="error" id="error" role="alert"></p>
+ <div class="rule">
+  <div class="row"><h2>套印误差</h2><span class="val">单位为像素</span></div>
+  <dl class="reads"><div><dt>原点位移</dt><dd id="dist"></dd></div><div><dt>A 点误差</dt><dd id="e1"></dd></div><div><dt>B 点误差</dt><dd id="e2"></dd></div></dl>
+  <p class="result" id="assessment" role="status"></p>
+  <div class="do"><button id="calibrate" class="action">三版套准</button><button id="undo" disabled>撤销</button></div>
+  <p class="help">手动调整会暂停动画，并以当前画面建立新起点。导出始终包含三个色版和字标，去掉所有辅助线。</p>
+  <p id="notice" class="feedback" role="status"></p>
+ </div>
+</aside></div>
+<section class="ledger">
+ <div><h2>三版对位记录</h2><div class="scroll" role="region" aria-label="各色版位移、旋转及残差" tabindex="0">
+ <table><thead><tr><th>色版</th><th>Δx (px)</th><th>Δy (px)</th><th>角度 (°)</th><th>A 点 (px)</th><th>B 点 (px)</th></tr></thead><tbody id="list"></tbody></table></div></div>
+ <section><h2>当前色版的变换矩阵</h2><code id="matrix"></code><p>画布右向、下向为正。以 (400, 230) 为旋转原点，先旋转再平移。两个十字中心都回到目标位置 0.1 px 以内时，该版套准。</p></section>
+</section>
+<footer><details><summary>查看对位与导出规则</summary><p>用实测 AB 和目标 AB 的夹角差求修正转角。旋转实测 A 后，将其平移到目标 A。此处只模拟刚体偏移，两个标记间的距离保持不变。</p><p>回放按绝对帧定位。三版依次就位，随后规线淡出、字标出现。工具默认暂停，逐帧和跳帧可用于减少动态效果。导出只保留当前三版的矢量、底色透明。</p></details><span>原创练习标识，未使用现有商标素材。</span></footer>
+</main>
+<script type="application/json" id="cfg">{"width":800,"height":520,"fps":60,"endFrame":240,"origin":[400,230],"marks":[[114,98],[686,422]],"layers":[{"name":"深蓝","color":"#263F86","x":12,"y":-5,"deg":0,"start":30,"end":82},{"name":"朱红","color":"#CD4529","x":-23,"y":15,"deg":3,"start":82,"end":136},{"name":"金黄","color":"#E99C1E","x":21,"y":17,"deg":-4,"start":136,"end":192}]}</script>
+<script id="math">
+'use strict';
+const Register=(()=>{
+ const rad=a=>a*Math.PI/180;
+ const smooth=u=>{const z=Math.max(0,Math.min(1,u));return z*z*z*(10+z*(-15+z*6))};
+ function mat(p,o){
+  const c=Math.cos(rad(p.deg)),s=Math.sin(rad(p.deg)),[x,y]=o;
+  return [c,s,-s,c,x+p.x-c*x+s*y,y+p.y-s*x-c*y];
+ }
+ const transform=([a,b,c,d,x,y],[u,v])=>[a*u+c*v+x,b*u+d*v+y];
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ function product([a,b,c,d,e,f],[p,q,r,s,t,u]){
+  return [a*p+c*q,b*p+d*q,a*r+c*s,b*r+d*s,a*t+c*u+e,b*t+d*u+f];
+ }
+ function error(M,targets){return targets.map(v=>distance(v,transform(M,v)))}
+ function correction(measured,target){
+  const span=v=>distance(v[1],v[0]);
+  if(span(measured)<1e-8||span(target)<1e-8||Math.abs(span(measured)-span(target))>1e-5)throw Error('两个对位点须互异且标距一致');
+  const angle=v=>Math.atan2(v[1][1]-v[0][1],v[1][0]-v[0][0]);
+  const a=angle(target)-angle(measured),c=Math.cos(a),s=Math.sin(a);
+  const [x,y]=measured[0],[u,v]=target[0];
+  return [c,s,-s,c,u-c*x+s*y,v-s*x-c*y];
+ }
+ function calibrate(M,marks){return product(correction(marks.map(x=>transform(M,x)),marks),M)}
+ function asPose(M,o){
+  const [x,y]=transform(M,o),clean=x=>Math.abs(x)<1e-9?0:x;
+  return {x:clean(x-o[0]),y:clean(y-o[1]),deg:clean(Math.atan2(M[1],M[0])*180/Math.PI)};
+ }
+ function pose(p,k,c){
+  const u=1-smooth((k-c.start)/(c.end-c.start));return {x:p.x*u,y:p.y*u,deg:p.deg*u};
+ }
+ return {smooth,mat,pose,transform,distance,product,error,correction,calibrate,asPose};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=Register,D=JSON.parse($('cfg').textContent),O=D.origin;
+const plates=[...document.querySelectorAll('#art .plate')],ns='http://www.w3.org/2000/svg';
+const draw=(root,tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);root.append(e);return e};
+const clean=(x,n=2)=>Math.abs(x)<.5*10**-n?(0).toFixed(n):x.toFixed(n);
+const pos=()=>D.layers.map(({x,y,deg})=>({x,y,deg}));
+const targetClass=(val)=>val<.1?'good':'bad';
+let state=pos(),frame=0,sel=0,steps=[],raf=0,originFrame=0,started=0,drag=null,editing=null;
+function present(){return state.map((p,i)=>R.pose(p,frame,D.layers[i]))}
+const cross=(g,point,col,r,w)=>{
+ const [x,y]=point;
+ draw(g,'circle',{cx:x,cy:y,r:r*.6,fill:'none',stroke:col,'stroke-width':w});
+ draw(g,'path',{d:'M'+(x-r)+' '+y+'h'+2*r+'M'+x+' '+(y-r)+'v'+2*r,stroke:col,'stroke-width':w,fill:'none'});
+};
+D.marks.forEach(p=>cross($('target'),p,'#516273',23,1.35));
+const helpers=plates.map((_,i)=>{const g=draw($('helpers'),'g',{});for(const p of D.marks)cross(g,p,D.layers[i].color,16-i*3,1.9);return g});
+const fields=[['x','水平 px',-60,60,.1],['y','垂直 px',-48,48,.1],['deg','旋转 °',-8,8,.1]];
+for(const [id,name,lo,hi,step]of fields){
+ const g=document.createElement('div');g.className='ctrl';const label=document.createElement('label');label.htmlFor=id;label.textContent=name;
+ g.append(label);
+ for(const kind of ['range','number']){
+  const s=document.createElement('input');s.type=kind;s.min=lo;s.max=hi;s.step=step;s.required=true;
+  s.id=kind==='number'?id:'range-'+id;s.setAttribute('aria-label',name+(kind==='number'?'精确值':'滑块'));g.append(s);
+  s.addEventListener('input',()=>{
+   const z=s.valueAsNumber;
+   if(!Number.isFinite(z)||z<lo||z>hi){$('error').textContent=name+' 允许范围为 '+lo+' 到 '+hi+'。上一有效位置保持不变。';return}
+   if(editing!==s.id){remember();editing=s.id;startEdit()}
+   state[sel][id]=z;$('error').textContent='';render(s.id);
+  });
+  s.addEventListener('change',()=>{editing=null;render()});
+  s.addEventListener('blur',()=>{editing=null;render()});
+ }
+ $('sliders').append(g);
+}
+function pause(){if(raf)cancelAnimationFrame(raf);raf=0;$('play').textContent='播放';$('play').setAttribute('aria-pressed','false')}
+function remember(){
+ pause();steps.push({state:state.map(p=>({...p})),frame,sel});if(steps.length>80)steps.shift();
+ $('undo').disabled=false;
+}
+function startEdit(){pause();state=present();frame=0;$('notice').textContent=''}
+function render(except=''){
+ const shown=present(),visibleGuides=$('show').checked?1-R.smooth((frame-192)/30):0;
+ $('signature').setAttribute('opacity',R.smooth((frame-193)/35));
+ $('lines').setAttribute('opacity',visibleGuides);$('helpers').setAttribute('opacity',visibleGuides);
+ $('list').replaceChildren();let passed=0;
+ shown.forEach((p,i)=>{
+  const visible=!$('single').checked||sel===i,M=R.mat(p,O),matrix='matrix('+M.map(x=>clean(x,9)).join(' ')+')';
+  for(const el of [plates[i],helpers[i]]){el.setAttribute('transform',matrix);el.style.display=visible?'':'none'}
+  const [a,b]=R.error(M,D.marks);if(Math.max(a,b)<.1)passed++;
+  const tr=$('list').insertRow(),cell=tr.insertCell(),tag=document.createElement('i');
+  tag.className='dot';tag.style.background=D.layers[i].color;cell.append(tag,D.layers[i].name);
+  for(const n of [p.x,p.y,p.deg,a,b])tr.insertCell().textContent=clean(n);
+  if(sel===i){
+   tr.style.background='#f0f4fd';
+   for(const [id]of fields)for(const key of [id,'range-'+id])if(key!==except)$(key).value=Number(clean(p[id],3));
+   const metrics={dist:R.distance(R.transform(M,O),O),e1:a,e2:b};
+   for(const [key,v]of Object.entries(metrics)){$(key).textContent=clean(v,3);$(key).className=targetClass(v)}
+   $('matrix').textContent='[ '+[M[0],M[2],M[4]].map(v=>clean(v,4)).join('   ')+' ]\n[ '+[M[1],M[3],M[5]].map(v=>clean(v,4)).join('   ')+' ]';
+  }
+ });
+ $('assessment').textContent=passed===3?'三版的 A、B 标记均已对齐。导出图形将保留全部版层。':'已有 '+passed+' 版套准。先看 A、B 的残差，再校正平移和转角。';
+ $('timebar').value=frame;$('time').textContent=(frame/60).toFixed(2)+' s';$('prev').disabled=frame===0;$('next').disabled=frame===240;
+ for(const el of document.querySelectorAll('[data-idx]'))el.setAttribute('aria-pressed',String(Number(el.dataset.idx)===sel));
+ for(const el of document.querySelectorAll('[data-k]'))el.setAttribute('aria-pressed',String(Number(el.dataset.k)===frame));
+ $('guide').textContent='第 '+frame+' 帧　'+(frame<30?'检查三个色版的偏移量。':frame<82?'深蓝版先归位。':frame<136?'朱红版沿两个十字校准。':frame<192?'金黄版最后就位。':frame<228?'收起定位标记，显出字标。':'三色印记完成。');
+ $('undo').disabled=!steps.length;
+}
+function seek(k){pause();frame=Math.max(0,Math.min(240,Math.round(k)));render()}
+function run(t){
+ const k=Math.min(240,originFrame+Math.floor(Math.max(0,t-started)*D.fps/1000));if(k!==frame){frame=k;render()}
+ if(k>=240)pause();else raf=requestAnimationFrame(run);
+}
+$('play').onclick=()=>{
+ if(raf){pause();return}if(frame>=240)seek(0);editing=null;originFrame=frame;started=performance.now();
+ $('play').textContent='暂停';$('play').setAttribute('aria-pressed','true');raf=requestAnimationFrame(run);
+};
+$('timebar').oninput=e=>seek(Number(e.target.value));$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>seek(Number(b.dataset.k));
+for(const b of document.querySelectorAll('[data-idx]'))b.onclick=()=>{pause();sel=Number(b.dataset.idx);editing=null;$('error').textContent='';render()};
+$('single').onchange=()=>render();$('show').onchange=()=>render();
+$('reset').onclick=()=>{pause();state=pos();steps=[];editing=null;sel=0;frame=0;$('single').checked=false;$('show').checked=true;$('notice').textContent='';$('error').textContent='';render()};
+$('calibrate').onclick=()=>{
+ remember();const current=present();
+ state=current.map(p=>R.asPose(R.calibrate(R.mat(p,O),D.marks),O));frame=240;editing=null;
+ $('error').textContent='';$('notice').textContent='已用两个标记求出各版的刚体修正。';render();
+};
+$('undo').onclick=()=>{
+ if(!steps.length)return;pause();
+ const h=steps.pop();state=h.state;sel=h.sel;frame=h.frame;editing=null;$('error').textContent='';$('notice').textContent='已恢复调整前的矩阵与帧。';render();
+};
+const paper=$('paper'),loc=(e,inv)=>new DOMPoint(e.clientX,e.clientY).matrixTransform(inv);
+paper.onpointerdown=e=>{
+ if(e.button!==0||drag)return;
+ const hit=e.target.closest('[data-index]');if(hit)sel=Number(hit.dataset.index);
+ pause();const inv=paper.getScreenCTM().inverse(),start=loc(e,inv);paper.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,inv,start,before:present()[sel],begun:false};render();
+};
+paper.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!drag.begun){remember();startEdit();drag.begun=true}
+ const z=loc(e,drag.inv);
+ state[sel].x=Math.max(-60,Math.min(60,drag.before.x+z.x-drag.start.x));
+ state[sel].y=Math.max(-48,Math.min(48,drag.before.y+z.y-drag.start.y));
+ $('error').textContent='';render();
+};
+for(const typ of ['pointerup','pointercancel','lostpointercapture'])paper.addEventListener(typ,e=>{if(drag&&e.pointerId===drag.id)drag=null});
+function cleanSvg(){
+ const doc=document.createElementNS(ns,'svg');doc.setAttribute('viewBox','0 0 800 520');doc.setAttribute('width','800');doc.setAttribute('height','520');
+ for(const plate of plates){
+  const clone=plate.cloneNode(true);clone.removeAttribute('class');clone.removeAttribute('style');clone.removeAttribute('data-index');
+  clone.querySelector('#signature')?.removeAttribute('opacity');doc.append(clone);
+ }
+ return new XMLSerializer().serializeToString(doc);
+}
+function save(blob,name){
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('saveSvg').onclick=()=>{pause();save(new Blob([cleanSvg()],{type:'image/svg+xml;charset=utf-8'}),'orbit-print.svg');$('notice').textContent='已导出三层矢量和字标，未带辅助线。'};
+$('savePng').onclick=async()=>{
+ pause();const url=URL.createObjectURL(new Blob([cleanSvg()],{type:'image/svg+xml;charset=utf-8'}));
+ try{
+  const src=new Image();src.src=url;await src.decode();
+  const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1040;canvas.getContext('2d').drawImage(src,0,0,1600,1040);
+  const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));if(!blob)throw Error('PNG');
+  save(blob,'orbit-print.png');$('notice').textContent='已导出 1600 × 1040 的透明 PNG。';
+ }catch{ $('error').textContent='此浏览器未能渲染 PNG，请改用 SVG 导出。' }finally{URL.revokeObjectURL(url)}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+render();
+</script>
+</body></html>

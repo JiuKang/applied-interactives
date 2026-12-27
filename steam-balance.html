@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>蒸汽总分表的去向 | 染整车间</title>
+<style>
+:root{color-scheme:light;--dark:#17342e;--ink:#19302e;--muted:#536760;--rule:#dbe2db;--teal:#006d62;--field:#f4f6f2;--orange:#995018;--amber:#ffead2;font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--field);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}button,select,input{font:inherit;color:inherit}button,select,input[type=text],input[type=number]{border:1px solid #afbeb7;background:#fff;min-height:38px;max-width:100%;padding:6px 12px;border-radius:5px;font-size:14px}button,select{cursor:pointer}button:enabled:hover{background:#ecf6f2;border-color:var(--teal)}button.solid{background:var(--teal);color:white;border-color:var(--teal)}button.solid:enabled:hover{background:#004e45}button:disabled{color:#73847c;background:#f3f6f5;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #b56519;outline-offset:3px}input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.03em;font-weight:670}h2{font-size:17px;line-height:1.45;font-weight:640}h3{font-size:14px}
+main{max-width:1296px;margin:0 auto;padding:26px 42px 44px}.line,header,.toolbar,.filters,.tools,.tabs,.states,.stripe,.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:22px}.name p,.tiny,.subtitle,footer{color:var(--muted);font-size:13px;line-height:1.65}.name p{margin-top:3px}.tools{gap:8px}.stripe{border-bottom:1px solid var(--rule);background:white;padding:18px 20px}.tabs,.filters{gap:4px;background:#eaf0eb;padding:4px;border-radius:7px}.tabs button,.filters button{min-height:33px;padding:4px 14px;border:1px solid transparent;background:none;color:var(--muted);font-weight:530}.tabs button[aria-pressed=true],.filters button[aria-pressed=true]{color:#15574d;border-color:#cbd9d2;background:white;box-shadow:0 1px 2px #213f3410;font-weight:650}
+.overview{background:white;border:1px solid #d6dfd7;border-radius:11px;overflow:hidden}.interval{color:var(--muted);font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.status{font-size:13px;color:#246352;background:#e2f1e8;border-radius:4px;padding:3px 7px}.status.check{color:#843c12;background:#ffedda}
+.metrics{display:grid;grid-template-columns:1.18fr 1.13fr 1.1fr 1fr;padding:19px 21px 20px;gap:20px}.metric{border-right:1px solid var(--rule);min-width:0}.metric:last-child{border:0}.metric>span{display:block;color:var(--muted);font-size:14px}.metric .num{font:580 clamp(27px,3.2vw,43px)/1.16 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.03em;color:var(--dark)}.metric:first-child .num{color:#00685c}.metric .num.pending{font-size:27px;color:#924416;line-height:1.8}.metric .suffix{font:500 18px/1 Arial,sans-serif;color:var(--muted);margin-left:4px}.figure{display:flex;align-items:baseline;min-height:48px;margin:6px 0 5px;gap:1px}.metric p{font-size:13px;color:var(--muted);padding-right:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}.pair>section{padding:21px 22px 18px;min-width:0}.pair>section:first-child{border-right:1px solid var(--rule)}.section-title{min-height:41px;gap:7px}.tiny.unit{font-size:12px}.subtitle{margin:4px 0 8px}.canvas{width:100%;height:248px;display:block;overflow:visible;user-select:none}.chart-footer{font-size:13px;color:#385047;padding:11px 0 0;border-top:1px solid #e3e9e4;min-height:48px}.filters button{font-size:13px;padding:4px 10px;min-width:35px}.filters{padding:3px;gap:1px}.key{font-size:12px;display:inline-flex;align-items:center;gap:5px;color:#4e655b;margin-right:9px}.key:before{content:"";display:block;background:var(--key);width:10px;height:10px;border-radius:2px}.hoverable{cursor:pointer}.hoverable:focus-visible{outline:none}.hoverable:focus-visible rect.bar,.hoverable:hover rect.bar{stroke:#121e1a;stroke-width:2.5}.plot-label{font-size:12px;fill:#465f57}.label-number{font:600 14px "Helvetica Neue",Arial,"PingFang SC",sans-serif;fill:#163d36}.chart-help{font-size:12px;fill:#51655c}.flags{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;margin-top:18px}.card{background:#fff;border:1px solid #d6dfd7;border-radius:10px;padding:19px 21px;min-width:0}.note{color:var(--muted);font-size:13px;line-height:1.7}.info{border-left:3px solid var(--teal);padding:9px 11px;background:#edf6f1;font-size:13px;color:#27574c;line-height:1.65;margin:10px 0}.info.alert{background:#fff3df;color:#844619;border-color:#bc662b}
+.edit{display:grid;grid-template-columns:minmax(100px,1fr) minmax(160px,1.7fr) auto;gap:8px;margin:12px 0 10px;align-items:end}.edit label{display:grid;gap:4px;color:#455c54;font-size:13px}.edit input{color:var(--ink);width:100%;min-width:0;padding-inline:8px}.minor{display:flex;flex-wrap:wrap;gap:8px}.minor button{border:none;background:#ebf1ee;font-size:13px;padding:6px 10px;min-height:35px}.minor .remove{background:#fff1e3;color:#834018}.changes{color:#58685f;font-size:13px;margin-top:11px}.toggles{display:grid;gap:8px;margin:9px 0}.toggles label{display:flex;align-items:center;gap:9px;min-height:27px;font-size:14px}.issues{list-style:none;padding:0;margin:6px 0 0;font-size:13px}.issues li{border-top:1px solid #d9e4de;padding:8px 0}.issues button{border:0;padding:2px 0;color:#006255;font-size:13px;text-align:left;min-height:30px;text-decoration:underline;text-underline-offset:3px}.evidence{background:#fff;border:1px solid #d6dfd7;border-radius:10px;padding:18px 21px;margin-top:18px;min-width:0}.scroll{overflow:auto;scrollbar-width:thin}.evidence table{width:100%;min-width:620px;font-size:13px;border-collapse:collapse;text-align:right;margin-top:14px}td,th{padding:8px 9px;white-space:nowrap;border-bottom:1px solid #e4eae6}th{font-size:13px;background:#f0f4f1;font-weight:580}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}.sel{background:#eef7f4;font-weight:570}.rowError{color:#913e11;font-weight:bold;background:#fff2dd}.event{box-shadow:inset 3px 0 #d7923a}.history{padding-top:14px;margin-top:13px;border-top:1px solid var(--rule)}summary{cursor:pointer;font-size:14px;font-weight:610}#log{padding:0 0 0 23px;font-size:13px;color:#445b50;max-height:220px;overflow:auto;overflow-wrap:anywhere}#log li{padding:4px 0}.screen-status{min-height:18px;font-size:13px;color:var(--teal);margin-top:5px}.screen-status:empty{display:none}.caption{font-size:12px;color:#4f665c;margin-top:10px}footer{margin-top:18px}.result-warning{font-size:13px;color:#7e3912;margin-top:7px}.result-warning:empty{display:none}
+@media(max-width:1040px){main{padding:18px 21px 34px}.metrics{gap:12px}.metric p{font-size:12px}.flags{gap:14px}.pair>section,.card,.evidence{padding:16px}.edit{grid-template-columns:1fr 1.6fr}.edit button{grid-column:1/-1}.canvas{height:222px}.metric .suffix{font-size:16px}.filters button{padding:3px 6px}.section-title{min-height:37px}.interval{gap:7px}.stripe{padding:14px 16px}}
+@media(max-width:815px){main{max-width:680px;padding:16px 15px 38px}.pair,.flags{grid-template-columns:minmax(0,1fr)}.pair>section:first-child{border-right:0;border-bottom:1px solid var(--rule)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;padding:16px}.metric:nth-child(even){border:0}.metric .num{font-size:34px}.figure{min-height:36px;margin:3px 0}.metric .num.pending{line-height:1.43;font-size:23px}.stripe{gap:10px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.interval{font-size:13px}.tabs button{padding:5px}.flags,.evidence{margin-top:13px}.edit{grid-template-columns:1fr 1.4fr auto}.edit button{grid-column:auto}.canvas{height:215px}.chart-footer{min-height:0}.section-title{min-height:25px}.line{gap:6px}header{margin-bottom:13px}.metric p{padding-right:6px}.tools button{min-height:36px}.note,.chart-footer{font-size:13px}}
+@media(max-width:510px){.edit{grid-template-columns:minmax(70px,1fr) minmax(100px,1.5fr)}.edit button{grid-column:1/-1}.timeLabel{font-size:12px}.card,.evidence,.pair>section{padding:13px}.metric .num{font-size:30px}.interval{width:100%;justify-content:space-between}.metric p{font-size:12px}.filters button{font-size:12px;min-width:33px}.plot-label{font-size:10.7px}.label-number{font-size:12px}.tools{width:100%}.tools button{flex:auto}.tabs button{font-size:13px}.legend{display:block}.metrics{padding:12px;gap:13px}.metric>span{font-size:13px}.hint{font-size:12px}h2{font-size:16px}.toggles label{font-size:13px}.minor button{flex:auto}.section-title h2{margin-right:5px}.stripe{padding:12px}.name p{font-size:12px}}
+@media(max-width:370px){main{padding:12px 9px}.metric .num{font-size:25px}.metric .suffix{font-size:14px}.card,.evidence,.pair>section{padding:12px}.metric p{font-size:12px}.key{margin-right:5px}.interval{font-size:12px}.canvas{height:203px}.section-title{align-items:flex-start}.tabs button{padding:5px 1px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<main>
+<header>
+ <div class="name"><h1>蒸汽总分表的去向</h1><p>染整车间　2026 年 10 月 16 日生产日　合成数据</p></div>
+ <div class="tools"><button id="undo" disabled>撤销校正</button><button id="reset">恢复原始读数</button><button id="download" class="solid">导出核算</button></div>
+</header>
+<section class="overview" aria-label="各班蒸汽平衡">
+ <div class="stripe">
+  <div class="tabs" role="group" aria-label="选择班次"><button data-range="0" aria-pressed="true">全天</button><button data-range="1" aria-pressed="false">早班</button><button data-range="2" aria-pressed="false">中班</button><button data-range="3" aria-pressed="false">夜班</button></div>
+  <div class="interval"><span id="clock" class="timeLabel"></span><span class="status" id="status" role="status"></span></div>
+ </div>
+ <div class="metrics" aria-live="polite">
+  <div class="metric"><span>未分摊差额</span><div class="figure"><span class="num" id="resid"></span><span class="suffix">t</span></div><p id="reason"></p></div>
+  <div class="metric"><span>总表增量</span><div class="figure"><span class="num" id="total"></span><span class="suffix">t</span></div><p id="totalNote"></p></div>
+  <div class="metric"><span>分表合计</span><div class="figure"><span class="num" id="allocated"></span><span class="suffix">t</span></div><p id="branchNote"></p></div>
+  <div class="metric"><span>差额占比</span><div class="figure"><span class="num" id="ratio"></span><span class="suffix">%</span></div><p>差额除以总表增量</p></div>
+ </div>
+ <div class="pair">
+  <section>
+   <div class="section-title"><h2>蒸汽分摊</h2><span class="tiny unit">单位为吨（t）</span></div>
+   <p class="subtitle" id="chartNote">从总用量中依次扣除 A、B、C 三条支路。</p>
+   <svg class="canvas" id="waterfall" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="分摊瀑布图，选择柱体可追踪表计"></svg>
+   <p id="equation" class="chart-footer"></p>
+  </section>
+  <section>
+   <div class="section-title"><h2>表计追踪</h2><div class="filters" role="group" aria-label="查看各表累计数"><button data-meter="0" aria-pressed="false">总表</button><button data-meter="1" aria-pressed="false">A</button><button data-meter="2" aria-pressed="false">B</button><button data-meter="3" aria-pressed="true">C</button></div></div>
+   <p id="traceNote" class="subtitle"></p>
+   <svg class="canvas" id="trend" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="按实际时间绘制的累积读数"></svg>
+   <p id="detail" class="chart-footer"></p>
+  </section>
+ </div>
+</section>
+<div class="flags">
+ <section class="card">
+  <div class="line"><h2>支表 C 换表单</h2><span class="tiny">10 月 16 日 12:00</span></div>
+  <p class="note">交接记录 C-SWAP-01 载明旧表终值 100 t，新表起值 0 t。此处修改影响早班和全天。</p>
+  <div id="work" class="info"></div>
+  <form id="adjust" class="edit" novalidate>
+   <label>旧表终值（t）<input type="number" id="terminal" autocomplete="off" inputmode="decimal" value="100" step="0.001" min="95" max="9999.999" required></label>
+   <label>核对依据<input type="text" id="source" value="交接单 C-SWAP-01" maxlength="90" required></label>
+   <button class="solid" type="submit">录入终值</button>
+  </form>
+  <div class="minor"><button class="remove" id="remove">撤下终值</button><button id="restore">用交接单补录</button></div>
+  <p class="result-warning" id="error" role="alert"></p>
+  <p class="changes" id="latest"></p>
+ </section>
+ <section class="card">
+  <div class="line"><h2>异常复核</h2><span class="tiny">改变条件可立即重算</span></div>
+  <div class="toggles">
+   <label><input type="checkbox" id="missingEvent">隐藏支表 C 的换表事件</label>
+   <label><input type="checkbox" id="missingB">移除交班时支表 B 的 16:00 读数</label>
+   <label><input type="checkbox" id="rollbackA">模拟支表 A 在 22:00 无记录回退</label>
+  </div>
+  <div id="verdict" class="info"></div>
+  <ul id="issues" class="issues" aria-live="polite"></ul>
+ </section>
+</div>
+<section class="evidence">
+ <div class="line"><h2>抄表记录</h2><span class="tiny" id="rangeCount"></span></div>
+ <div class="scroll" tabindex="0" aria-label="可横向滚动查看全部读数">
+ <table><thead><tr><th>时间</th><th>总表</th><th>支表 A</th><th>支表 B</th><th>旧表 C</th><th>新表 C</th><th>记录说明</th></tr></thead><tbody id="data"></tbody></table>
+ </div>
+ <p class="caption">“—”表示该表计此时尚未启用或已退出。缺失读数单独标明。班次共享边界读数，每个时段只计一次。窄屏可左右滚动表格。</p>
+ <details class="history" id="history"><summary id="histTitle">校正记录</summary><ol id="log"></ol></details>
+ <p id="exportStatus" class="screen-status" role="status"></p>
+</section>
+<footer>数据仅用于离线教学。总分表差额可能来自计量误差、不同步或未覆盖的用汽点，具体原因需另行核查。页面关闭后本次校正会清空。</footer>
+</main>
+<script type="text/plain" id="input-data">time,total_t,A_t,B_t,C_old_t,C_new_t,event
+2026-10-16T08:00:00+08:00,2000,500,300,90,,
+2026-10-16T10:00:00+08:00,2013,504,303,95,,
+2026-10-16T12:00:00+08:00,2028,511,306,100,0,C-SWAP-01
+2026-10-16T14:00:00+08:00,2040,516,310,,2,
+2026-10-16T16:00:00+08:00,2050,520,313,,4,
+2026-10-16T18:00:00+08:00,2062,525,316,,7,
+2026-10-16T20:00:00+08:00,2071,530,319,,8,
+2026-10-16T22:00:00+08:00,2080,534,322,,10,
+2026-10-17T00:00:00+08:00,2088,537,324,,12,
+2026-10-17T02:00:00+08:00,2096,540,327,,13,
+2026-10-17T04:00:00+08:00,2104,544,330,,13.5,
+2026-10-17T06:00:00+08:00,2112,547,332,,15,
+2026-10-17T08:00:00+08:00,2120,550,334,,16,</script>
+<script id="engine">
+'use strict';
+const Steam=(()=>{
+ const names=['总表','支表 A','支表 B','支表 C'], ranges=[[0,12],[0,4],[4,8],[8,12]];
+ const integers=s=>{
+  if(typeof s!=='string'||!/^\d{1,4}(?:\.\d{1,3})?$/.test(s))throw RangeError('读数应为非负吨数，最多三位小数');
+  return Math.round(Number(s)*1000);
+ };
+ function read(raw){
+  const lines=raw.trim().split(/\r?\n/);
+  if(lines.shift()!=='time,total_t,A_t,B_t,C_old_t,C_new_t,event'||lines.length!==13)throw Error('读取列名或记录数有误');
+  const seen=new Set();
+  const rows=lines.map(str=>{
+   const cell=str.split(','),iso=cell[0],t=Date.parse(iso);
+   if(!Number.isFinite(t)||cell.length!==7||seen.has(t))throw Error('时刻缺失或重复');
+   seen.add(t);return {t,iso,v:cell.slice(1,6).map(item=>item===''?null:integers(item)),event:cell[6]};
+  }).sort((a,b)=>a.t-b.t);
+  rows.forEach((r,i)=>{if(r.t!==Date.parse('2026-10-16T08:00:00+08:00')+7200000*i)throw Error('时间间隔有误')});
+  return rows;
+ }
+ function defaults(){return {old:100000,noEvent:false,noB:false,dropA:false,source:'交接单 C-SWAP-01'}}
+ function apply(rows,options){
+  return rows.map((r,i)=>{
+   const v=r.v.slice();if(i===2)v[3]=options.old;
+   if(i===4&&options.noB)v[2]=null;
+   if(i===7&&options.dropA)v[1]=490000;
+   return {...r,v,event:options.noEvent&&i===2?'':r.event};
+  });
+ }
+ function sum(rows,range=0){
+  const [lo,hi]=ranges[range],delta=[0,0,0,0],pieces=[],errors=[];
+  const fail=(m,i,reason)=>{
+    if(!errors.some(x=>x.i===i&&x.m===m&&x.reason===reason))errors.push({m,i,reason});
+    delta[m]=null;
+  };
+  for(let end=lo+1;end<=hi;end++){
+   const a=rows[end-1],b=rows[end];
+   if(!a||!b||b.t-a.t!==7200000)throw Error('缺少完整的两小时记录');
+   const part=[];
+   for(let m=0;m<4;m++){
+    const c=m===3&&end>2?4:m;
+    let p=a.v[c],q=b.v[c];
+    if(m===3&&end===2&&b.event!=='C-SWAP-01'){
+     fail(m,end,'旧表和新表缺少换表凭据');part.push(null);continue;
+    }
+    if(!Number.isSafeInteger(p)||p<0||!Number.isSafeInteger(q)||q<0){
+     const bad=Number.isSafeInteger(p)&&p>=0?end:end-1;
+     fail(m,bad,(c===3&&bad===2?'旧表终值':c===4&&bad===2?'新表起值':'边界读数')+'缺失或无效');
+     part.push(null);continue;
+    }
+    if(q<p){fail(m,end,'累计数倒退且无有效事件');part.push(null);continue}
+    part.push(q-p);if(delta[m]!==null)delta[m]+=q-p;
+   }
+   pieces.push({end,part});
+  }
+  const branches=delta.slice(1).every(Number.isSafeInteger)?delta[1]+delta[2]+delta[3]:null;
+  const residual=branches===null||delta[0]===null?null:delta[0]-branches;
+  const ratio=residual===null||delta[0]===0?null:100*residual/delta[0];
+  return {lo,hi,delta,branches,residual,ratio,pieces,errors};
+ }
+ return {names,ranges,integers,read,defaults,apply,sum};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg', raw=Steam.read($('input-data').textContent);
+const original=Steam.defaults();original.old=raw[2].v[3];
+let options={...original},active=0,selected=3,rows,stats,undo=[],historyLog=[];
+const names=Steam.names,periods=['全天','早班','中班','夜班'],groups=['总表','支表 A','支表 B','支表 C','差额'];
+const colors=['#21463e','#429187','#3d72a1','#82669d','#d38a37'];
+const tag=(parent,name,props,content)=>{const el=document.createElementNS(ns,name);for(const [k,v] of Object.entries(props))el.setAttribute(k,String(v));if(content!==undefined)el.textContent=content;parent.append(el);return el};
+const d=x=>x===null?'待核':Number((x/1000).toFixed(3)).toString(),t=x=>x===null?'待核':d(x)+' t';
+const time=i=>rows[i].iso.slice(11,16),stamp=i=>rows[i].iso.slice(5,10)+' '+time(i);
+const statusText=g=>g.residual===null?'待核':g.residual<0?'分表超出总表':g.delta[0]===0?'总量为零':'读数齐全';
+const readable=x=>x===null?'缺失':String(x/1000);
+function setMetric(id,x){
+ const v=$(id);v.textContent=x;v.nextElementSibling.hidden=['待核','无基数'].includes(x);
+ v.style.fontSize=x.length>=7?'clamp(16px, 3vw, 25px)':x.length>=5?'clamp(22px, 3vw, 34px)':'';
+ v.classList.toggle('pending',v.nextElementSibling.hidden);
+}
+function report(){
+ const s=stats;
+ $('clock').textContent=stamp(s.lo)+' 至 '+stamp(s.hi);
+ $('status').textContent=statusText(s);$('status').classList.toggle('check',s.residual===null||s.residual<0||s.delta[0]===0);
+ setMetric('resid',d(s.residual));setMetric('total',d(s.delta[0]));setMetric('allocated',d(s.branches));setMetric('ratio',s.ratio===null?(s.delta[0]===0?'无基数':'待核'):s.ratio.toFixed(2));
+ $('totalNote').textContent=readable(rows[s.hi].v[0])+' − '+readable(rows[s.lo].v[0])+' t';
+ $('branchNote').textContent=s.branches===null?'有支表缺少有效增量':s.delta.slice(1).map(d).join(' + ')+' t';
+ $('reason').textContent=s.residual===null?'需补齐表计依据':s.residual<0?'分表合计高于总表':'总表减去三路分表';
+ $('chartNote').textContent=s.residual===null?'缺项时分别展示已核增量，未核项留空。':'从总用量中依次扣除 A、B、C 三条支路。';
+ $('equation').textContent=s.residual===null?'有未核实的读数，暂停分摊和差额计算。':s.delta.map(d).join(' − ')+' = '+t(s.residual)+(s.residual<0?'，请检查边界及计量范围。':'');
+ $('rangeCount').textContent=(s.hi-s.lo+1)+' 个时点，累计读数单位为吨（t）';
+ document.querySelectorAll('[data-range]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.range)===active)));
+ document.querySelectorAll('[data-meter]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.meter)===selected)));
+}
+function svgBox(id){
+ const a=$(id);a.replaceChildren();const w=Math.round(a.getBoundingClientRect().width),h=Math.round(a.getBoundingClientRect().height);
+ a.setAttribute('viewBox','0 0 '+w+' '+h);return {a,w,h};
+}
+function label(root,x,y,txt,cls='plot-label',align='middle'){return tag(root,'text',{x,y,class:cls,'text-anchor':align},txt)}
+function rule(a,x1,y1,x2,y2,c='#dbe4df',dash='none'){tag(a,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':1,'stroke-dasharray':dash})}
+function axis(a,lo,hi,w,h,left,top=23){
+ const bot=h-39,range=hi-lo||1000;
+ const y=v=>bot-(v-lo)/range*(bot-top);
+ for(let i=0;i<=4;i++){
+  const val=lo+range*i/4,yy=y(val);rule(a,left,yy,w-9,yy);label(a,left-7,yy+4,String(+((val/1000).toFixed(2))),'chart-help','end');
+ }
+ if(lo<=0&&hi>=0)rule(a,left,y(0),w-9,y(0),'#8caaa0');
+ return y;
+}
+function waterfall(){
+ const {a,w,h}=svgBox('waterfall'),s=stats,valid=s.residual!==null;
+ const vals=[...s.delta,s.residual],u=w<330?40:47,pitch=(w-u-10)/5,bw=Math.min(pitch*.64,59);
+ let base=0;const bars=[];
+ for(let m=0;m<5;m++){
+  const v=vals[m],a0=!valid||m===0||m===4?0:base;
+  const a1=v===null?null:!valid||m===0||m===4?v:base-v;
+  if(a1!==null)base=a1;bars.push({a0,a1,v});
+ }
+ const top=Math.max(1000,...(valid?[s.delta[0]]:vals.filter(x=>x!==null)),...bars.map(v=>v.a0)),low=Math.min(0,s.residual??0,...bars.map(v=>v.a1??0));
+ const y=axis(a,low,top,w,h,u,25);
+ bars.forEach(({a0,a1,v},i)=>{
+  const cx=u+pitch*(i+.5),xx=cx-bw/2;
+  if(valid&&i>0){const yy=y(i===4?s.residual:a0);rule(a,xx-(pitch-bw),yy,xx,yy,'#64796f','4 3')}
+  const cluster=tag(a,'g',i<4?{class:'hoverable',tabindex:0,role:'button','aria-label':'追踪'+groups[i]+'，'+t(v),'data-col':i}:{});
+  if(i<4){
+   tag(cluster,'rect',{x:cx-pitch/2+1,y:6,width:pitch-2,height:h-11,fill:'transparent'});
+   const activate=()=>choose(i,true);cluster.addEventListener('click',activate);
+   cluster.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();activate();$('waterfall').querySelector('[data-col="'+i+'"]')?.focus()}});
+  }
+  if(v===null)label(cluster,cx,y(0)-12,'待核','label-number');
+  else{
+   const py=Math.min(y(a0),y(a1)),hh=Math.max(1,Math.abs(y(a1)-y(a0)));
+   tag(cluster,'rect',{x:xx,y:py,width:bw,height:hh,fill:colors[i],rx:2,class:'bar'});
+   const number=label(cluster,cx,py-8,(valid&&i>0&&i<4&&v>0?'−':'')+d(v),'label-number');
+   if(number.getComputedTextLength()>pitch-3)number.style.fontSize=Math.max(8,(pitch-3)*parseFloat(getComputedStyle(number).fontSize)/number.getComputedTextLength())+'px';
+  }
+  label(cluster,cx,h-15,w<385?['总','A','B','C','差额'][i]:groups[i]);
+  if(i===selected)tag(cluster,'rect',{x:cx-11,y:h-9,width:22,height:2,fill:colors[i]});
+ });
+}
+function trend(){
+ const {a,w,h}=svgBox('trend'),{lo,hi,delta}=stats,m=selected;
+ const segs=m===3?[{idx:3,a:lo,b:Math.min(hi,2),name:'旧表 C',color:'#704f8c'},{idx:4,a:Math.max(lo,2),b:hi,name:'新表 C',color:'#067467'}].filter(s=>s.a<=s.b):[{idx:m,a:lo,b:hi,name:names[m],color:colors[m]}];
+ const vals=segs.flatMap(s=>rows.slice(s.a,s.b+1).map(r=>r.v[s.idx])).filter(Number.isSafeInteger);
+ let bottom=Math.min(...vals),top=Math.max(...vals);
+ if(bottom===top){top+=1000;bottom=Math.max(0,bottom-1000)}
+ const u=top/1000>=1000?60:49, xx=i=>u+(i-lo)/(hi-lo)*(w-u-13), y=axis(a,bottom,top,w,h,u,21);
+ const flags=stats.errors.filter(e=>e.m===m);
+ $('traceNote').replaceChildren();
+ for(const s of segs){
+  const key=document.createElement('span');key.className='key';key.style.setProperty('--key',s.color);key.textContent=s.name;$('traceNote').append(key);
+ }
+ $('traceNote').append('累计读数（t）');
+ const n=hi-lo;for(let i=lo;i<=hi;i++){
+  if((i-lo)%(n===12?(w<355?4:2):1)!==0)continue;
+  label(a,xx(i),h-15,time(i),'plot-label',i===hi?'end':i===lo?'start':'middle');
+ }
+ if(segs.length===2){
+  rule(a,xx(2),17,xx(2),h-33,'#aa5e1a','4 4');
+  label(a,xx(2)+8,15,options.noEvent?'缺换表单':'12:00 换表','chart-help','start');
+ }
+ for(const s of segs){
+  let line='',prev=null;
+  for(let i=s.a;i<=s.b;i++){
+   const v=rows[i].v[s.idx],x=xx(i);
+   if(v===null){prev=null;continue}
+   line+=(prev===null||v<prev?'M':'L')+x+' '+y(v)+' ';prev=v;
+  }
+  tag(a,'path',{class:'curve',d:line,stroke:s.color,fill:'none','stroke-width':2.5,'stroke-linejoin':'round'});
+  for(let i=s.a;i<=s.b;i++){
+   const v=rows[i].v[s.idx];if(v===null)continue;
+   const point=tag(a,'circle',{cx:xx(i),cy:y(v),r:i===2&&m===3?5:3.6,fill:s.color,stroke:'white','stroke-width':1.2});
+   tag(point,'title',{},stamp(i)+' '+s.name+' '+t(v));
+  }
+ }
+ for(const e of flags)tag(a,'circle',{cx:xx(e.i),cy:h-32,r:4,stroke:'#9b3a0c',fill:'#ffdfad','stroke-width':1.3});
+ const detail=segs.map(s=>s.name+' '+readable(rows[s.a].v[s.idx])+' 至 '+readable(rows[s.b].v[s.idx])+' t').join('，');
+ $('detail').textContent=detail+'。'+(delta[m]===null?'本班增量待核。':'增量 '+t(delta[m])+'。');
+ a.setAttribute('aria-label',$('detail').textContent);
+}
+function warnings(){
+ const a=stats.errors;
+ $('work').textContent=options.noEvent?'换表凭据已隐藏，支表 C 的跨表差额暂停计算。':options.old===null?'旧表终值缺失。新表已从 0 t 开始，旧表增量仍待核。':'旧表 '+d(options.old)+' − 90 = '+d(options.old-90000)+' t。新表自 0 t 起，全天另计 '+t(rows[12].v[4])+'。';
+ $('work').classList.toggle('alert',!!options.noEvent||options.old===null);
+ $('verdict').textContent=a.length?'当前范围有 '+a.length+' 处待核。选择下方记录可定位到对应表计。':stats.residual<0?'分表合计超过总表。保留负差额，另查同步和计量边界。':stats.delta[0]===0?'当前范围总表增量为零，差额占比没有有效分母。':'当前范围逐段完整。全部 '+stats.pieces.length+' 个两小时时段均有有效起止值。';
+ $('verdict').classList.toggle('alert',!!a.length||stats.residual<0||stats.delta[0]===0);
+ const issues=$('issues');issues.replaceChildren();
+ for(const f of a){const li=document.createElement('li'),b=document.createElement('button');b.textContent=stamp(f.i)+'　'+names[f.m]+'　'+f.reason;b.onclick=()=>{choose(f.m);$('trend').scrollIntoView({block:'center'});document.querySelector('[data-meter="'+f.m+'"]').focus({preventScroll:true})};li.append(b);issues.append(li)}
+ $('latest').textContent='当前依据为'+options.source+'。';$('histTitle').textContent='校正记录（'+historyLog.length+'）';$('undo').disabled=!undo.length;
+ $('remove').disabled=options.old===null;
+ const log=$('log');log.replaceChildren();
+ for(const str of [...historyLog].reverse()){const l=document.createElement('li');l.textContent=str;log.append(l)}
+}
+function dataTable(){
+ const tb=$('data');tb.replaceChildren();
+ for(let i=stats.lo;i<=stats.hi;i++){
+  const r=rows[i],tr=tb.insertRow(),v=r.v;tr.insertCell().textContent=stamp(i);if(i===2)tr.className='event';
+  v.forEach((value,k)=>{
+   const cell=tr.insertCell(),expected=k<3||(k===3&&i<=2)||(k===4&&i>=2);
+   cell.textContent=expected?readable(value):'—';if(Math.min(3,k)===selected)cell.className='sel';
+   if(expected&&(value===null||stats.errors.some(e=>e.i===i&&e.m===Math.min(3,k))))cell.className='rowError';
+  });
+  const note=tr.insertCell();
+  note.textContent=i===2?options.noEvent?'缺换表凭据':options.old===null?'缺终值':'换表交接':i===4&&options.noB?'交班漏报':i===7&&options.dropA?'无事件回退':i%4===0?'班次边界':'正常抄表';
+ }
+}
+function render(){
+ rows=Steam.apply(raw,options);stats=Steam.sum(rows,active);
+ $('missingEvent').checked=options.noEvent;$('missingB').checked=options.noB;$('rollbackA').checked=options.dropA;
+ $('terminal').value=options.old===null?'':d(options.old);$('source').value=options.source;
+ report();waterfall();trend();warnings();dataTable();
+}
+function choose(i,refocus=false){
+ selected=i;report();waterfall();trend();dataTable();
+ if(refocus&&innerWidth<816)$('trend').scrollIntoView({block:'center'});
+}
+function change(patch,why){
+ undo.push({...options});options={...options,...patch};
+ historyLog.push((historyLog.length+1)+'　'+why);$('error').textContent='';$('exportStatus').textContent='';render();
+}
+document.querySelectorAll('[data-range]').forEach(el=>el.onclick=()=>{active=Number(el.dataset.range);$('error').textContent='';$('exportStatus').textContent='';render()});
+document.querySelectorAll('[data-meter]').forEach(el=>el.onclick=()=>choose(Number(el.dataset.meter)));
+$('adjust').onsubmit=e=>{
+ e.preventDefault();let n;const src=$('source').value.trim();
+ try{n=Steam.integers($('terminal').value);if(n<raw[1].v[3])throw Error('旧表终值低于 10:00 的读数 95 t。请复核凭据。');if(!src)throw Error('请记录本次读数的核对依据。')}
+ catch(error){$('error').textContent=error.message;return}
+ change({old:n,source:src},'旧表 C 终值从 '+readable(options.old)+' 改为 '+d(n)+' t，依据为'+src+'。');
+};
+$('remove').onclick=()=>change({old:null},'撤下旧表 C 的终值 '+t(options.old)+'，保留换表时点。');
+$('restore').onclick=()=>change({old:original.old,source:original.source,noEvent:false},'从交接单 C-SWAP-01 补录旧表 C 终值 100 t，并恢复换表凭据。');
+for(const [id,key,what]of [['missingEvent','noEvent','C 的换表凭据缺失'],['missingB','noB','B 在 16:00 漏报'],['rollbackA','dropA','A 在 22:00 回退到 490 t']]){
+ $(id).onchange=e=>change({[key]:e.target.checked},(e.target.checked?'模拟':'取消模拟')+what+'。');
+}
+$('undo').onclick=()=>{
+ if(!undo.length)return;
+ const then=undo.pop();historyLog.push((historyLog.length+1)+'　撤销上次校正，恢复旧表终值 '+readable(then.old)+'，依据为'+then.source+'。');options=then;
+ $('error').textContent='';$('exportStatus').textContent='';render();
+};
+$('reset').onclick=()=>{active=0;selected=3;change(original,'恢复全部初始读数和换表单。')};
+$('download').onclick=()=>{
+ const a=[['范围','起点','终点','总表_t','A_t','B_t','C_t','分表合计_t','差额_t','比例_pct','状态']];
+ Steam.ranges.forEach((pair,j)=>{const s=Steam.sum(rows,j);a.push([periods[j],stamp(pair[0]),stamp(pair[1]),...s.delta.map(d),d(s.branches),d(s.residual),s.ratio===null?(s.delta[0]===0?'无基数':'待核'):s.ratio.toFixed(2),statusText(s)])});
+ a.push([],['时点','总表_t','支表A_t','支表B_t','旧C_t','新C_t','事件']);
+ for(const r of rows)a.push([r.iso,...r.v.map(v=>v===null?'':d(v)),r.event]);
+ a.push([],['核算依据',options.source],['校正序列'],...historyLog.map(v=>[v]));
+ const csv=s=>{let v=String(s);if(/^[\s\uFEFF]*[=+@-]/.test(v)&&!/^-\d+(?:\.\d+)?$/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+a.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.download='steam-balance-review.csv';link.href=url;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2200);$('exportStatus').textContent='已生成全天与三个班次的结果、当前读数和校正记录。';
+};
+window.addEventListener('resize',()=>{waterfall();trend()});render();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两份流水的差异清单 | 拆分核对练习</title>
+<style>
+:root{font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f2f5f6;color:#192f3d;--ink:#192f3d;--sub:#4b6270;--border:#d3dfe2;--blue:#17579b;--green:#056d5d;--amber:#934d10;--amberLite:#fff4df}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,ul{margin:0}button,select{cursor:pointer;font:inherit;font-size:14px;font-weight:530;background:white;border:1px solid #adbec7;color:var(--ink);border-radius:6px;min-height:39px;max-width:100%;padding:7px 12px}button:hover,select:hover{background:#edf6f8;border-color:#246184}button:disabled{color:#6a7b85;border-color:#d5dfe5;cursor:default;background:#f0f3f5}button.primary{background:#165281;color:white;border-color:#165281}button.primary:hover{background:#0c395d}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #d5823d;outline-offset:3px}main{max-width:1190px;margin:auto;padding:26px 35px 42px}h1{font-size:clamp(25px,2.9vw,35px);font-weight:660;letter-spacing:-.025em;line-height:1.34}h2{font-size:17px;font-weight:630}p,.sub,footer,summary{font-size:13px;color:var(--sub)}header,.row,.buttons,.range,.mint,.scenario,.actions,.labels,.import,.ends,.connect,.legend,.choose,.io{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:20px}header p{font-size:14px;margin-top:5px}.buttons{gap:8px}.scenario{gap:4px;border-radius:7px;background:#e0e8ed;padding:4px}.scenario button{min-height:34px;padding:5px 13px;color:#435967;border:1px solid transparent;background:none}.scenario button[aria-pressed=true]{color:#124674;background:white;box-shadow:0 1px 3px #18394819;border-color:#ccd7dd}.range{gap:9px;font-size:14px;color:var(--sub)}.range select{padding:7px 9px}.sheet{margin-top:16px;background:white;border:1px solid var(--border);border-radius:11px;overflow:hidden}.counts{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 20px 17px;gap:18px;border-bottom:1px solid var(--border)}.counts>div{border-right:1px solid #dae3e8}.counts>div:last-child{border:0}.counts dt{font-size:13px;color:var(--sub)}.counts dd{font:600 33px/1.4 "Helvetica Neue",Arial,sans-serif}.counts dd small{font-size:13px;font-weight:500;color:var(--sub)}.counts #later{color:var(--amber)}.counts #auto{color:var(--green)}.section{padding:17px 21px}.legend{gap:13px;color:#475f6c;font-size:12px}.legend span{display:flex;gap:6px;align-items:center}.legend span:before{content:"";width:22px;height:0;border-top:3px solid var(--col)}.legend .maybe:before{border-top-style:dashed}.intro{margin:10px 0 14px;font-size:14px;background:#edf4f8;padding:10px 13px;border-left:3px solid #407aa0;color:#28485b}.intro.alert{background:#fff4df;color:#704114;border-color:#c4812a}
+.labels{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1.3fr);gap:0;padding:10px 0 8px;color:#395363;font-size:13px;font-weight:620}.labels span:nth-child(2){text-align:center}.match{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1.3fr);align-items:center;padding:14px 0;border-top:1px solid #d5dfe4}.left,.right{min-width:0}.left{padding:14px 15px;background:#f2f6f9;border:1px solid #e1e9ec;border-radius:7px}.left strong{font:600 25px/1.3 "Helvetica Neue",Arial,sans-serif}.left b,.part b{font-weight:600;letter-spacing:.02em;font-size:14px}.left .sub{display:block;margin-top:4px}.badge{font-size:13px;color:var(--blue);font-weight:600}.badge.later{color:var(--amber)}.badge.done{color:var(--green)}.badge.none{color:#56616c}.badge.manual{color:#5b4090}.right{display:flex;flex-direction:column;gap:7px}.candidate{border:1px solid #cddbe0;border-radius:7px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:11px;padding:10px 13px}.candidate.suggest{background:#fffcf6;border-color:#ebc992}.candidate.islocked{border-color:#bdb3de;background:#faf9ff}.candidate.inuse{color:#667579;background:#f4f6f7;border-style:dashed}.part{display:grid;grid-template-columns:50px 62px minmax(75px,1fr);align-items:baseline;gap:0 6px;font-size:14px}.part .date{font-size:12px;color:var(--sub)}.part strong{text-align:right;font:550 16px "Helvetica Neue",Arial,sans-serif}.stack{flex:1;min-width:0}.stack .part+.part{border-top:1px solid #d7e0e5;padding-top:4px;margin-top:5px}.candidate button{padding:6px 10px;font-size:13px;color:#15547d;flex-shrink:0}.acceptTag{font-size:13px;white-space:nowrap;color:var(--green)}.inuse .acceptTag{color:#566778}.connector{position:relative;min-width:0;height:99%;min-height:70px}.connector svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.connector span{background:white;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 7px;white-space:nowrap;font-size:12px;text-align:center;font-weight:550;border-radius:4px;line-height:1.35}.empty{color:#5a6e79;padding:16px 12px;background:#f8fafb;border-radius:6px;font-size:14px}.subline{margin-top:10px;color:#51636e;font-size:13px}#matches{overflow-anchor:none}.plain{font-size:13px;padding:5px 10px}.below{display:grid;grid-template-columns:1.18fr 1fr;gap:15px}.below .sheet{padding:17px 20px;min-width:0}.below p{margin:5px 0}.loose{display:grid;grid-template-columns:1fr 1fr;gap:3px 21px;margin-top:11px}.loose>.part{padding:7px 0;border-bottom:1px solid #e3eaec}.loose>.part strong{font-size:14px}.io{gap:7px;justify-content:start;margin:12px 0}.io button{flex:auto;font-size:13px;padding-inline:8px}.links{font-size:13px;color:#225d84;text-decoration:underline;text-underline-offset:2px;background:none;padding:4px 0;min-height:30px;border:none}.inputBox{margin-top:9px}.call{font-size:13px;padding:9px 12px;background:#eef6f3;color:#145949;margin-top:11px;overflow-wrap:anywhere}.call.bad{background:#fff1dc;color:#7d3a13}.call:empty{display:none}#log{list-style:none;padding:0;margin-top:9px;max-height:200px;overflow-y:auto}#log li{font-size:13px;padding:6px 0;border-bottom:1px solid #dce4e7}footer{padding:16px 0;display:flex;gap:15px;align-items:start;justify-content:space-between;flex-wrap:wrap}summary{font-weight:550;cursor:pointer}details p{margin-top:7px;max-width:85ch}.pairCaption{display:none}#numbers{white-space:nowrap}
+@media(max-width:1050px){main{padding:21px}.labels,.match{grid-template-columns:minmax(0,1fr) 105px minmax(0,1.3fr)}.left{padding:12px}.left strong{font-size:23px}.section{padding:16px}.part{grid-template-columns:45px 55px minmax(65px,1fr)}.counts{gap:13px;padding-inline:16px}.counts dd{font-size:28px}.candidate{gap:7px}.loose{grid-template-columns:1fr}.scenario button{padding-inline:11px}.connector span{font-size:12px}.below .sheet{padding:15px}}
+@media(max-width:790px){main{padding:17px 14px;max-width:690px}.counts{grid-template-columns:repeat(3,1fr);gap:12px}.counts div:nth-child(3){border-right:none}.range{width:100%}.labels{display:none}.match{grid-template-columns:1fr;padding:15px 0}.connector{height:39px;min-height:39px;width:100%}.connector span{font-size:12px;transform:translate(-50%,-50%);padding:4px 10px}.connector svg{display:none}.connector:before{content:"";display:block;position:absolute;top:0;left:50%;height:100%;border-left:2px solid var(--edge)}.connector.alt:before{border-left-style:dashed}.pairCaption{display:block;color:var(--sub);font-size:12px;margin:0 0 7px}.below{grid-template-columns:minmax(0,1fr);gap:0}.legend{gap:11px}.counts dt{font-size:12px}.counts dd{font-size:26px}.section .row{gap:5px}.intro{font-size:13px;margin-top:10px}.loose{grid-template-columns:1fr 1fr}.sheet{margin-top:12px}.scenario{display:grid;width:100%;grid-template-columns:1fr 1fr}.scenario button{padding-inline:4px;font-size:14px}.buttons button{min-height:37px}header{margin-bottom:13px}header p{font-size:13px}}
+@media(max-width:480px){.section{padding:13px}.counts{padding:13px;gap:12px 9px}.counts dd{font-size:23px}.counts dt{font-size:12px}.candidate{padding:10px}.candidate .part{font-size:12px;grid-template-columns:41px 43px minmax(60px,1fr)}.part strong{font-size:15px}.candidate button{padding-inline:8px}.loose{grid-template-columns:1fr}.buttons{width:100%}.buttons button{flex:1;font-size:13px}.legend{gap:9px;font-size:11px}.legend span{gap:4px}.legend span:before{width:16px}.left strong{font-size:22px}.left b{font-size:14px}.counts{grid-template-columns:repeat(3,minmax(0,1fr))}.row{gap:5px}.section h2{font-size:16px}.acceptTag{font-size:12px}.range select{font-size:13px}.range{font-size:13px}}
+@media(max-width:350px){main{padding:12px 9px}.counts dt{font-size:11px}.counts dd{font-size:21px}.section,.below .sheet{padding:11px}.part b{font-size:12px}.candidate button{font-size:12px;padding:5px}.candidate .part{grid-template-columns:38px 38px minmax(54px,1fr);gap:5px}.candidate{padding:8px;gap:6px}.part strong{font-size:13px}.candidate .date{font-size:11px}.buttons button{padding-inline:6px}.legend{gap:6px}.left{padding:10px}.left strong{font-size:20px}}
+</style>
+</head><body><main>
+<header>
+ <div><h1>两份流水的差异清单</h1><p>只用虚构流水练习。按交易号核对整笔，再查一笔拆两笔的情况。</p></div>
+ <div class="buttons"><button id="undo" disabled>撤销上次操作</button><button class="primary" id="export">导出核对结果</button></div>
+</header>
+<section class="actions" aria-label="演练条件">
+ <div class="scenario" role="group" aria-label="切换演练样本">
+  <button data-scene="0">唯一拆分</button><button data-scene="1">两组同额</button><button data-scene="2">争用同一笔</button><button data-scene="3">完整样本</button>
+ </div>
+ <div class="range"><label for="days">日期偏差</label><select id="days"><option value="0">仅同日</option><option value="1" selected>前后 1 天</option><option value="2">前后 2 天</option></select><span id="numbers"></span></div>
+</section>
+<section class="sheet">
+ <dl class="counts"><div><dt>自动匹配</dt><dd id="auto"></dd></div><div><dt>人工锁定</dt><dd id="fixed"></dd></div><div><dt>待确认</dt><dd id="later"></dd></div><div><dt>未匹配账簿行</dt><dd id="open"></dd></div><div><dt>未占用入账行</dt><dd id="loose"></dd></div></dl>
+ <div class="section">
+  <div class="row"><h2>按账簿逐笔核对</h2><div class="legend"><span style="--col:#17579b">同号同额</span><span style="--col:#056d5d">唯一拆分</span><span class="maybe" style="--col:#a35b12">待确认</span><span style="--col:#65459d">人工锁定</span></div></div>
+  <div class="intro" id="reason" aria-live="polite"></div>
+  <div class="labels"><span>内部账簿（元）</span><span>核对方式</span><span>入账记录（元）</span></div>
+  <div id="matches"></div>
+  <p class="subline">每条记录只可占用一次。切换样本会替换当前表，可撤销。更改日期范围时若影响已锁定组合，请先解除锁定。</p>
+ </div>
+</section>
+<div class="below">
+ <section class="sheet"><div class="row"><h2>未占用的入账行</h2><span class="sub" id="freeTotal"></span></div><p>包含尚未确认的候选行。暂时未占用的金额与已核对差额分开列出。</p>
+  <div id="unclaimed" class="loose"></div>
+ </section>
+ <section class="sheet">
+  <h2>导入模拟数据</h2><p>每侧至多 64 行。重新导入同一行会跳过，编号相同但内容不同则整批拒绝。所有操作保留在当前页面。</p>
+  <div class="io"><button data-file="L">追加账簿 CSV</button><button data-file="R">追加入账 CSV</button><button id="demo">载入两份样本</button></div>
+  <input type="file" id="fileL" accept=".csv,text/csv" hidden><input type="file" id="fileR" accept=".csv,text/csv" hidden>
+  <div class="row"><button class="links" data-download="L">下载模拟账簿</button><button class="links" data-download="R">下载模拟入账表</button></div>
+  <p id="msg" class="call" role="status"></p>
+  <details class="inputBox"><summary>文件与核对规则</summary>
+   <p>按示例使用 id、reference、day、cents、type 五列。行号以 L 或 R 加三位数字表示，交易号为 T 加三位数字，也可留空。日期为年-月-日。金额用带符号的整数分，sale 为正数，reversal 为负数。</p>
+   <p>有交易号的行须同号、同额、同类且在日期范围内。未编号的正向交易可尝试两笔相加。冲正只按交易号核对。候选重叠或有多解时保留人工选择。请勿输入真实账户或个人资料。</p>
+  </details>
+ </section>
+</div>
+<footer><details><summary>操作记录</summary><ul id="log"></ul></details><span>模拟对账，无账户连接、支付或转账功能。</span></footer>
+</main>
+<script type="text/plain" id="leftCsv">id,reference,day,cents,type
+L001,,2026-11-02,10000,sale
+L002,,2026-11-08,20000,sale
+L003,,2026-11-15,18000,sale
+L004,T401,2026-11-18,8520,sale
+L005,T402,2026-11-20,-900,reversal</script>
+<script type="text/plain" id="rightCsv">id,reference,day,cents,type
+R001,,2026-11-02,4000,sale
+R002,,2026-11-03,6000,sale
+R003,,2026-11-02,3000,sale
+R004,,2026-11-03,7000,sale
+R005,,2026-11-08,8000,sale
+R006,,2026-11-09,12000,sale
+R007,,2026-11-08,9000,sale
+R008,,2026-11-09,11000,sale
+R009,,2026-11-15,6500,sale
+R010,,2026-11-16,11500,sale
+R011,,2026-11-15,7500,sale
+R012,,2026-11-16,10500,sale
+R013,T401,2026-11-18,8520,sale
+R014,T402,2026-11-20,-900,reversal
+R015,,2026-11-24,1000,sale</script>
+<script id="engine">
+'use strict';
+const Reconcile=(()=>{
+ const header='id,reference,day,cents,type',dayMs=86400000;
+ function merge(old,source,side){
+  if(!['L','R'].includes(side))throw Error('未知数据侧');
+  if(typeof source!=='string'||source.length>40000)throw Error('CSV 过大，请使用模拟数据。');
+  const data=source.replace(/^\ufeff/,'').trimEnd().split(/\r?\n/);
+  if(data.shift()!==header||!data.length)throw Error('列名或内容不匹配，请按模拟表格式导入。');
+  const byId=new Map(old.map(r=>[r.id,r]));let duplicate=0;
+  for(const [i,line] of data.entries()){
+   const cols=line.split(','),[id,ref,day,amt,type]=cols;
+   const fail=m=>{throw Error('第 '+(i+2)+' 行'+m+'。本批未导入。')};
+   if(cols.length!==5||!new RegExp('^'+side+'[0-9]{3}$').test(id)||!/^(?:T[0-9]{3})?$/.test(ref))fail('模拟编号或列数有误');
+   const date=Date.parse(day+'T00:00:00Z');
+   if(!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==day)fail('日期无效');
+   if(!/^-?[1-9]\d{0,7}$/.test(amt))fail('金额须为非零整数分，最多八位数');
+   const cents=Number(amt);
+   if(!((type==='sale'&&cents>0)||(type==='reversal'&&cents<0&&ref)))fail('冲正须带交易号且为负数，普通入账须为正数');
+   const item=Object.freeze({id,ref,day,cents,type,time:date/dayMs,key:line}),prior=byId.get(id);
+   if(prior){if(prior.key!==item.key)fail('相同行号内容冲突');duplicate++;continue}
+   byId.set(id,item);if(byId.size>64)fail('超出 64 行上限');
+  }
+  return {rows:[...byId.values()],added:byId.size-old.length,duplicate};
+ }
+ const key=items=>items.map(r=>r.id).sort().join('+');
+ function candidates(l,rs,w){
+  const avail=rs.filter(r=>Math.abs(l.time-r.time)<=w&&r.type===l.type&&l.ref===r.ref);
+  if(l.ref)return avail.filter(r=>r.cents===l.cents).map(r=>[r]);
+  const groups=[];
+  for(let i=0;i<avail.length;i++)for(let j=i+1;j<avail.length;j++){
+   const x=avail[i],y=avail[j];if(x.cents+y.cents===l.cents)groups.push([x,y]);
+  }
+  return groups;
+ }
+ function calculate(s){
+  if(!Number.isInteger(s.days)||s.days<0||s.days>2)throw Error('日期偏差无效');
+  const claimed=new Set(),assigned=new Set(),left=new Set(s.left.map(x=>x.id));
+  if(Object.keys(s.locks).some(k=>!left.has(k)))throw Error('锁定行已不存在');
+  const all=s.left.map(l=>({l,all:candidates(l,s.right,s.days),locked:s.locks[l.id]}));
+  for(const row of all)if(row.locked){
+   const found=row.all.find(g=>key(g)===row.locked);
+   if(!found||found.some(r=>claimed.has(r.id)))throw Error('与人工锁定冲突，请先解除对应锁定。');
+   for(const r of found)claimed.add(r.id);
+  }
+  const uses=new Map();
+  for(const row of all){
+   row.options=row.locked?row.all.filter(g=>key(g)===row.locked):row.all.filter(g=>g.every(r=>!claimed.has(r.id)));
+   if(!row.locked)for(const group of row.options)for(const r of group){
+    if(!uses.has(r.id))uses.set(r.id,new Set());uses.get(r.id).add(row.l.id)
+   }
+  }
+  const counts={auto:0,fixed:0,later:0,open:0};
+  for(const row of all){
+   const unique=row.options.length===1&&row.options[0].every(r=>uses.get(r.id)?.size===1);
+   const kind=row.locked?'fixed':!row.options.length?'open':unique?'auto':'later';
+   counts[kind]++;row.kind=kind;
+   row.chosen=kind==='auto'||kind==='fixed'?row.options[0]:null;
+   row.diff=row.chosen?row.l.cents-row.chosen.reduce((n,r)=>n+r.cents,0):null;
+   if(row.chosen)for(const r of row.chosen){
+    if(assigned.has(r.id))throw Error('入账编号重复占用');assigned.add(r.id);
+   }
+  }
+  return {all,counts,free:s.right.filter(r=>!assigned.has(r.id)),claimed,assigned};
+ }
+ function lock(s,id,path){
+  const row=calculate(s).all.find(o=>o.l.id===id);
+  if(!row||row.kind!=='later'||!row.options.some(o=>key(o)===path))throw Error('候选已失效或已被其他行占用。');
+  const next={...s,locks:{...s.locks,[id]:path}};calculate(next);return next;
+ }
+ function unlock(s,id){const n={...s.locks};delete n[id];return {...s,locks:n}}
+ function preset(l,r,j){
+  const a=merge([],l,'L').rows,b=merge([],r,'R').rows;
+  const left=j===3?a:j===2?merge(a.slice(0,1),header+'\nL011,,2026-11-02,10000,sale','L').rows:a.slice(0,1);
+  const right=j===3?b:b.slice(0,j===1?4:2);
+  return {left,right,days:1,locks:{},j};
+ }
+ return {merge,key,candidates,calculate,lock,unlock,preset};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),M=Reconcile,L=$('leftCsv').textContent,R=$('rightCsv').textContent;
+let state=M.preset(L,R,1),snapshot=M.calculate(state),undo=[],journal=[],serial=0;
+const money=v=>(v<0?'−':'')+'¥'+(Math.abs(v)/100).toFixed(2);
+const tags={later:'待确认',fixed:'人工锁定',auto:'自动匹配',open:'未匹配'};
+const label=(el,tag,cls,str)=>{const a=document.createElement(tag);a.className=cls;if(str!==undefined)a.textContent=str;el.append(a);return a};
+function message(s,bad=false){$('msg').textContent=s;$('msg').classList.toggle('bad',bad)}
+function advance(s,reason){
+ const evaluated=M.calculate(s);
+ undo.push(state);if(undo.length>80)undo.shift();
+ state=s;snapshot=evaluated;serial++;journal.push(reason);render();message(reason);
+}
+function guard(fn){try{fn()}catch(e){message(e.message,true);$('days').value=state.days}}
+function showPart(parent,r){
+ const el=label(parent,'div','part');label(el,'b','',r.id);label(el,'span','date',r.day.slice(5));
+ label(el,'strong','',money(r.cents));el.title=r.day+' '+(r.ref||'无交易号')+' '+(r.type==='reversal'?'冲正':'普通');
+}
+function lineLink(row,g,used){
+ const stroke=row.kind==='later'?'#a35b12':row.kind==='fixed'?'#65459d':row.kind==='open'?'#84939c':row.chosen.length===1?'#17579b':'#056d5d';
+ const n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('aria-hidden','true');n.setAttribute('preserveAspectRatio','none');n.setAttribute('viewBox','0 0 100 100');
+ if(row.kind!=='open')for(let i=0;i<used;i++){
+  const path=document.createElementNS(n.namespaceURI,'path'),y=(i+.5)*100/used;
+  path.setAttribute('d','M0 50C55 50 45 '+y+' 100 '+y);path.setAttribute('stroke',stroke);path.setAttribute('stroke-width','2');path.setAttribute('vector-effect','non-scaling-stroke');path.setAttribute('fill','none');
+  if(row.kind==='later')path.setAttribute('stroke-dasharray','4 4');n.append(path);
+ }
+ g.style.setProperty('--edge',stroke);if(row.kind==='later')g.classList.add('alt');g.append(n);
+ const title=row.kind==='later'?row.options.length>1?row.options.length+' 组可选':'多行争用':row.kind==='open'?'待查':row.kind==='fixed'?'已锁定':row.chosen.length===1?'同号同额':'一对二';
+ label(g,'span','',title).style.color=stroke;
+}
+function render(){
+ const a=snapshot;for(const k of Object.keys(a.counts))$(k).textContent=a.counts[k];
+ $('loose').textContent=a.free.length;$('days').value=state.days;$('undo').disabled=!undo.length;
+ $('numbers').textContent='账簿 '+state.left.length+' 行，入账 '+state.right.length+' 行';
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(state.j===Number(b.dataset.scene))));
+ const info=$('reason');info.classList.toggle('alert',!!(a.counts.later||a.counts.open));
+ info.textContent=a.counts.later?'还有 '+a.counts.later+' 条账簿记录需要选择。出现多解或争用时，先查模拟凭据再锁定。':a.counts.open?'有 '+a.counts.open+' 行缺少可用对应项。请核对日期、交易号和已占用记录。':a.free.length?'账簿行都已核对，仍有 '+a.free.length+' 条入账记录未占用。':'当前两侧全部匹配，已配组的金额差额均为 0.00 元。';
+ const holder=$('matches');holder.replaceChildren();
+ for(const item of a.all){
+  const l=item.l,div=label(holder,'article','match');div.dataset.id=l.id;
+  const one=label(div,'div','left'),headline=label(one,'div','row');
+  label(headline,'b','',l.id+'　'+(l.type==='reversal'?'冲正':'账簿'));
+  label(headline,'span','badge '+(item.kind==='auto'?'done':item.kind),tags[item.kind]);
+  label(one,'strong','',money(l.cents));label(one,'span','sub',l.day+'　'+(l.ref||'无交易号'));
+  label(one,'span','sub',item.diff===null?'差额待确认':'已核差额 '+money(item.diff));
+  const connect=label(div,'div','connector'),area=label(div,'div','right');
+  label(area,'div','pairCaption','入账记录（元）');
+  if(item.kind==='open'){
+   label(area,'div','empty',item.all.length?'对应记录已被人工锁定。':'日期范围内没有可用的同号整笔或两笔组合。');
+  }else{
+   const list=item.chosen?[item.chosen]:item.options;
+   const paginate=list.length>8;
+   function drawSlice(i=0){
+    [...area.children].slice(1).forEach(n=>n.remove());connect.replaceChildren();
+    const visible=list.slice(i,i+8);lineLink(item,connect,visible.length);
+    for(const group of visible){
+     const choice=label(area,'div','candidate'+(item.kind==='later'?' suggest':item.kind==='fixed'?' islocked':'')),stack=label(choice,'div','stack');
+     for(const r of group)showPart(stack,r);
+     const ids=M.key(group);
+     if(item.kind==='later'){
+      const lock=label(choice,'button','', '锁定这组');lock.dataset.pick=ids;
+      lock.setAttribute('aria-label',l.id+' 锁定 '+ids);lock.onclick=()=>guard(()=>advance(M.lock(state,l.id,ids),l.id+' 锁定 '+ids+'。'));
+     }else if(item.kind==='fixed'){
+      const release=label(choice,'button','', '解除锁定');release.onclick=()=>advance(M.unlock(state,l.id),l.id+' 已解除人工锁定。');
+     }else label(choice,'span','acceptTag',group.length===1?l.ref:'相加吻合');
+    }
+    if(paginate){const nav=label(area,'div','row'),back=label(nav,'button','plain','上页'),next=label(nav,'button','plain','下页');
+     label(nav,'span','sub',(i+1)+' 到 '+(i+visible.length)+' / '+list.length);back.disabled=i===0;next.disabled=i+8>=list.length;back.onclick=()=>drawSlice(i-8);next.onclick=()=>drawSlice(i+8)}
+   }
+   drawSlice();
+  }
+  if(item.kind==='open')lineLink(item,connect,0);
+ }
+ $('unclaimed').replaceChildren();for(const r of a.free)showPart($('unclaimed'),r);
+ $('freeTotal').textContent='余额 '+money(a.free.reduce((z,v)=>z+v.cents,0));
+ if(!a.free.length)label($('unclaimed'),'p','sub','没有未占用的入账行。');
+ $('log').replaceChildren();for(const v of journal.slice(-35).reverse())label($('log'),'li','',v);
+}
+function sample(k){advance(M.preset(L,R,k),'已切换至'+['唯一拆分','两组同额','争用同一笔','完整样本'][k]+'。')}
+for(const bt of document.querySelectorAll('[data-scene]'))bt.onclick=()=>sample(Number(bt.dataset.scene));
+$('days').onchange=()=>guard(()=>advance({...state,days:Number($('days').value)},'已按新日期范围核对。'));
+$('demo').onclick=()=>sample(3);
+$('undo').onclick=()=>{if(!undo.length)return;state=undo.pop();snapshot=M.calculate(state);serial++;journal.push('已撤销上一步，恢复对应的两侧记录与日期条件。');render();message(journal.at(-1))};
+function save(name,s){
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+s.trimEnd()+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.download=name;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+for(const a of document.querySelectorAll('[data-download]'))a.onclick=()=>{const side=a.dataset.download;save('statement-'+side+'.csv',side==='L'?L:R)};
+for(const b of document.querySelectorAll('[data-file]')){
+ const side=b.dataset.file,key=side==='L'?'left':'right',input=$('file'+side);
+ b.onclick=()=>input.click();
+ input.onchange=async ()=>{
+  const file=input.files[0];if(!file)return;const revision=serial;
+  try{
+   if(file.size>40000)throw Error('文件超出模拟数据上限。');
+   const text=await file.text();
+   if(revision!==serial)throw Error('读取期间数据已变化，请重新选择文件。');
+   const merged=M.merge(state[key],text,side);
+   const line='新增 '+merged.added+' 行，跳过 '+merged.duplicate+' 行重复记录。';
+   if(merged.added)advance({...state,[key]:merged.rows,j:-1},line);else message(line);
+  }catch(e){message(e.message,true)}finally{input.value=''}
+ };
+}
+$('export').onclick=()=>{
+ const lines=['ledger_id,bank_ids,method,ledger_cents,matched_cents,difference_cents,alternatives'];
+ for(const line of snapshot.all){
+  const group=line.chosen,method=line.kind==='auto'?(group.length===1?'exact':'split'):line.kind;
+  lines.push([line.l.id,group?M.key(group):'',method,line.l.cents,group?line.l.cents-line.diff:'',line.diff??'',line.options.length].join(','));
+ }
+ for(const row of snapshot.free)lines.push(['',row.id,'free','',row.cents,'',''].join(','));
+ save('statement-pair-review.csv',lines.join('\r\n'));message('已导出 '+snapshot.all.length+' 条账簿核对结果和 '+snapshot.free.length+' 条未占用入账记录。');
+};
+render();
+</script></body></html>

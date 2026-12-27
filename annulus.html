@@ -1,0 +1,236 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>内外啮合对照架 | 齿轮运动实验</title>
+<style>
+:root{font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#203242;background:#f2f5f5;--sub:#4d6470;--blue:#274e82;--teal:#146b65;--orange:#a45216;--edge:#ccd9dd;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dd,dl{margin:0}main{width:min(1220px,calc(100% - 74px));margin:auto;padding:26px 0 36px}h1{font-size:clamp(26px,2.7vw,35px);line-height:1.35;font-weight:660;letter-spacing:-.025em}h2{font-size:18px;font-weight:640}p,.dim,footer,summary{font-size:13px;color:var(--sub);line-height:1.7}header,.row,.tools,.control,.tabs,.panel-head,.speed,.key,.scrub,.foot,.readline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}header p{font-size:14px;margin-top:4px}.tools{gap:8px}
+button,select,input{font:inherit;color:inherit}button,input[type=number],select{background:white;border:1px solid #acbec4;border-radius:5px;min-height:39px;padding:6px 12px;font-size:14px;max-width:100%}button,select{cursor:pointer;font-weight:520}button:hover,select:hover{background:#edf5f6;border-color:#24537a}button.primary,button[aria-pressed=true]{color:#fff;background:#245375;border-color:#245375}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #d9822b;outline-offset:3px}input[type=range]{width:100%;min-height:35px;accent-color:var(--teal);margin:0}input[type=number]{width:76px;text-align:right}input:invalid{border-color:#bf4c1b}.control{background:white;border:1px solid var(--edge);border-radius:9px;padding:14px 18px;margin-bottom:16px}.labs{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.labs label{font-size:14px;display:flex;align-items:center;gap:8px}.tabs{gap:5px;padding:3px;border-radius:6px;background:#e9eff0}.tabs button:not([aria-pressed=true]){background:transparent;border-color:transparent}.tabs button{min-height:34px;padding:5px 12px}.assembly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.assembly.single{grid-template-columns:minmax(0,1fr)}.assembly.single .view{width:min(100%,760px);margin:auto}.view{background:white;border:1px solid var(--edge);border-radius:9px;overflow:hidden;min-width:0}.panel-head{padding:14px 18px}.panel-head span{font-size:13px;font-weight:620;color:var(--teal);background:#e5f3f1;border-radius:5px;padding:4px 8px}.view:nth-child(2) .panel-head span{background:#e8eff7;color:var(--blue)}.view .panel-head span.warn{background:#fce6d9;color:#91340d}
+.panel{padding:0 8px 0;background:#f9fbfc;border-block:1px solid #e0e7ed}.panel svg{display:block;width:100%;height:auto;max-height:381px;overflow:visible;touch-action:none;cursor:grab;user-select:none}.panel svg:active{cursor:grabbing}.panel svg text{font-family:"Helvetica Neue","PingFang SC",Arial,sans-serif}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;padding:14px 17px 8px;gap:8px}dt{font-size:12px;color:var(--sub)}dd{font:600 25px/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.015em}dd small{margin-left:4px;font-size:13px;font-weight:530;color:var(--sub)}.v0{color:var(--teal)}.v1{color:var(--blue)}.view p{padding:0 17px 13px}.view p.warn{color:#8e3619}
+.settings{margin-top:16px;padding:17px 20px;border:1px solid var(--edge);border-radius:9px;background:white}.key{gap:15px;font-size:13px;color:var(--sub);justify-content:flex-start}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--color);margin-right:5px;vertical-align:-1px}.key i.tangent{height:1px;vertical-align:4px;width:22px;border-top:2px dashed #b06420}.scrub{display:grid;grid-template-columns:auto 1fr 72px;gap:15px;font-size:14px;margin:12px 0 7px}.scrub output{text-align:right;font-size:17px;font-weight:580;color:var(--blue)}
+.foot{gap:8px}.readline{background:#edf3f5;padding:12px 15px;border-radius:6px;margin-top:15px}.readline p{font-size:14px;color:#2d4855}.direction{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 1px 0}.direction h2{font-size:16px}.direction p{margin-top:7px;font-size:14px}.direction b{font-weight:580;color:#354d62}.danger{color:#883411;background:#ffeadb;border-left:3px solid #b95721;padding:10px 12px;font-size:14px;margin:12px 0}.danger:empty{display:none}
+footer{border-top:1px solid var(--edge);margin-top:19px;padding-top:12px}.speed{gap:7px}.axis{line-height:1.4}.tick{font-size:14px;fill:#3b5265}.pillar{fill:#152f48;font-size:16px;font-weight:590}.svgNote{font-size:13px;fill:#466578}.issue{fill:#9c3b1a;font-size:17px;font-weight:600}.bypass{font-size:13px;fill:#49616f}.notice{margin-top:5px;color:var(--teal)}.notice:empty{display:none}
+@media(max-width:1030px){main{width:calc(100% - 40px);padding-top:20px}.control{padding:13px}.labs{gap:12px}.labs label{gap:6px}.control .tabs{gap:4px}.tabs button{padding:6px 9px}.panel-head{padding:12px 14px}dl{padding:13px 13px 6px}.view p{padding-inline:13px}.assembly{gap:12px}dd{font-size:22px}dd small{font-size:12px}.settings{padding:15px}}
+@media(max-width:800px){main{width:min(650px,calc(100% - 28px));padding:16px 0 24px}.assembly,.direction{grid-template-columns:1fr}.direction{gap:12px;margin-top:14px}.control .tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px}.labs label{display:block;font-size:13px}.labs input[type=number],.labs select{display:block;width:100%;padding-inline:8px;margin-top:4px}header{margin-bottom:14px}.key{gap:10px}.settings{margin-top:13px}.settings h2{font-size:16px}.scrub{gap:8px}.foot .tools{width:100%}.foot button{flex:auto}.tools{gap:7px}dd{font-size:25px}.tick,.svgNote{font-size:16px}.pillar{font-size:18px}.control{margin-bottom:13px}.direction p{font-size:13px}}
+@media(max-width:505px){header .tools{width:100%}header .tools button{flex:auto}.panel{padding:0 2px}.tabs button{font-size:13px;padding:5px 2px}.panel-head h2{font-size:16px}header p{font-size:13px}dd{font-size:21px}dd small{font-size:11px}dt{font-size:12px}button{font-size:13px;padding:6px 9px}.key{font-size:12px}.tick,.svgNote{font-size:19px}.pillar{font-size:20px}.settings,.control{padding:12px}.labs label{font-size:12px}.foot{gap:7px}.speed{width:100%}.speed button{flex:auto}.scrub{grid-template-columns:65px 1fr 56px;font-size:13px}.scrub output{font-size:14px}.readline{padding:10px 12px}.readline p{font-size:13px}.panel svg{max-height:354px}}
+@media(max-width:355px){main{width:calc(100% - 18px)}.view p{padding-inline:11px}dl{padding:11px 10px 7px;gap:4px}dd{font-size:18px}.labs label{font-size:11px}.key{gap:7px}.speed button{padding-inline:7px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>内外啮合对照架</h1><p>同一只小轮，从齿圈里面移到大轮外面。比较相切点、轴距和转向。</p></div><div class="tools"><button id="reset">恢复默认</button><button class="primary" id="export">导出对照</button></div></header>
+<section class="control" aria-label="齿轮参数">
+ <div class="labs">
+  <label>输入轮齿数<input id="pin" type="number" min="18" max="30" step="1" value="20" required></label>
+  <label>配对轮齿数<input id="mate" type="number" min="18" max="90" step="1" value="60" required></label>
+  <label>输入转速<select id="rpm"><option value="0">0 rpm</option><option value="60">60 rpm</option><option value="180">180 rpm</option><option value="240" selected>240 rpm</option><option value="360">360 rpm</option></select></label>
+ </div>
+ <div class="tabs" role="group" aria-label="显示模式"><button data-mode="both" aria-pressed="true">并排对照</button><button data-mode="in">内啮合</button><button data-mode="out">外啮合</button></div>
+</section>
+<div class="danger" role="alert" id="error"></div>
+<div class="assembly" id="assembly">
+ <section class="view" id="inside">
+  <div class="panel-head"><h2>内啮合</h2><span id="inDir"></span></div>
+  <div class="panel"><svg id="inPlot" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 550 378" aria-label="内齿圈与输入轮"></svg></div>
+  <dl><div><dt>两轴距离</dt><dd id="inDist"></dd></div><div><dt>齿圈转速</dt><dd class="v0" id="inSpeed"></dd></div><div><dt>速比幅值</dt><dd id="inRatio"></dd></div></dl>
+  <p id="inDesc"></p>
+ </section>
+ <section class="view" id="outside">
+  <div class="panel-head"><h2>外啮合</h2><span id="outDir"></span></div>
+  <div class="panel"><svg id="outPlot" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 550 378" aria-label="外齿配对轮与输入轮"></svg></div>
+  <dl><div><dt>两轴距离</dt><dd id="outDist"></dd></div><div><dt>配对轮转速</dt><dd class="v1" id="outSpeed"></dd></div><div><dt>速比幅值</dt><dd id="outRatio"></dd></div></dl>
+  <p id="outDesc"></p>
+ </section>
+</div>
+<section class="settings">
+ <div class="row"><h2>共用同一输入角</h2><div class="key"><span><i style="--color:#dc8051"></i>主动轮</span><span><i style="--color:#408987"></i>内齿圈</span><span><i style="--color:#547cbd"></i>外齿轮</span><span><i class="tangent"></i>节圆公切线</span></div></div>
+ <label class="scrub">输入转角<input id="angle" type="range" min="-720" max="720" step=".1" value="0"><output id="degrees"></output></label>
+ <div class="foot"><div class="tools"><button id="reverse">反转输入</button><button id="step">推进一齿</button><button id="origin">回零</button></div><div class="speed"><span id="drive" class="dim"></span><button id="small">试装小齿圈</button></div></div>
+ <div class="readline"><p id="insideMotion"></p><p id="outsideMotion"></p></div><p id="notice" class="notice" role="status"></p>
+</section>
+<div class="direction">
+ <section><h2>内啮合为什么同向</h2><p>两轮圆心在相切点的同一侧。沿公切线看，两轮在该点的节圆速度要相等，所以角速度同号。两圆内切，轴距取节圆半径之差。</p></section>
+ <section><h2>外啮合为什么反向</h2><p>相切点在两个圆心之间，两条半径方向相反。同一切向速度需要相反的角速度，轴距取节圆半径之和。轴距变化不会改动齿数比。</p></section>
+</div>
+<footer>模数 2 mm，标准压力角 20°。顺时针为正。拖动橙色轮或共用滑杆，两个视图使用相同比例。此处为运动学对照，简化了齿根过渡。齿形干涉、装配与强度需按实际变位及加工条件另行检查。</footer>
+</main>
+<script type="application/json" id="config">{"module":2,"pinion":20,"mate":60,"input":240,"angles":[0,45,90,180,270,360],"checks":[{"pinion":20,"mate":60,"input":240,"inside":[40,80],"outside":[80,-80]},{"pinion":24,"mate":72,"input":-180,"inside":[48,-60],"outside":[96,60]},{"pinion":20,"mate":20,"input":240,"inside":null,"outside":[40,-240]},{"pinion":20,"mate":18,"input":240,"inside":null,"outside":[38,-266.6666666666667]}]}</script>
+<script id="engine">
+'use strict';
+const Compare=(()=>{
+ const valid=(a,b)=>Number.isInteger(a)&&Number.isInteger(b)&&a>=18&&a<=30&&b>=18&&b<=90;
+ function build(a,b,n,internal){
+  if(!valid(a,b)||!Number.isFinite(n))throw RangeError('齿数或转速无效');
+  if(internal&&b<=a)return null;
+  const r=a,R=b,sign=internal?1:-1,dist=R-sign*r;
+  return {a,b,n,internal,r,R,dist,output:n===0?0:sign*n*a/b,ratio:b/a,side:sign,
+   detail:!internal||(b>=36&&b-a>=16),pinCenter:dist,contact:R};
+ }
+ function angles(d,theta){if(!d||!Number.isFinite(theta))throw Error('无效角度');const beta=d.side*theta*d.a/d.b;
+  return {small:theta+(d.internal?0:180),large:beta+(d.internal?0:180/d.b),beta}
+ }
+ // The hole in the annulus follows the space between the inward-facing teeth.
+ function profile(z,hole){
+  const p=Math.PI/9,r=z,rb=r*Math.cos(p),low=hole?r-2:r-2.5,high=hole?r+2.5:r+2;
+  const rho0=Math.max(low,rb),flanks=[],polar=(rho,t)=>[rho*Math.cos(t),rho*Math.sin(t)].map(n=>n.toFixed(4)).join(' ');
+  for(let k=0;k<=12;k++){const rho=rho0+(high-rho0)*k/12,angle=Math.acos(rb/rho);
+   flanks.push([rho,Math.PI/(2*z)+Math.tan(p)-p-Math.tan(angle)+angle])}
+  let path='';
+  for(let i=0;i<z;i++){
+   const a=2*Math.PI*i/z;
+   path+=(i?'L':'M')+polar(low,a-flanks[0][1]);
+   for(const [rho,h]of flanks)path+='L'+polar(rho,a-h);
+   path+='L'+polar(high,a);
+   for(let j=flanks.length-1;j>=0;j--){const [rho,h]=flanks[j];path+='L'+polar(rho,a+h)}
+   path+='L'+polar(low,a+flanks[0][1]);
+   for(let j=1;j<5;j++)path+='L'+polar(low,a+flanks[0][1]+(2*Math.PI/z-2*flanks[0][1])*j/5);
+  }
+  if(!hole)return path+'Z';
+  const t=r+10;
+  return 'M'+t+' 0 A'+t+' '+t+' 0 1 0 '+(-t)+' 0 A'+t+' '+t+' 0 1 0 '+t+' 0 Z'+path+'Z';
+ }
+ return {valid,build,angles,profile};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),F=JSON.parse($('config').textContent),C=Compare,ns='http://www.w3.org/2000/svg';
+const source='#aa531e',inside='#126862',outside='#345c9a';
+let sign=1,view='both',theta=0,graphs={},state=null,drag=null;
+const textNum=(num,n=2)=>String(+num.toFixed(n)).replace('-','−'),signed=x=>(x>0?'+':'')+textNum(x);
+const tag=(node,t,props,content)=>{const el=document.createElementNS(ns,t);for(const [k,v] of Object.entries(props))el.setAttribute(k,v);if(content!==undefined)el.textContent=content;node.append(el);return el};
+const circle=(root,x,y,r,stroke,fill='none',width=1)=>tag(root,'circle',{cx:x,cy:y,r,stroke,'stroke-width':width,fill});
+const line=(root,path,color,width=1,dash='none')=>tag(root,'path',{d:path,stroke:color,'stroke-width':width,'stroke-dasharray':dash,fill:'none'});
+const label=(root,x,y,t,cls='tick',align='middle')=>tag(root,'text',{x,y,class:cls,'text-anchor':align},t);
+function outline(svg,count,x,y,k,isRing,detail,edge,fill){
+ const carrier=tag(svg,'g',{transform:'translate('+x+' '+y+') scale('+k+')'});
+ const wheel=tag(carrier,'g',{'data-gear':isRing?'annulus':'spur'});
+ if(detail)tag(wheel,'path',{d:C.profile(count,isRing),stroke:edge,fill,'fill-rule':'evenodd','stroke-width':.48,'stroke-linejoin':'round'});
+ else if(isRing){circle(wheel,0,0,count+7,edge,fill,.6);circle(wheel,0,0,count,edge,'#f9fbfc',.65)}
+ else circle(wheel,0,0,count,edge,fill,.6);
+ if(isRing){
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;circle(wheel,(count+5)*Math.cos(a),(count+5)*Math.sin(a),1.25,edge,'#f4f9fb',.38)}
+  line(wheel,'M'+(count+.8)+' 0H'+(count+7),edge,2.6);
+ }else{
+  circle(wheel,0,0,count*.78,edge,'none',.55);
+  if(count>=20)for(let i=0;i<5;i++){const a=i*2*Math.PI/5+Math.PI/5;circle(wheel,count*.59*Math.cos(a),count*.59*Math.sin(a),count*.114,edge,'#f8fbfc',.45)}
+  line(wheel,'M0 0H'+(count*.87),edge,1.8);circle(wheel,0,0,count*.235,edge,'#fcfdfd',.55);
+ }
+ circle(carrier,0,0,count,edge,'none',.52).setAttribute('stroke-dasharray','3 2');
+ return {carrier,wheel};
+}
+function buildPlot(tagName,d,k){
+ const svg=$(tagName+'Plot');svg.replaceChildren();
+ if(!d){
+  label(svg,275,166,state?'内齿圈必须大于输入轮':'请核对齿数','issue');
+  label(svg,275,200,state?'增大齿圈，或选择外啮合查看另一种结构。':'填写允许范围内的整数后自动重算。','bypass');
+  svg.setAttribute('aria-label','当前参数无法建立该结构');return null;
+ }
+ const col=d.internal?inside:outside;
+ const low=-d.R-(d.internal?10:2),hi=d.internal?d.R+10:d.dist+d.r+2;
+ const ox=275-(low+hi)*k/2,px=ox+d.dist*k,cy=160,pt=ox+d.R*k;
+ const big=outline(svg,d.b,ox,cy,k,d.internal,d.detail,col,d.internal?'#9cd2ca':'#bdd0ec');
+ const pin=outline(svg,d.a,px,cy,k,false,d.detail,source,'#f3bf96');
+ pin.carrier.setAttribute('data-pin',tagName);
+ const move=tag(svg,'g',{'pointer-events':'none'});
+ line(move,'M22 '+cy+'H528','#577487',1,'7 6');
+ const tangent=line(move,'M'+pt+' 26V300','#aa5015',1.9,'6 5');tangent.setAttribute('data-tangent',pt);
+ circle(move,pt,cy,4.6,'#ffffff','#a44b1e',1.5).setAttribute('data-touch','yes');
+ const sx=d.internal?1:-1;label(move,pt+sx*10,cy-15,'P','pillar',sx>0?'start':'end');
+ for(const [x,which] of [[ox,'B'],[px,'A']]){
+  line(move,'M'+(x-6)+' '+cy+'h12M'+x+' '+(cy-6)+'v12','#142e46',1.8);
+  line(move,'M'+x+' '+(cy+10)+'V334','#60798b',1.1,'4 4');
+  const mark=circle(move,x,cy,2.7,'#fefefe','#26485f',.8);mark.setAttribute('data-center',which);
+ }
+ const far=px-ox<83;
+ const l=far?ox-28:ox,r=far?px+28:px;
+ line(move,'M'+l+' 326H'+r,'#27475c',1.4);line(move,'M'+(ox-5)+' 331l10 -10M'+(px-5)+' 331l10 -10','#27475c',1.5);
+ label(move,(ox+px)/2,358,textNum(d.dist)+' mm','pillar');
+ label(move,ox-(far?20:13),316,'B','tick');label(move,px+(far?20:13),316,'A','tick');
+ label(move,13,23,d.internal?'B　内齿圈':'B　大轮','svgNote','start');
+ label(move,537,23,'A　输入轮','svgNote','end');
+ const lever=tag(move,'g',{id:tagName+'Hand'});
+ line(lever,'M'+px+' '+cy+'h'+(d.r*k*.72),source,3);
+ circle(lever,px+d.r*k*.72,cy,4.7,'white',source,1.4);
+ const target=circle(svg,px,cy,d.r*k+3,'transparent','transparent');target.setAttribute('data-drag',tagName);
+ svg.setAttribute('aria-label',d.internal?'内齿圈与输入轮内切，共同切点 P，两轴间距 '+d.dist+' 毫米':'两轮外切，共同切点 P，两轴间距 '+d.dist+' 毫米');
+ return {big:big.wheel,pin:pin.wheel,lever,ox,px,pt,cy,k,d,svg};
+}
+function rotate(){
+ $('degrees').textContent=textNum(theta,1)+'°';$('angle').value=theta;
+ if(state)$('step').disabled=Math.abs(theta+sign*360/state.a)>720.00000001;
+ for(const [name,obj]of Object.entries(graphs)){
+  if(!obj){$(name+'sideMotion').textContent=(name==='in'?'内啮合':'外啮合')+'　未建立';continue}
+  const rot=C.angles(obj.d,theta);
+  obj.pin.setAttribute('transform','rotate('+rot.small+')');obj.big.setAttribute('transform','rotate('+rot.large+')');
+  obj.lever.setAttribute('transform','rotate('+rot.small+' '+obj.px+' '+obj.cy+')');
+  $(name+'sideMotion').textContent=(name==='in'?'内齿圈':'外齿轮')+'相对零位 '+signed(rot.beta)+'°';
+ }
+}
+function metric(key,value,unit=''){
+ const d=$(key);d.textContent=value;if(unit){const e=document.createElement('small');e.textContent=unit;d.append(e)}
+}
+function refresh(){
+ const a=$('pin').valueAsNumber,b=$('mate').valueAsNumber,n=Number($('rpm').value)*sign;
+ state=C.valid(a,b)?{a,b,n,in:C.build(a,b,n,true),out:C.build(a,b,n,false)}:null;
+ $('error').textContent=!state?'输入轮取 18 至 30 齿，配对轮取 18 至 90 齿，均须为整数。':!state.in?'齿圈齿数必须大于输入轮。内啮合已停止，外啮合仍可核对。':'';
+ $('drive').textContent='输入 '+signed(n)+' rpm';$('notice').textContent='';
+ $('export').disabled=!state;$('step').disabled=!state;$('angle').disabled=!state;
+ const k=state?Math.min(460/(2*(a+b)+5),135/(Math.max(b+10,a+2))):1;
+ for(const key of ['in','out']){
+  const d=state?.[key],inside=key==='in',dir=$(key+'Dir');
+  graphs[key]=buildPlot(key,d,k);
+  if(!d){
+   dir.textContent='无法装配';dir.className='warn';
+   for(const tail of ['Dist','Speed','Ratio'])metric(key+tail,'—');
+   $(key+'Desc').textContent='修改齿数后重算。';continue
+  }
+  dir.className='';dir.textContent=(n===0?'静止':inside?'同向':'反向')+'　'+(n===0?'':d.output>0?'顺时针':'逆时针');
+  metric(key+'Dist',textNum(d.dist),'mm');metric(key+'Speed',signed(d.output),'rpm');metric(key+'Ratio',textNum(d.ratio,3));
+  $(key+'Desc').textContent='轴距 = '+b+(inside?' − ':' + ')+a+' = '+d.dist+' mm。'+(d.detail?'P 点两轮节圆速度相同。':'只绘节圆示意，近齿数组合需另查干涉。');
+ }
+ rotate();
+}
+function setView(v){
+ view=v;$('inside').hidden=v==='out';$('outside').hidden=v==='in';$('assembly').classList.toggle('single',v!=='both');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===v)));
+}
+for(const name of ['in','out']){
+ const svg=$(name+'Plot');
+ svg.addEventListener('pointerdown',e=>{
+  const g=graphs[name];if(!g||drag||e.button!==0)return;
+  const inv=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(inv);
+  if(Math.hypot(p.x-g.px,p.y-g.cy)<5)return;
+  const start=Math.atan2(p.y-g.cy,p.x-g.px);
+  svg.setPointerCapture(e.pointerId);drag={id:e.pointerId,g,inv,start,theta};
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const {g,inv}=drag,p=new DOMPoint(e.clientX,e.clientY).matrixTransform(inv);
+  if(Math.hypot(p.x-g.px,p.y-g.cy)<5)return;
+  const ang=Math.atan2(p.y-g.cy,p.x-g.px),d=ang-drag.start;
+  theta=Math.max(-720,Math.min(720,drag.theta+Math.atan2(Math.sin(d),Math.cos(d))*180/Math.PI));
+  drag.theta=theta;drag.start=ang;rotate();
+ });
+ for(const ev of ['pointerup','lostpointercapture','pointercancel'])svg.addEventListener(ev,e=>{if(e.pointerId===drag?.id)drag=null});
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setView(b.dataset.mode);
+$('pin').oninput=$('mate').oninput=$('rpm').onchange=refresh;
+$('angle').oninput=e=>{theta=+e.target.value;rotate()};
+$('step').onclick=()=>{if(state){theta+=sign*360/state.a;rotate()}};
+$('origin').onclick=()=>{theta=0;rotate()};$('reverse').onclick=()=>{sign*=-1;refresh()};
+$('small').onclick=()=>{$('mate').value=$('pin').value;setView('both');refresh()};
+$('reset').onclick=()=>{sign=1;theta=0;$('pin').value=F.pinion;$('mate').value=F.mate;$('rpm').value=F.input;setView('both');refresh()};
+$('export').onclick=()=>{
+ if(!state)return;
+ const lines=['type,pinion_teeth,mate_teeth,module_mm,distance_mm,input_rpm,output_rpm,ratio_abs,driver_deg,mate_deg,status'];
+ for(const name of ['in','out']){
+  const d=state[name],v=d?C.angles(d,theta).beta:null;
+  lines.push([name,state.a,state.b,F.module,d?.dist??'',state.n,d?+d.output.toFixed(6):'',d?+d.ratio.toFixed(6):'',+theta.toFixed(6),d?+v.toFixed(6):'',d?(d.detail?'nominal':'pitch-only'):'invalid'].join(','));
+ }
+ const u=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const e=document.createElement('a');e.href=u;e.download='annulus-review.csv';document.body.append(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(u),3800);
+ $('notice').textContent='两种结构已分别导出，无法装配的行保留错误标记。';
+};
+refresh();
+</script></body></html>

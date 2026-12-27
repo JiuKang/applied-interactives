@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>消隙前的空走段 | 齿轮齿条实验</title>
+<style>
+:root{--paper:#f3f5f7;--white:#fff;--ink:#192c3e;--muted:#4a6072;--blue:#194d99;--line:#d5dee5;--shade:#e9f0f5;--steel:#56738d;--orange:#9a4219;--peach:#ffebca;--teal:#006e67;color-scheme:light;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}h1,h2,p,figure{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input[type=number]{background:white;border:1px solid #aabcca;border-radius:6px;min-height:40px;padding:8px 13px;font-weight:540;max-width:100%}button,select{font-size:14px}button:hover,select:hover{background:#eff4fb;border-color:#174f99}button:disabled{color:#6d7982;background:#f2f4f5;border-color:#d0d7dc;cursor:default}button.primary{color:#fff;background:var(--blue);border-color:var(--blue)}button.primary:hover{background:#0c3a7b}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #d3792d;outline-offset:3px}input[type=range]{accent-color:var(--blue);width:100%;min-height:32px;margin:0}
+main{width:min(1216px,calc(100% - 72px));margin:0 auto;padding:25px 0 52px}body{line-height:1.5}h1{font-size:clamp(26px,2.55vw,36px);letter-spacing:-.035em;font-weight:680;line-height:1.28}h2{font-size:17px;font-weight:650}header,.top,.row,.numeric,.legend,.action,.subhead{display:flex;align-items:center;gap:12px;justify-content:space-between}header{margin-bottom:20px}.how,.hint,footer,.link{font-size:13px;color:var(--muted)}.how{margin-top:6px;font-size:14px}.action{gap:8px;flex-wrap:wrap}.ic{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+.deck{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(355px,1fr);background:white;border:1px solid #cbd6df;border-radius:12px;overflow:hidden}
+.bench{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;border-right:1px solid var(--line);padding:17px 20px 14px;background:#eaf0f4;background-image:linear-gradient(#dce5ed90 1px,transparent 1px),linear-gradient(90deg,#dce5ed90 1px,transparent 1px);background-size:24px 24px}
+.top{font-size:13px;color:#455d70;gap:6px;flex-wrap:wrap}.top strong{color:#233e55;font-size:15px}.bench svg{display:block;overflow:visible;width:100%;height:auto;max-height:420px}.bench .dial{touch-action:none;cursor:grab;outline:none}.dial:focus-visible #focus{stroke:#d06c2d;stroke-width:2;opacity:1}.bench .dial:active{cursor:grabbing}.bench .dial *{user-select:none;-webkit-user-select:none}
+.pinlabel{font:14px "PingFang SC","Microsoft YaHei",sans-serif;fill:#29495f}.engraved{font:12px "Helvetica Neue",Arial,sans-serif;fill:#29495f;font-weight:550;letter-spacing:.02em}.tiny{font:11px "Helvetica Neue",Arial,sans-serif;fill:#435c70}.bench figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#375268;line-height:1.55;font-size:13px}
+aside{padding:20px 24px 22px;min-width:0}.state{color:var(--teal);font-size:13px;background:#e8f5f2;padding:4px 8px;border-radius:5px;font-weight:600}.state.free{color:#883708;background:#ffefcf}.state.hit{color:#8a2121;background:#ffeded}.numeric{margin:16px 0 11px;gap:12px;align-items:baseline}.stat{flex:1}.stat span{display:block;font-size:13px;color:var(--muted)}.stat strong{display:inline-block;font:600 clamp(22px,2.25vw,33px)/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}.stat:first-child strong{color:var(--blue)}.stat:nth-child(2) strong{color:var(--teal)}.stat sup{font-size:12px;vertical-align:baseline;margin-left:4px}
+.meter{background:linear-gradient(90deg,#e4eaf2 0,#e4eaf2 var(--pct),#fee3b4 var(--pct),#fee3b4 100%);border:1px solid #a6b5c2;height:11px;margin:6px 3px 9px;position:relative;border-radius:2px}.meter:after{position:absolute;display:block;top:-5px;height:19px;left:var(--pct);width:4px;background:#263e51;transform:translateX(-50%);content:"";border-radius:1px}.meter.fixed:after{display:none}.meter.fixed{background:#d8e8e5}.labels{font-size:12.5px;color:var(--muted)}.labels b{font-weight:650;color:var(--ink)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 13px;padding:10px 0;border-block:1px solid var(--line)}.facts div{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:5px}.facts strong{font-size:14px}.facts #free{color:var(--orange)}.facts #moved{color:var(--teal)}
+.adjust{display:grid;grid-template-columns:auto minmax(54px,1fr) 69px;align-items:center;gap:9px;font-size:14px}.adjust label{font-weight:550}.adjust output{text-align:right;color:var(--blue);font-weight:630}.jog{display:grid;grid-template-columns:1fr 105px 1fr;gap:9px;margin-top:10px}.jog button{padding-inline:4px;font-weight:630}.jog select{text-align:center;min-width:0;padding-inline:5px;background-color:#f9fbfc}.custom{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.input{display:flex;gap:6px;border:1px solid #b6c5d0;align-items:center;border-radius:6px;padding:0 10px;min-width:0;background:white}.input input{min-width:0;width:100%;border:0;text-align:right;padding:5px 2px;min-height:36px;font-family:inherit;font-size:15px}.input label,.input span{font-size:13px;white-space:nowrap;color:var(--muted)}.input:focus-within{border-color:#1a4d99;box-shadow:0 0 0 2px #b5cdf3}.input input:focus-visible{outline:none}.adjust small{font-size:11px;color:var(--muted)}
+.tests{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tests button{flex:auto;padding-inline:8px;font-size:13px}.callout{background:#f0f5fa;text-align:left;color:#294760;font-size:13px;line-height:1.65;margin-top:12px;padding:10px 12px;min-height:59px;border-left:3px solid #7893af}.callout.warning{border-color:#bd6027;background:#fff3df;color:#79300d}
+.trace{margin-top:18px;background:white;border:1px solid var(--line);border-radius:12px;padding:20px 24px 17px}.legend{flex-wrap:wrap;font-size:13px;justify-content:flex-start;gap:14px}.key{display:flex;align-items:center;gap:7px}.key:before{content:"";display:inline-block;width:24px;border-top:3px solid var(--teal)}.key.command:before{border-top:2.5px dashed var(--blue)}.key.still:before{height:11px;width:14px;background:var(--peach);border:1px solid #ce9554}.trace .subhead{flex-wrap:wrap;margin-bottom:10px}.trace svg{display:block;width:100%;height:188px;margin-top:4px}.unit{color:var(--muted);font-size:12px}.trace .hint{margin-top:4px}.trace-title{display:flex;align-items:baseline;gap:10px}.subhead select{padding:4px 8px;min-height:34px}
+.lower{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr);gap:30px;padding:24px 2px}.lower h2{margin-bottom:10px}.log{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th,td{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#486073;font-size:12px;font-weight:550}td:first-child,th:first-child{text-align:left}.lower p{line-height:1.75;font-size:14px;color:var(--muted)}.lower p+p{margin-top:6px}footer{border-top:1px solid var(--line);padding:14px 0}#status{margin-top:8px;font-size:13px;color:var(--teal)}#status:empty{display:none}code{font-family:ui-monospace,monospace}
+@media(max-width:1100px){main{width:calc(100% - 44px)}.deck{grid-template-columns:minmax(0,1fr) minmax(354px, .92fr)}.bench{padding:20px 14px}aside{padding:18px}.facts{gap:6px}.facts div{font-size:12px}.facts strong{font-size:13px}.stat strong{font-size:26px}.trace .subhead{gap:8px}.trace{padding:18px}.tests button{font-size:12px}}
+@media(max-width:860px){main{width:min(690px,calc(100% - 30px));padding-top:18px}header{align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}.deck,.lower{grid-template-columns:1fr}.bench{border-right:0;border-bottom:1px solid var(--line);gap:5px;padding:13px 14px}.bench svg{max-height:336px}.lower{gap:22px}aside{padding:17px 18px}.stat strong{font-size:30px}.facts div{font-size:13px}.facts strong{font-size:14px}.action button{min-height:37px;padding:6px 12px}.tests button{font-size:14px}.trace .subhead{align-items:flex-start;gap:9px}.trace{padding:15px}.legend{gap:10px}.trace-title{width:100%;justify-content:space-between}.lower{padding:20px 0}.callout{min-height:auto}.trace svg{height:195px}}
+@media(max-width:530px){.top{font-size:12px}.top strong{font-size:13px}.bench figcaption{font-size:12px}.stat strong{font-size:24px}.stat span{font-size:12px}.stat sup{font-size:11px}.numeric{margin-top:11px}.labels{font-size:12px}.how{font-size:13px}.jog{grid-template-columns:1fr 91px 1fr;gap:5px}.jog button,.jog select,.custom button{font-size:13px}.adjust{grid-template-columns:auto 1fr 66px}.top,.bench figcaption{line-height:1.55}.trace .subhead select{font-size:12px}.facts div{flex-direction:column;align-items:flex-start;gap:2px}.lower table{font-size:12px}td,th{padding:7px 4px}.tests button{font-size:12px}.legend{font-size:12px}.key{gap:5px}.key:before{width:15px}.bench{padding:11px 10px}.subhead h2{font-size:16px}aside,.trace{padding:14px}.pinlabel{font-size:19px}.tiny{font-size:15px}.engraved{font-size:15px}.hint{font-size:12px}.trace svg{height:182px}.input label,.input span{font-size:12px}.input{padding:0 6px}}
+@media(max-width:355px){main{width:calc(100% - 20px)}.jog{grid-template-columns:1fr 80px 1fr}.jog button,.custom button{padding-inline:4px}.stat strong{font-size:21px}aside,.trace{padding:12px}.tests button{font-size:12px}.action button{font-size:13px}.numeric{gap:6px}.lower table{font-size:11px}td,th{padding:6px 3px}.lower table th{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>消隙前的空走段</h1><p class="how">连续向左点动两次，每次 0.5 mm。观察手轮转过多少，滑台才开始移动。</p></div>
+ <div class="action"><button id="export" disabled><svg class="ic" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M3 13v4h14v-4"/></svg>导出记录</button><button id="home">复位</button></div>
+</header>
+<div class="deck">
+<figure class="bench">
+ <div class="top"><strong>齿轮齿条侧视图</strong><span>20 齿　模数 2 mm　压力角 20°</span></div>
+ <svg id="mechanism" viewBox="-355 -173 710 398" role="group" aria-labelledby="drawTitle drawDesc" xmlns="http://www.w3.org/2000/svg">
+  <title id="drawTitle">齿轮手轮与直线滑台</title><desc id="drawDesc">拖动圆形手轮。逆时针对应滑台向右。下方标尺每小格一毫米，三角形指针跟随滑台。也可使用点动按钮。</desc>
+  <defs>
+   <linearGradient id="rackFinish" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7593a7"/><stop offset=".51" stop-color="#547388"/><stop offset="1" stop-color="#385a70"/></linearGradient>
+   <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#346aaa"/><stop offset=".55" stop-color="#215191"/><stop offset="1" stop-color="#123f79"/></linearGradient>
+   <linearGradient id="steel" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#c4d0d5"/><stop offset=".42" stop-color="#f7fcff"/><stop offset=".85" stop-color="#adbbc7"/><stop offset="1" stop-color="#e8f4f9"/></linearGradient>
+   <radialGradient id="knob" cx=".34" cy=".25" r=".85"><stop stop-color="#ffd79e"/><stop offset=".4" stop-color="#f49f41"/><stop offset="1" stop-color="#c16b23"/></radialGradient>
+   <clipPath id="railClip"><rect x="-331" y="98" width="662" height="98" rx="2"/></clipPath>
+   <clipPath id="rulerClip"><rect x="-328" y="160" width="656" height="55"/></clipPath>
+   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#fff0d2"/><path d="M0 0V7" stroke="#d98a34" stroke-width="2"/></pattern>
+  </defs>
+  <path d="M-325 120H325M0 -160V136" stroke="#7898b1" stroke-dasharray="7 6" stroke-width="1"/>
+  <g fill="none" stroke="#7a8f9c"><path d="M-143 -71h-98l-11 13"/><path d="M130 -50h101l14 14"/></g>
+  <text class="pinlabel" x="-320" y="-87">手轮角度</text>
+  <text id="angle" x="-320" y="-37" font-size="25" font-family="Helvetica Neue, Arial" font-weight="600" fill="#1c4365">0.000°</text>
+  <text class="pinlabel" x="170" y="-69">节圆半径</text>
+  <text x="170" y="-18" font-size="25" font-family="Helvetica Neue, Arial" font-weight="600" fill="#1c4365">20 mm</text>
+  <g transform="translate(-319,19)"><text y="0" class="pinlabel">指令方向</text><path id="arrow" d="M0 24h80l-8 -7m8 7l-8 7" stroke="#194d99" stroke-width="2.7" fill="none"/><text id="direction" y="55" class="pinlabel">等待点动</text></g>
+  <g id="inset" transform="translate(172,18)"><text class="pinlabel" y="0">齿隙放大</text><rect fill="#a8b9c6" x="0" y="14" width="143" height="31" rx="3"/><rect id="slot" x="22" width="99" y="13" height="32" fill="url(#hatch)"/><rect id="tooth" x="70" y="8" width="51" height="36" fill="#154f9c" stroke="#ebf3ff" rx="2"/><text id="insetLabel" class="engraved" y="66">0.800 mm</text></g>
+  <g clip-path="url(#railClip)"><g id="rack"><path id="rackPath" fill="url(#rackFinish)" stroke="#1a3e56" stroke-linejoin="round" stroke-width=".95"/><path d="M-420 138H420" stroke="#c0d5dd" opacity=".75"/><g id="bolts"></g></g></g>
+  <g id="dial" class="dial" role="slider" tabindex="0" aria-label="手轮节线指令，左右键点动" aria-orientation="horizontal" aria-valuemin="-160.8" aria-valuemax="160" aria-valuenow="0">
+   <circle id="focus" r="144" fill="none" opacity="0"/><circle r="141" fill="transparent"/>
+   <g id="rotor">
+    <path id="rim" fill="url(#face)" stroke="#143759" stroke-width="1.25" stroke-linejoin="round" fill-rule="evenodd"/>
+    <circle r="120" stroke="#d0e6fb" stroke-width="1.1" stroke-dasharray="5 4" fill="none"/>
+    <circle r="100" fill="none" stroke="#7395c1" stroke-width="1.3"/><circle r="44" fill="#153e71" stroke="#759bc4" stroke-width="1.4"/>
+    <g id="dialMarks"></g>
+    <circle r="32" fill="url(#steel)" stroke="#0e3b66" stroke-width="2"/><circle r="23" stroke="#8396a7" stroke-width="1.2" fill="none"/>
+    <path d="M-8 -9h16v18H-8z" fill="#243e55" stroke="#688195" stroke-width="1.5"/>
+    <path d="M-3 -45v-51h6v51Z" fill="#fdc67d"/>
+    <circle cy="-73" r="16" fill="#16395b" opacity=".68"/><circle cy="-75" r="14" fill="url(#knob)" stroke="#fbe2b5" stroke-width="1.7"/>
+   </g>
+  </g>
+  <g fill="none" stroke="#657f94" stroke-width="1.2"><path d="M-330 120h153M177 120h153" stroke-dasharray="6 4"/></g>
+  <path d="M-331 159H331V163H-331z" fill="#304f65"/><rect x="-331" y="166" width="662" height="44" fill="#fdfefe" stroke="#afc1cf" rx="3"/>
+  <g clip-path="url(#rulerClip)"><g id="scale"></g></g>
+  <path id="cmdPointer" d="M0 161v24" stroke="#194d99" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <path id="needle" d="M-8 147h16v12l-8 12-8-12z" fill="#ffbc5b" stroke="#693b1a" stroke-width="1.35"/>
+ </svg>
+ <figcaption><span>拖动手轮或按左右键，逆时针向右。</span><span>橙色指针跟随滑台，每小格 1 mm</span></figcaption>
+</figure>
+<aside>
+ <div class="subhead"><h2>反向点动</h2><span class="state" id="contact">右侧贴合</span></div>
+ <div class="numeric" aria-live="polite">
+  <div class="stat"><span>指令位置</span><strong id="cmd">0.000</strong><sup>mm</sup></div>
+  <div class="stat"><span>滑台位置</span><strong id="actual">0.000</strong><sup>mm</sup></div>
+ </div>
+ <div class="labels row"><span>向左还需 <b id="leftgap">0.800</b> mm</span><span>向右还需 <b id="rightgap">0.000</b> mm</span></div>
+ <div class="meter" id="meter" aria-hidden="true"></div>
+ <div class="facts"><div><span>本步空走</span><strong id="free">0.000 mm</strong></div><div><span>本步实移</span><strong id="moved">0.000 mm</strong></div></div>
+ <div class="adjust"><label for="gap">总齿隙</label><input id="gap" type="range" min="0" max="1.2" step="0.05" value=".8"><output for="gap" id="gapVal">0.80 mm</output></div>
+ <p class="hint">改变齿隙将开始新实验，滑台限位为 ±160 mm。</p>
+ <div class="jog">
+  <button id="reverse" class="primary">← 向左</button>
+  <select id="step" aria-label="点动步长"><option value=".1">0.1 mm</option><option value=".25">0.25 mm</option><option value=".5" selected>0.5 mm</option><option value="1">1 mm</option><option value="5">5 mm</option></select>
+  <button id="advance">向右 →</button>
+ </div>
+ <form class="custom" id="command" novalidate>
+  <div class="input"><label for="angleEntry">转角</label><input id="angleEntry" type="number" inputmode="decimal" value="360" min="-1440" max="1440" step="any" required><span>°</span></div>
+  <button type="submit">按角度转动</button>
+ </form>
+ <div class="tests"><button id="example">两次反向点动</button><button id="rollback" disabled>撤销一步</button><button id="factory">恢复默认</button></div>
+ <p class="callout" id="explanation" role="status"></p>
+</aside>
+</div>
+<section class="trace">
+ <div class="subhead">
+  <div class="trace-title"><h2>位移记录</h2><span class="unit">纵轴为位置（mm）</span></div>
+  <div class="legend"><span class="key command">指令</span><span class="key">滑台</span><span class="key still">空走区</span></div>
+  <select id="view" aria-label="曲线显示范围"><option value="auto">跟随最新行程</option><option value="all">全部行程</option></select>
+ </div>
+ <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="指令与滑台的位置随累计走过的节线距离变化"></svg>
+ <p class="hint" id="caption">横轴为累计指令路程（mm），反向时仍向右累计。超出限位的部分不计入路程。</p>
+</section>
+<div class="lower">
+ <section><h2>最近六步</h2><div class="log" tabindex="0" aria-label="最近六步位移记录，单位毫米"><table><thead><tr><th>步次</th><th>指令增量</th><th>空走</th><th>实移</th><th>截去量</th></tr></thead><tbody id="log"></tbody></table></div><p id="status" role="status"></p></section>
+ <section><h2>为什么反转后会停一段</h2><p>齿轮先要走完两个齿面之间的空隙。初始向右贴合，向左转过 0.5 mm 后，还差 0.3 mm 才碰到另一侧。再转 0.5 mm，滑台实际只向左走 0.2 mm。</p><p>节圆半径为 20 mm，整圈理论位移为 40π mm。实验采用刚性、无惯性的准静态模型，齿根过渡和手轮结构仅作示意。</p></section>
+</div>
+<footer>沿节线向右为正。以滑台的左右机械限位约束手轮，未执行的转角直接舍去。所有记录只在当前页面保留。</footer>
+</main>
+<script id="engine">
+'use strict';
+/* Integer nanometres avoid drift after partial reversals. */
+const RackModel=(()=>{
+ const U=1000000,R=20,Z=20,M=2,L=160*U;
+ function quant(v){if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>10000)throw RangeError('invalid displacement');return Math.round(v*U)}
+ function create(b=.8){
+   if(!Number.isFinite(b)||b<0||b>1.2)throw RangeError('invalid backlash');
+   return {b:quant(b),q:0,x:0,s:0};
+ }
+ function turn(deg){
+   if(typeof deg!=='number'||!Number.isFinite(deg)||Math.abs(deg)>1440)throw RangeError('invalid angle');
+   return deg*Math.PI/180*R;
+ }
+ function move(a,distance){
+   const req=quant(distance),q=Math.max(-L-a.b,Math.min(L,a.q+req)),dq=q-a.q;
+   const x=Math.max(q,Math.min(a.x,q+a.b)),dx=x-a.x,taken=Math.abs(dq)-Math.abs(dx),s=a.s+Math.abs(dq);
+   const next={q,x,b:a.b,s};
+   const kink=taken>0?{q:a.q+Math.sign(dq)*taken,x:a.x,b:a.b,s:a.s+taken}:null;
+   return {before:a,after:next,req,dq,dx,taken,cut:Math.abs(req-dq),kink};
+ }
+ function gaps(a){return {left:a.b-(a.x-a.q),right:a.x-a.q}}
+ function face(a){return a.b===0?'双侧贴合':a.x===a.q?'右侧贴合':a.x===a.q+a.b?'左侧贴合':'空走中'}
+ function rot(a){return a.q/U/R*180/Math.PI}
+ return Object.freeze({create,move,turn,gaps,face,rot,U,R,Z,M,L});
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const A=RackModel, U=A.U, pitch=Math.PI*A.M, k=6, phi=20*Math.PI/180;
+const ns='http://www.w3.org/2000/svg';
+const svg=(root,tag,at,txt)=>{const n=document.createElementNS(ns,tag);for(const [a,v]of Object.entries(at))n.setAttribute(a,String(v));if(txt!==undefined)n.textContent=txt;root.append(n);return n};
+const pt=(r,a)=>[r*Math.cos(a)*k,r*Math.sin(a)*k].map(z=>z.toFixed(4)).join(' ');
+function gear(){
+ const rb=A.R*Math.cos(phi),ra=A.R+A.M,rf=A.R-1.25*A.M,z=A.Z,da=2*Math.PI/z;
+ const max=Math.sqrt((ra/rb)**2-1),inv=v=>v-Math.atan(v);
+ const h=t=>Math.PI/(2*z)+Math.tan(phi)-phi-inv(t);
+ let p='';
+ for(let j=0;j<z;j++){
+   const base=Math.PI/2+j*da;
+   p+=(j?' L':'M')+pt(rf,base-h(0));
+   for(let s=0;s<=16;s++){const t=max*s/16;p+=' L'+pt(rb*Math.hypot(1,t),base-h(t))}
+   for(let i=1;i<=5;i++)p+=' L'+pt(ra,base-h(max)+2*h(max)*i/5);
+   for(let s=15;s>=0;s--){const t=max*s/16;p+=' L'+pt(rb*Math.hypot(1,t),base+h(t))}
+   p+=' L'+pt(rf,base+h(0));
+   for(let i=1;i<5;i++)p+=' L'+pt(rf,base+h(0)+(da-2*h(0))*i/5);
+ }
+ p+='Z';
+ for(let i=0;i<6;i++){
+   const a=i*Math.PI/3-Math.PI/3,x=72*Math.cos(a),y=72*Math.sin(a);
+   p+=' M'+(x-17)+' '+y+' a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0Z';
+ }
+ $('rim').setAttribute('d',p);
+ for(let i=0;i<60;i++){
+  const t=i*Math.PI/30;
+  svg($('dialMarks'),'line',{x1:Math.sin(t)*98,y1:-Math.cos(t)*98,x2:Math.sin(t)*(i%5===0?90:95),y2:-Math.cos(t)*(i%5===0?90:95),stroke:i%5===0?'#f6f8fa':'#91b0cd','stroke-width':i%5===0?1.8:1});
+ }
+ for(let j=-5;j<=5;j++){
+  const x=j*pitch*k*2.5;
+  svg($('bolts'),'circle',{cx:x,cy:147,r:5,fill:'#374f66',stroke:'#93abba'});
+  svg($('bolts'),'path',{d:'M'+(x-2.6)+' 147h5.2',stroke:'#b4c9d4','stroke-width':1.6});
+ }
+}
+function rack(b){
+ const hw=(pitch/2-b)/2,t=Math.tan(phi);
+ let d='M-424 157 ';
+ for(let j=-11;j<=10;j++){
+   const at=j*pitch+(pitch-b)/2;
+   const points=[[at-hw-2.5*t,22.5],[at-hw+2*t,18],[at+hw-2*t,18],[at+hw+2.5*t,22.5]];
+   for(const [x,y]of points)d+='L'+(x*k).toFixed(4)+' '+(y*k).toFixed(4)+' ';
+ }
+ $('rackPath').setAttribute('d',d+'L425 157 Z');
+}
+const marks=[];
+for(let i=-60;i<=60;i++){
+ const g=svg($('scale'),'g',{});svg(g,'path',{d:'M0 166v'+(i%10===0?18:i%5===0?13:8),stroke:'#536e81','stroke-width':i%10?'1':'1.5'});
+ let t=i%10===0?svg(g,'text',{x:0,y:201,'text-anchor':'middle',class:'engraved'},'0'):null;marks.push({g,t,i});
+}
+let current=A.create(),history=[],grip=null,rolling=null;
+const mm=value=>(value/U).toFixed(3),nice=value=>Math.abs(value)<.0000001?'0':String(+value.toFixed(3));
+function scale(){
+ const v=current.x/U,origin=Math.round(v/80)*80;
+ for(const {g,t,i}of marks){
+   g.setAttribute('transform','translate('+(i*k)+' 0)');
+   if(t)t.textContent=String(origin+i);
+ }
+ $('needle').setAttribute('transform','translate('+((v-origin)*k)+' 0)');
+ $('cmdPointer').setAttribute('transform','translate('+((current.q/U-origin)*k)+' 0)');
+ $('scale').setAttribute('data-origin',String(origin));
+}
+function stop(){if(rolling!==null){clearTimeout(rolling);rolling=null}$('example').textContent='两次反向点动'}
+function reset(msg=''){
+ stop();grip=null;history=[];current=A.create(Number($('gap').value));rack(current.b/U);$('status').textContent='';
+ draw(msg||(current.b?'从零位开始，齿面向右贴合。先向左点动 0.5 mm，再看滑台的实际位移。':'当前齿隙为零。滑台从零位开始，反向点动会直接带动滑台。'));
+}
+function explain(a){
+ if(!a)return '初始向右贴合，滑台与手轮均已回到零位。';
+ if(a.cut>0)return '达到'+(a.req>0?'右':'左')+'限位。截去 '+mm(a.cut)+' mm，反向时从实际停下的位置起算。';
+ if(a.taken>0&&a.dx===0)return '这一步全部用于消除齿隙，滑台保持在 '+mm(a.after.x)+' mm。'+(A.face(a.after)==='空走中'?'继续同向还需 '+mm(a.dq<0?A.gaps(a.after).left:A.gaps(a.after).right)+' mm 才贴合。':'此时已贴合，继续同向即可带动滑台。');
+ if(a.taken>0)return '先空走 '+mm(a.taken)+' mm，再带动滑台向'+(a.dx<0?'左':'右')+'移动 '+mm(Math.abs(a.dx))+' mm。';
+ return current.b===0?'齿隙为零，手轮节线位移与滑台实移一致。':'齿面贴合，同向指令全部传到滑台。';
+}
+function doStep(d,label,append=true){
+ if(!Number.isFinite(d)||Math.abs(d)<.5/U)return;
+ const last=history.at(-1),coalesce=!append&&last&&last.label==='手轮'&&Math.sign(last.req)===Math.sign(d)&&last.cut===0;
+ const evt=coalesce?A.move(last.before,last.req/U+d):A.move(current,d);
+ evt.label=label;
+ if(coalesce)history[history.length-1]=evt;else history.push(evt);
+ current=evt.after;$('status').textContent='';draw();
+}
+function jog(sign){stop();doStep(sign*Number($('step').value),'点动')}
+function draw(message){
+ const last=history.at(-1),s=current,x=s.x/U,q=s.q/U;
+ $('cmd').textContent=mm(s.q);$('actual').textContent=mm(s.x);
+ $('angle').textContent=A.rot(s).toFixed(3)+'°';
+ $('angle').setAttribute('font-size',Math.abs(A.rot(s))>99?20:25);
+ $('gapVal').textContent=(s.b/U).toFixed(2)+' mm';
+ $('contact').textContent=A.face(s)+(Math.abs(s.x)===A.L?'，到限位':'');
+ $('contact').className='state'+(Math.abs(s.x)===A.L?' hit':A.face(s)==='空走中'?' free':'');
+ const {left,right}=A.gaps(s),pct=s.b?left/s.b:1;
+ $('leftgap').textContent=mm(left);$('rightgap').textContent=mm(right);
+ $('meter').style.setProperty('--pct',(pct*100)+'%');$('meter').classList.toggle('fixed',!s.b);
+ $('free').textContent=mm(last?.taken||0)+' mm';$('moved').textContent=mm(last?.dx||0)+' mm';
+ $('rotor').setAttribute('transform','rotate('+(-A.rot(s))+')');
+ $('rack').setAttribute('transform','translate('+(x%(pitch*2.5)*k)+' 0)');
+ $('rackPath').setAttribute('transform','translate('+((x%pitch-x%(pitch*2.5))*k)+' 0)');
+ $('dial').setAttribute('aria-valuenow',String(q));$('dial').setAttribute('aria-valuemin',String(-160-s.b/U));$('dial').setAttribute('aria-valuetext',mm(s.q)+' 毫米');
+ const w=s.b/U*53;
+ $('slot').setAttribute('x',String((143-50-w)/2));$('slot').setAttribute('width',String(50+w));
+ $('tooth').setAttribute('width','50');$('tooth').setAttribute('x',String((143-50-w)/2+pct*w));
+ $('insetLabel').textContent=mm(s.b)+' mm';
+ $('direction').textContent=last?(last.req>0?'向右':'向左'):'等待点动';
+ $('arrow').setAttribute('opacity',last?'1':'.26');$('arrow').setAttribute('transform',last&&last.req<0?'translate(80 0) scale(-1 1)':'');
+ $('explanation').textContent=message||explain(last);$('explanation').classList.toggle('warning',!!last?.cut);
+ $('rollback').disabled=$('export').disabled=!history.length;
+ scale();plot();log();
+}
+function log(){
+ const node=$('log');node.replaceChildren();
+ if(!history.length){const tr=node.insertRow();const c=tr.insertCell();c.colSpan=5;c.textContent='等待第一次点动。所有读数均以毫米计。';return}
+ for(let i=history.length-1;i>=Math.max(0,history.length-6);--i){
+  const a=history[i],tr=node.insertRow();
+  for(const x of [String(i+1),mm(a.req),mm(a.taken),mm(a.dx),mm(a.cut)])tr.insertCell().textContent=x;
+ }
+}
+function plot(){
+ const el=$('plot'),w=Math.round(el.getBoundingClientRect().width)||600,h=Math.round(el.getBoundingClientRect().height)||188;
+ const small=w<465, l=small?54:65,r=w-20,t=14,bt=h-30;
+ const all=$('view').value==='all',end=Math.max(U,current.s),begin=all?0:Math.max(0,end-8*U);
+ let p=[],blocks=[];const push=pt=>p.push({s:pt.s,q:pt.q,x:pt.x});
+ let j=history.length-1;
+ while(j>0&&history[j].before.s>begin)j--;
+ if(!history.length)push(current);
+ else{push(history[j].before);
+ for(let i=j;i<history.length;i++){
+  const e=history[i];if(e.kink){blocks.push([e.before.s,e.kink.s]);push(e.kink)}if(e.dq)push(e.after);
+ }}
+ while(p.length>1&&p[1].s<=begin)p.shift();
+ if(p.length>1&&p[0].s<begin){const [a,b]=p,frac=(begin-a.s)/(b.s-a.s);p[0]={s:begin,q:a.q+(b.q-a.q)*frac,x:a.x+(b.x-a.x)*frac}}
+ let lo=Infinity,hi=-Infinity;
+ for(const o of p){lo=Math.min(lo,o.q,o.x);hi=Math.max(hi,o.q,o.x)}
+ if(hi-lo<U){const mid=(hi+lo)/2;hi=mid+U/2;lo=mid-U/2}
+ const x=s=>l+(s-begin)/(end-begin)*(r-l), y=v=>bt-(v-lo)/(hi-lo)*(bt-t);
+ el.setAttribute('viewBox','0 0 '+w+' '+h);el.replaceChildren();
+ el.setAttribute('aria-label','指令位置 '+mm(current.q)+' 毫米，滑台位置 '+mm(current.x)+' 毫米，累计路程 '+mm(current.s)+' 毫米。');
+ const textAt=(xx,yy,caption,anchor='middle')=>svg(el,'text',{x:xx,y:yy,'font-size':small?10.5:12,fill:'#4b6074','text-anchor':anchor},caption);
+ for(const [a,b]of blocks){const from=Math.max(l,x(a)),to=x(b);if(to>from)svg(el,'rect',{class:'lost',x:from,y:t,width:to-from,height:bt-t,fill:'#ffebca'})}
+ for(let i=0;i<=4;i++){
+  const yy=t+(bt-t)*i/4;
+  svg(el,'path',{d:'M'+l+' '+yy+'H'+r,stroke:'#cedbe3','stroke-width':1});
+  textAt(l-8,yy+4,nice((hi+(lo-hi)*i/4)/U),'end');
+ }
+ const step=small?2:5;
+ for(let i=0;i<=step;i++){
+  const xx=l+(r-l)*i/step;
+  svg(el,'path',{d:'M'+xx+' '+t+'V'+bt,stroke:'#d9e2e9','stroke-width':1,'stroke-dasharray':'3 5'});
+  textAt(xx,bt+19,nice((begin+(end-begin)*i/step)/U),i===step?'end':i===0?'start':'middle');
+ }
+ for(const [key,col]of [['x','#006e67'],['q','#194d99']]){
+  const d=p.map((point,i)=>(i?'L':'M')+x(point.s)+' '+y(point[key])).join(' ');
+  svg(el,'path',{id:'trace-'+key,d,stroke:col,fill:'none','stroke-linejoin':'round','stroke-width':key==='x'?3.5:2.2,'stroke-dasharray':key==='x'?'none':'7 5'});
+  if(p.length<45)for(const pt of p)svg(el,'circle',{cx:x(pt.s),cy:y(pt[key]),r:key==='x'?3.8:2.5,fill:col,stroke:'white','stroke-width':1});
+  const last=p.at(-1);svg(el,'circle',{cx:x(last.s),cy:y(last[key]),r:key==='x'?5:3.5,fill:col,stroke:'white','stroke-width':1.1});
+ }
+ if(!history.length)textAt((l+r)/2,bt-(bt-t)*.55,'点动手轮后开始记录');
+ $('caption').textContent='横轴为累计指令路程（mm），反向仍向右累计。'+(begin?'当前显示最近 8 mm。':'')+'超出限位的部分未计入。';
+}
+gear();
+$('gap').oninput=()=>reset(Number($('gap').value)===0?'已取消齿隙。再做两次反向点动，对照滑台的总位移。':'新实验从右侧贴合开始。');
+$('advance').onclick=()=>jog(1);$('reverse').onclick=()=>jog(-1);$('home').onclick=()=>reset();
+$('factory').onclick=()=>{$('gap').value=.8;$('step').value='.5';$('angleEntry').value=360;$('view').value='auto';reset()};
+$('rollback').onclick=()=>{stop();if(history.length)current=history.pop().before;$('status').textContent='';draw('已撤销上一步，贴合状态与两条轨迹已同步回退。')};
+$('view').onchange=plot;
+$('command').onsubmit=e=>{
+ e.preventDefault();stop();const v=$('angleEntry').valueAsNumber;
+ if(!(Number.isFinite(v)&&Math.abs(v)<=1440&&Math.abs(A.turn(v))>=.5/U)){
+  $('explanation').classList.add('warning');$('explanation').textContent='请填入 −1440° 至 1440° 内的非零角度，最小可分辨行程为百万分之一毫米。';return;
+ }
+ doStep(A.turn(v),'转角');
+};
+$('example').onclick=()=>{
+ if(rolling!==null){stop();return}
+ reset();doStep(-.5,'示例');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){doStep(-.5,'示例');return}
+ $('example').textContent='停在第一步';rolling=setTimeout(()=>{rolling=null;doStep(-.5,'示例');$('example').textContent='两次反向点动'},1100);
+};
+const dial=$('dial');
+function getPolar(e,m){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
+ return Math.hypot(p.x,p.y)<27?null:Math.atan2(p.y,p.x);
+}
+dial.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home'].includes(e.key)){
+  e.preventDefault();if(e.key==='Home')reset();else jog(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1);
+ }
+});
+dial.addEventListener('pointerdown',e=>{
+ if(grip||e.button!==0)return;
+ // Keep the centre fixed for this gesture, even if changing the caption wraps a line.
+ const m=$('mechanism').getScreenCTM().inverse(),a=getPolar(e,m);
+ if(a===null)return;stop();dial.setPointerCapture(e.pointerId);grip={id:e.pointerId,last:a,begun:false,m};
+});
+dial.addEventListener('pointermove',e=>{
+ if(!grip||grip.id!==e.pointerId)return;const a=getPolar(e,grip.m);
+ if(a!==null&&grip.last!==null){
+  const d=grip.last-a,step=A.R*Math.atan2(Math.sin(d),Math.cos(d));
+  if(Math.abs(step)>=.5/U){doStep(step,'手轮',!grip.begun);grip.begun=true}
+ }
+ grip.last=a;
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])dial.addEventListener(event,e=>{if(grip?.id===e.pointerId)grip=null});
+$('export').onclick=()=>{
+ const rows=[['步次','动作','齿隙_mm','请求增量_mm','执行增量_mm','本步空走_mm','本步实移_mm','截去量_mm','指令位置_mm','滑台位置_mm','向左剩余_mm','向右剩余_mm','累计路程_mm','手轮角度_deg','贴合状态']];
+ history.forEach((a,i)=>{const v=a.after,g=A.gaps(v);rows.push([i+1,a.label,...[v.b,a.req,a.dq,a.taken,a.dx,a.cut,v.q,v.x,g.left,g.right,v.s].map(n=>(n/U).toFixed(6)),A.rot(v).toFixed(6),A.face(v)])});
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='rack-travel.csv';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);$('status').textContent='已生成 '+history.length+' 步记录。';
+};
+window.addEventListener('resize',plot);reset();
+</script>
+</body>
+</html>

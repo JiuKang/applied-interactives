@@ -1,0 +1,1496 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>磁极货场 · 02 号转运仓</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --light: #ebf7fb;
+  --muted: #9ab2c4;
+  --blue: #63ebf8;
+  --orange: #ffad75;
+  --line: #304556;
+  --surface: #162737;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 42% 18%, #172c42, #0b151e 64%);
+  font:
+    15px/1.55 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--light);
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid #485d70;
+  border-radius: 8px;
+  padding: 8px 15px;
+  min-height: 40px;
+}
+button:hover:not(:disabled) {
+  border-color: #7fa5b9;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff388;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+button.active,
+button[aria-pressed='true'],
+button:active:not(:disabled) {
+  background: #9ceaf4;
+  color: #112836;
+  border-color: #8fe7f4;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  width: min(1160px, 93vw);
+  margin: auto;
+  padding: 25px 0 max(30px, env(safe-area-inset-bottom));
+}
+.row,
+.brand,
+header,
+nav,
+.status,
+.controls,
+.pad,
+.stats,
+.map,
+.manual,
+.instructions,
+.split {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row,
+header,
+.status,
+.controls,
+.stats,
+.map,
+.manual,
+.instructions,
+.split {
+  justify-content: space-between;
+}
+header {
+  padding-bottom: 22px;
+  flex-wrap: wrap;
+}
+nav {
+  gap: 9px;
+}
+nav button {
+  font-size: 14px;
+}
+.brand svg {
+  flex: none;
+  width: 43px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+.en,
+small,
+.mono,
+kbd,
+output {
+  font:
+    12px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+}
+.en {
+  color: var(--blue);
+  letter-spacing: 0.17em;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+small,
+.mute {
+  color: var(--muted);
+}
+.frame {
+  border: 1px solid #395261;
+  border-radius: 15px;
+  padding: 10px;
+  background: #0a151e;
+  box-shadow: 0 12px 50px #0003;
+}
+.status {
+  padding: 1px 9px 10px;
+  gap: 20px;
+  border-radius: 10px;
+}
+.stats {
+  gap: 22px;
+}
+.stat {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.stat b {
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  font-weight: 640;
+}
+.stat .unit {
+  color: var(--muted);
+  font-size: 12px;
+}
+.battery {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.battery i {
+  display: block;
+  width: 12px;
+  height: 19px;
+  border-radius: 3px;
+  border: 2px solid #dcae6d;
+}
+.battery i.charged {
+  background: #ffcc75;
+  box-shadow: 0 0 11px #ffb75142;
+}
+#gravity {
+  color: var(--blue);
+}
+.status > .mono {
+  color: #9bc4d5;
+}
+.view {
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  background: #0e2230;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 960/454;
+  touch-action: pan-y;
+  outline-offset: -3px;
+}
+#overlay {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  background: #09111bbb;
+  backdrop-filter: blur(3px);
+  padding: 14px;
+}
+#overlay h2 {
+  font-size: clamp(18px, 3vw, 35px);
+}
+#overlay p {
+  color: #deedf1;
+  font-size: 14px;
+}
+.solid {
+  background: var(--blue);
+  font-weight: 650;
+  color: #0d2733;
+}
+.map {
+  padding: 13px 8px 3px;
+  gap: 14px;
+}
+.path {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 6px;
+  background: #253a47;
+}
+.path i {
+  position: absolute;
+  display: block;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: #587180;
+  border: 2px solid #0a151e;
+}
+.path i.clear {
+  background: #8adedf;
+}
+#marker {
+  background: #fff;
+  border-radius: 3px;
+  width: 9px;
+  height: 14px;
+  box-shadow: 0 0 5px #62ecff;
+}
+.map .mono {
+  font-size: 11px;
+  color: #a6c1cc;
+}
+#timeline {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 15px;
+  padding: 14px 8px 6px;
+  align-items: center;
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.controls {
+  margin-top: 18px;
+  gap: 20px;
+}
+.pad {
+  gap: 10px;
+}
+.controls button {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  padding: 10px 17px;
+  min-width: 72px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 53px;
+  box-shadow: 0 4px #07111a;
+}
+.controls .dir {
+  font-size: 23px;
+  line-height: 1;
+  padding: 9px 20px;
+}
+.controls .flip {
+  color: var(--blue);
+  min-width: 117px;
+  position: relative;
+  overflow: hidden;
+}
+.controls .flip:active {
+  color: #122b3b;
+}
+.controls .flip i {
+  position: absolute;
+  display: block;
+  height: 3px;
+  left: 0;
+  bottom: 0;
+  background: currentColor;
+}
+kbd {
+  font-size: 11px;
+  border: 1px solid currentColor;
+  padding: 1px 4px;
+  border-radius: 3px;
+  opacity: 0.73;
+  margin-left: 6px;
+}
+.hint {
+  flex: 1;
+  font-size: 14px;
+  margin-left: 4px;
+}
+#tip {
+  font-size: 13px;
+  color: #bfd2dc;
+}
+.manual {
+  margin-top: 26px;
+  border-top: 1px solid #344a5b;
+  padding-top: 16px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.manual p {
+  color: #adc0d1;
+}
+.manual p strong {
+  color: #e1e9ed;
+  font-weight: 500;
+}
+.manual span {
+  color: var(--orange);
+}
+dialog {
+  color: #e8f3fc;
+  background: #152a3b;
+  border: 1px solid #47677f;
+  border-radius: 15px;
+  width: min(500px, 93vw);
+  padding: 23px 25px;
+}
+dialog::backdrop {
+  background: #07141ec9;
+}
+dialog h2 {
+  font-size: 21px;
+}
+li {
+  margin: 12px 0;
+}
+ol {
+  padding-left: 1.4em;
+}
+dialog p {
+  color: #b7c9da;
+  font-size: 14px;
+}
+.run {
+  border-color: #388ba0;
+  color: var(--blue);
+}
+@media (max-width: 810px) {
+  main {
+    padding-top: 16px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    margin-top: 13px;
+    gap: 12px;
+  }
+  .hint {
+    order: 3;
+    flex: 0 1 100%;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .frame {
+    padding: 7px;
+  }
+  .stats {
+    gap: 12px;
+  }
+  .stat {
+    gap: 7px;
+  }
+  .stat b {
+    font-size: 15px;
+  }
+  .status {
+    gap: 10px;
+  }
+  .manual {
+    margin-top: 15px;
+  }
+  .pad {
+    gap: 8px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .en {
+    font-size: 9px;
+  }
+  header {
+    padding-bottom: 14px;
+    gap: 12px;
+  }
+  .controls button {
+    min-width: 63px;
+  }
+}
+@media (max-width: 610px) {
+  main {
+    width: 94vw;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  .en {
+    display: none;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  .stats {
+    width: 100%;
+    gap: 4px;
+  }
+  .stat {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .stat b {
+    font-size: 14px;
+  }
+  .status {
+    padding: 3px 3px 10px;
+  }
+  .status > .mono {
+    display: none;
+  }
+  .battery i {
+    width: 9px;
+    height: 15px;
+  }
+  .map {
+    padding: 9px 5px 4px;
+    gap: 9px;
+  }
+  .map .mono {
+    font-size: 10px;
+  }
+  .controls button {
+    padding: 8px 12px;
+    min-width: 52px;
+    min-height: 50px;
+    font-size: 14px;
+  }
+  .controls .flip {
+    min-width: 87px;
+  }
+  .controls .dir {
+    padding: 9px 14px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  kbd {
+    display: none;
+  }
+  .hint {
+    display: block;
+    line-height: 1.65;
+    margin: 3px 0;
+  }
+  #tip {
+    font-size: 13px;
+  }
+  .manual {
+    display: block;
+  }
+  .manual p {
+    margin-bottom: 6px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    font-size: 12px;
+    min-height: 35px;
+    padding: 7px 9px;
+  }
+  .manual button {
+    font-size: 12px;
+  }
+  dialog {
+    padding: 17px;
+  }
+  #timeline {
+    gap: 10px;
+  }
+  #timeline button {
+    padding: 5px 10px;
+    font-size: 12px;
+    min-height: 35px;
+  }
+  canvas {
+    aspect-ratio: 560/454;
+  }
+  #overlay p {
+    font-size: 12px;
+  }
+  .unit {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .brand svg {
+    display: none;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .frame {
+    padding: 5px;
+  }
+  .pad {
+    gap: 6px;
+  }
+  nav button {
+    padding: 5px 7px;
+  }
+  .controls .dir {
+    padding: 7px 11px;
+  }
+  .controls button {
+    min-width: 49px;
+  }
+  .controls .flip {
+    min-width: 78px;
+  }
+  .controls {
+    gap: 7px;
+  }
+  .stat .unit {
+    display: none;
+  }
+  .stats .stat {
+    font-size: 11px;
+  }
+  .en {
+    display: none;
+  }
+  .row {
+    gap: 7px;
+  }
+  .status {
+    padding-bottom: 8px;
+  }
+  #timeline output {
+    font-size: 11px;
+  }
+}
+@media (max-width: 348px) {
+  .controls .dir {
+    min-width: 42px;
+    padding: 8px;
+  }
+  .controls button {
+    padding: 6px 8px;
+  }
+  .stat b {
+    font-size: 13px;
+  }
+  nav button {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  nav {
+    gap: 5px;
+  }
+  .stats .stat {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .battery {
+    display: none;
+  }
+  .pad {
+    gap: 5px;
+  }
+  header {
+    gap: 5px;
+  }
+  .controls .flip {
+    min-width: 69px;
+  }
+}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="none" stroke="#5ee5f9" stroke-width="9" d="M9 9v15a13 13 0 0 0 26 0V9"/><path d="M4 5h10v9H4zM30 5h10v9H30Z" fill="#ffb27e"/></svg><div><h1>磁极货场</h1><div class="en">Polarity · Dock 02</div></div></div>
+<nav><button id="info">玩法</button><button id="reset">重开</button><button id="example" class="run">通关演示</button><button id="pause">暂停</button></nav></header>
+<section class="frame" aria-label="仓内转运">
+<div class="status"><div class="stats"><div class="stat"><span class="battery"><i></i><i></i></span>电芯 <b id="charge">0 / 2</b></div>
+<div class="stat"><span id="gravity">↓ 下轨</span><b id="grip">已贴合</b></div>
+<div class="stat">信标 <b id="sensor">1</b><span class="unit">/ 3</span></div><div class="stat">复位 <b id="falls">0</b></div></div>
+<span class="mono" id="time">00.00 s</span></div>
+<div class="view"><canvas id="world" width="960" height="454" aria-label="用方向键或屏幕按键移动，F 切换吸附方向，空格跳跃。先取上方电芯，再乘转运板去下方取第二枚。">浏览器需要支持 Canvas。</canvas>
+<div id="overlay" hidden><h2 id="headline"></h2><p id="subline"></p><button id="resume" class="solid">继续</button></div></div>
+<div class="map"><span class="mono">01 入库</span><div class="path" id="map"></div><span class="mono">04 出库</span></div>
+<div id="timeline" hidden><button id="step">单步</button><input aria-label="选择演示物理步" id="track" type="range" value="0" min="0" max="638"><output for="track" id="stepCount">0 / 638</output></div>
+</section>
+<section class="controls" aria-label="操控"><div class="pad"><button id="left" class="dir" aria-label="向左移动">←</button><button id="right" class="dir" aria-label="向右移动">→</button></div><div class="hint"><b id="phase">寻找 1 号电芯</b><p id="tip" aria-live="polite"></p></div>
+<div class="pad"><button id="jump">跳跃 <kbd>空格</kbd></button><button id="flip" class="flip">切换磁极 <kbd>F</kbd><i id="cool"></i></button></div></section>
+<div class="manual"><p><strong>移动</strong> ← → 或 A / D　<strong>切极</strong> F　<strong>跳跃</strong> 空格　<strong>暂停</strong> P</p><p><span>▲</span> 避开红色放电区。贴轨才可翻转。</p><button id="replay" disabled>回看本局</button></div>
+<dialog id="help"><div class="split"><h2>转运指南</h2><button id="close">关闭</button></div><ol>
+<li>开局静止，按方向、跳跃或切极开始。地面为蓝色磁轨，顶棚是橙色。靠近第一排红色尖钉前切至顶轨。</li>
+<li>在顶棚取第一枚电芯。通过第一扇闸门并点亮信标后，先停下切回地面，再向右走。</li>
+<li>在深坑边等移动板靠近，走上板后松开方向键。靠近右端时向前走或跳到对岸。</li>
+<li>取第二枚电芯，接近地面放电区时起跳或切换磁极。终门需两枚电芯，越过终点线才完成转运。</li></ol>
+<p>误触放电区或坠落会返回已点亮的信标，已收集电芯保留。回放保留最近约十分钟的实战。通关演示和回放可暂停、拖动及单步。点“回到实战”可继续原局。</p></dialog>
+</main>
+<script type="application/json" id="design">
+{
+  "title": "磁极货场",
+  "tickRate": 60,
+  "width": 2050,
+  "screen": [
+    960,
+    454
+  ],
+  "ceiling": 80,
+  "floor": 378,
+  "actor": [
+    28,
+    34
+  ],
+  "speed": 240,
+  "jump": 650,
+  "gravity": 1950,
+  "cooldown": 30,
+  "rails": [
+    {
+      "id": "entry",
+      "side": 1,
+      "start": 0,
+      "end": 1050
+    },
+    {
+      "id": "exit",
+      "side": 1,
+      "start": 1400,
+      "end": 2050
+    },
+    {
+      "id": "top",
+      "side": -1,
+      "start": 0,
+      "end": 2050
+    }
+  ],
+  "trolley": {
+    "id": "transfer",
+    "left": 1050,
+    "right": 1390,
+    "width": 150,
+    "speed": 80,
+    "phase": 240
+  },
+  "cells": [
+    {
+      "id": 1,
+      "x": 478,
+      "side": -1
+    },
+    {
+      "id": 2,
+      "x": 1500,
+      "side": 1
+    }
+  ],
+  "doors": [
+    {
+      "id": 1,
+      "x": 640,
+      "required": 1
+    },
+    {
+      "id": 2,
+      "x": 1810,
+      "required": 2
+    }
+  ],
+  "sensors": [
+    {
+      "x": 72,
+      "required": 0
+    },
+    {
+      "x": 702,
+      "required": 1
+    },
+    {
+      "x": 1556,
+      "required": 2
+    }
+  ],
+  "danger": [
+    {
+      "side": 1,
+      "start": 260,
+      "end": 374,
+      "h": 27
+    },
+    {
+      "side": -1,
+      "start": 816,
+      "end": 926,
+      "h": 28
+    },
+    {
+      "side": -1,
+      "start": 988,
+      "end": 1484,
+      "h": 26
+    },
+    {
+      "side": 1,
+      "start": 1640,
+      "end": 1704,
+      "h": 25
+    }
+  ],
+  "finish": 1950,
+  "route": [
+    {
+      "steps": 15,
+      "dir": 1
+    },
+    {
+      "steps": 1,
+      "dir": 1,
+      "flip": true
+    },
+    {
+      "steps": 143,
+      "dir": 1
+    },
+    {
+      "steps": 1,
+      "dir": 1,
+      "flip": true
+    },
+    {
+      "steps": 94,
+      "dir": 1
+    },
+    {
+      "steps": 246,
+      "dir": 0
+    },
+    {
+      "steps": 50,
+      "dir": 1
+    },
+    {
+      "steps": 1,
+      "dir": 1,
+      "jump": true
+    },
+    {
+      "steps": 87,
+      "dir": 1
+    }
+  ]
+}
+</script><script id="engine">
+function magnet(D) {
+  const hz = D.tickRate,
+    [aw, ah] = D.actor,
+    hw = aw / 2,
+    hh = ah / 2,
+    mover = D.trolley;
+  const contact = (g) => (g === 1 ? D.floor - hh : D.ceiling + hh);
+  function cart(n) {
+    const half = Math.round(((mover.right - mover.left) * hz) / mover.speed);
+    let k = Math.abs(n - mover.phase) % (2 * half);
+    return mover.left + (Math.min(k, 2 * half - k) * mover.speed) / hz;
+  }
+  function support(x, g, t) {
+    const rail = D.rails.find((r) => r.side === g && x >= r.start && x <= r.end);
+    if (rail) return rail.id;
+    return g === 1 && Math.abs(cart(t) - x) <= mover.width / 2 ? mover.id : null;
+  }
+  function create() {
+    return {
+      tick: 0,
+      x: D.sensors[0].x,
+      y: contact(1),
+      g: 1,
+      vy: 0,
+      platform: 'entry',
+      face: 1,
+      cool: 0,
+      checkpoint: 0,
+      spawnSide: 1,
+      cells: [],
+      status: 'live',
+      deaths: 0,
+      last: '',
+      lastAt: -200,
+    };
+  }
+  const canOpen = (s, d) => s.cells.length >= d.required;
+  function step(state, controls = {}) {
+    if (state.status !== 'live') return state;
+    const s = { ...state, tick: state.tick + 1, cool: Math.max(0, state.cool - 1) };
+    const event = (message) => {
+      s.last = message;
+      s.lastAt = s.tick;
+    };
+    const fail = () => {
+      s.x = D.sensors[s.checkpoint].x;
+      s.g = s.spawnSide;
+      s.vy = 0;
+      s.y = contact(s.g);
+      s.platform = support(s.x, s.g, s.tick);
+      s.face = 1;
+      s.cool = 0;
+      s.deaths++;
+      event('已返回信标 ' + (s.checkpoint + 1));
+      return s;
+    };
+    const dir = Math.sign(controls.dir || 0);
+    if (dir) s.face = dir;
+    const carry = s.platform === mover.id ? cart(s.tick) - cart(state.tick) : 0;
+    if (controls.flip && s.platform && s.cool === 0) {
+      s.g *= -1;
+      s.vy = 0;
+      s.platform = null;
+      s.cool = D.cooldown;
+      event(s.g === 1 ? '吸附下轨' : '吸附上轨');
+    } else if (controls.jump && s.platform) {
+      s.vy = -s.g * D.jump;
+      s.platform = null;
+    }
+    let nx = Math.max(hw, Math.min(D.width - hw, s.x + carry + (dir * D.speed) / hz));
+    // Sweep across each closed gate before committing the new x.
+    for (const d of D.doors)
+      if (!canOpen(s, d)) {
+        const left = d.x - 8 - hw,
+          right = d.x + 8 + hw;
+        if (s.x <= left && nx >= left) {
+          nx = left;
+          event('闸门 ' + d.id + ' 需 ' + d.required + ' 枚电芯');
+        }
+        if (s.x >= right && nx <= right) nx = right;
+      }
+    s.x = nx;
+    const below = support(s.x, s.g, s.tick);
+    if (s.platform && below) {
+      s.platform = below;
+      s.y = contact(s.g);
+      s.vy = 0;
+    } else {
+      s.platform = null;
+      s.vy += (s.g * D.gravity) / hz;
+      const ny = s.y + s.vy / hz,
+        stop = contact(s.g);
+      if (below && s.g * (s.y - stop) <= 0 && s.g * (ny - stop) >= 0 && s.g * s.vy > 0) {
+        s.y = stop;
+        s.platform = below;
+        s.vy = 0;
+      } else s.y = ny;
+    }
+    if (s.y > D.screen[1] + hh || s.y < -hh) return fail();
+    for (const area of D.danger) {
+      const overlapsX =
+        Math.max(state.x, s.x) + hw > area.start && Math.min(state.x, s.x) - hw < area.end;
+      const near =
+        area.side === 1
+          ? Math.max(state.y, s.y) + hh > D.floor - area.h
+          : Math.min(state.y, s.y) - hh < D.ceiling + area.h;
+      if (overlapsX && near) return fail();
+    }
+    for (const c of D.cells) {
+      if (s.cells.includes(c.id)) continue;
+      if (Math.abs(s.x - c.x) < hw + 15 && Math.abs(s.y - contact(c.side)) < 35) {
+        s.cells = [...s.cells, c.id];
+        event('电芯 ' + c.id + ' 已入舱');
+      }
+    }
+    D.sensors.forEach((sensor, i) => {
+      if (i > s.checkpoint && s.cells.length >= sensor.required && s.platform && s.x >= sensor.x) {
+        s.checkpoint = i;
+        s.spawnSide = s.g;
+        event('信标 ' + (i + 1) + ' 已点亮');
+      }
+    });
+    if (s.cells.length === D.cells.length && s.x >= D.finish) {
+      s.status = 'won';
+      event('电芯已送达');
+    }
+    return s;
+  }
+  function sequence(routes = D.route) {
+    return routes.flatMap((q) =>
+      Array.from({ length: q.steps }, (_, i) => ({
+        dir: q.dir,
+        flip: !!q.flip && i === 0,
+        jump: !!q.jump && i === 0,
+      })),
+    );
+  }
+  function trace(route = D.route) {
+    const rows = [create()];
+    for (const input of sequence(route)) rows.push(step(rows.at(-1), input));
+    return rows;
+  }
+  return { cart, contact, support, create, canOpen, step, sequence, trace };
+}
+</script><script>
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($('design').textContent),
+  E = magnet(D),
+  world = $('world'),
+  c = world.getContext('2d');
+const cyan = '#6feeff',
+  amber = '#ffba78',
+  red = '#ff645e',
+  white = '#ebf8fe';
+let wide = 960,
+  H = D.screen[1],
+  camera = 0;
+function size() {
+  wide = matchMedia('(max-width:610px)').matches ? 560 : 960;
+  const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  world.width = Math.round(wide * scale);
+  world.height = Math.round(H * scale);
+  c.setTransform(scale, 0, 0, scale, 0, 0);
+}
+function box(x, y, w, h, fill, r = 0) {
+  c.fillStyle = fill;
+  if (r) {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.fill();
+  } else c.fillRect(x, y, w, h);
+}
+function stroke(x1, y1, x2, y2, col, w = 1) {
+  c.strokeStyle = col;
+  c.lineWidth = w;
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x2, y2);
+  c.stroke();
+}
+function disk(x, y, r, col) {
+  c.fillStyle = col;
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fill();
+}
+function label(t, x, y, col = white, sz = 13, align = 'center', font = 'monospace') {
+  c.textAlign = align;
+  c.textBaseline = 'middle';
+  c.font = 'bold ' + sz + 'px ' + font;
+  c.fillStyle = col;
+  c.fillText(t, x, y);
+}
+function light(x, y, w, h, col, blur = 9) {
+  c.save();
+  c.shadowColor = col;
+  c.shadowBlur = blur;
+  box(x, y, w, h, col, 1);
+  c.restore();
+}
+function tri(x, y, t, w, h, col) {
+  c.beginPath();
+  c.moveTo(x - w / 2, y);
+  c.lineTo(x, y + t * h);
+  c.lineTo(x + w / 2, y);
+  c.closePath();
+  c.fillStyle = col;
+  c.fill();
+}
+function backdrop(s) {
+  const g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0b1924');
+  g.addColorStop(0.33, '#28475e');
+  g.addColorStop(0.75, '#284259');
+  g.addColorStop(1, '#061322');
+  box(0, 0, wide, H, g);
+  c.save();
+  c.translate(-camera * 0.2, 0);
+  for (let i = -1; i < 10; i++) {
+    const x = i * 195;
+    box(x + 12, 108, 174, 184, '#506e7b');
+    const glass = c.createLinearGradient(0, 102, 0, 285);
+    glass.addColorStop(0, '#396784');
+    glass.addColorStop(0.63, '#7296a1');
+    glass.addColorStop(1, '#e0aa82');
+    box(x + 18, 114, 162, 172, glass);
+    if (i === 2) disk(x + 137, 198, 22, '#ffdb99');
+    for (let j = 0; j < 6; j++) {
+      const h = 22 + ((j * 7 + i * 13 + 19) % 28),
+        m = x + 18 + j * 27;
+      box(m, 286 - h, 27, h, '#23455a');
+      if (j === 4) {
+        box(m + 16, 240 - h, 4, 53, '#244258');
+        stroke(m - 19, 243 - h, m + 29, 243 - h, '#26475e', 3);
+        stroke(m - 16, 243 - h, m + 17, 234 - h, '#26475e', 1.5);
+      }
+    }
+    for (let j = 1; j < 4; j++) box(x + 16 + 41 * j, 110, 4, 178, '#29495c');
+    for (let j = 0; j < 3; j++) box(x + 14, 132 + 53 * j, 170, 5, '#29495c');
+  }
+  c.restore();
+  c.save();
+  c.translate(-camera * 0.5, 0);
+  for (let x = -200; x < 1900; x += 280) {
+    stroke(x, 85, x + 186, 373, '#1c3a4f', 20);
+    stroke(x, 85, x + 186, 373, '#2e5266', 4);
+    box(x + 90, 77, 22, 305, '#1c374a');
+    box(x + 93, 77, 6, 305, '#36586a');
+    for (let y = 0; y < 3; y++) box(x + 84, 102 + y * 111, 34, 17, '#234259');
+    c.beginPath();
+    c.moveTo(x, 68);
+    c.quadraticCurveTo(x + 140, 168, x + 280, 68);
+    c.strokeStyle = '#142838';
+    c.lineWidth = 3;
+    c.stroke();
+    box(x + 146, 96, 70, 7, '#293a47');
+    light(x + 151, 103, 60, 3, '#b2d9d5');
+  }
+  box(0, 307, 2200, 13, '#172c3e');
+  for (let i = 0; i < 39; i++) {
+    const x = i * 49;
+    stroke(x, 308, x, 288, '#172d41', 3);
+    stroke(x, 289, x + 49, 289, '#193144', 2);
+  }
+  for (let i = 0; i < 23; i++) {
+    let x = i * 87;
+    const h = i % 3 ? 44 : 66;
+    box(x, 381 - h, 84, h, i % 4 === 0 ? '#77544b' : '#274858');
+    box(x + 3, 383 - h, 78, h - 5, i % 4 === 0 ? '#5d4548' : '#19394d');
+    for (let j = 1; j <= 6; j++) box(x + 11 * j, 388 - h, 4, h - 12, '#ffffff10');
+    box(x + 5, 387 - h, 20, 6, '#f2ecb329');
+  }
+  c.restore();
+  box(0, 0, wide, H, '#061b2e36');
+}
+function rail(x, length, g, trolley = false) {
+  const col = trolley ? '#c5f985' : g === 1 ? cyan : amber;
+  c.save();
+  c.translate(x, g === 1 ? D.floor : D.ceiling);
+  c.scale(1, g);
+  box(0, 0, length, trolley ? 34 : 76, trolley ? '#223d36' : '#101e2b');
+  box(0, 0, length, 14, trolley ? '#5c785b' : '#3b5361');
+  box(0, 16, length, 8, '#233949');
+  for (let n = 8; n < length - 15; n += 34) {
+    box(n, 6, 18, 5, '#132536');
+    stroke(n, 16, n + 15, 33, trolley ? '#a1be6a' : '#324a57', 5);
+    if (!trolley) {
+      stroke(n, 68, n + 23, 37, '#263947', 7);
+      stroke(n - 4, 36, n + 24, 36, '#354654', 1);
+    }
+  }
+  light(0, -1, length, 4, col);
+  for (let j = 0; j < length; j += 98) {
+    disk(j + 6, 18, 2, '#6b8282');
+  }
+  if (trolley) {
+    box(31, 14, length - 62, 19, '#142b26', 3);
+    label('⇆  80 px/s', length / 2, 22, col, 14);
+  }
+  c.restore();
+}
+function beacon(s, f, i) {
+  const on = i <= s.checkpoint,
+    col = on ? '#baf989' : '#9ab1c6';
+  for (const side of [-1, 1]) {
+    const y = side === 1 ? D.floor : D.ceiling;
+    box(f.x - 4, y - (side === 1 ? 50 : 0), 8, 50, '#111f2e');
+    disk(f.x, y - side * 49, 10, '#102731');
+    disk(f.x, y - side * 49, 6, col);
+    if (on) light(f.x - 3, y - side * 49 - 3, 6, 6, col);
+  }
+  label('S' + (i + 1), f.x, D.floor - 70, col, 13);
+}
+function drawGate(s, d) {
+  const pass = E.canOpen(s, d),
+    col = pass ? '#bbf899' : red;
+  box(d.x - 14, 79, 28, 34, '#172634', 3);
+  box(d.x - 14, D.floor - 28, 28, 28, '#172634', 3);
+  if (!pass) {
+    for (let y = 111; y < D.floor - 27; y += 12) light(d.x - 4, y, 8, 7, col, 4);
+  } else {
+    light(d.x - 5, 107, 10, 4, col);
+    light(d.x - 5, D.floor - 27, 10, 4, col);
+  }
+  box(d.x - 33, 205, 66, 46, '#0b1927eb', 7);
+  label('G0' + d.id, d.x, 218, col, 15);
+  label(pass ? '已开' : '需' + d.required + '芯', d.x, 237, col, 14, 'center', 'sans-serif');
+}
+function art(s) {
+  camera = Math.max(0, Math.min(D.width - wide, s.x - wide * 0.33));
+  backdrop(s);
+  c.save();
+  c.translate(-camera, 0);
+  for (let i = 0; i < 4; i++) {
+    const x = [252, 820, 1220, 1735][i];
+    box(x - 84, 169, 168, 103, '#162b3bcd', 9);
+    box(x - 73, 182, 146, 1, '#84aabb50');
+    label('0' + (i + 1), x, 210, '#a9bdc377', 58);
+    label(
+      ['上轨取芯 ↑', '返回下轨 ↓', '乘转运板 →', '跳过放电区'][i],
+      x,
+      251,
+      '#d9edf4',
+      16,
+      'center',
+      'sans-serif',
+    );
+  }
+  box(1050, D.floor + 8, 350, 76, '#081725');
+  for (let x = 1060; x < 1400; x += 23) tri(x, 451, -1, 18, 23, '#ba5559');
+  for (const r of D.rails) rail(r.start, r.end - r.start, r.side);
+  rail(E.cart(s.tick) - D.trolley.width / 2, D.trolley.width, 1, true);
+  for (const a of D.danger) {
+    let y = a.side === 1 ? D.floor : D.ceiling;
+    let n = Math.ceil((a.end - a.start) / 15),
+      w = (a.end - a.start) / n;
+    for (let i = 0; i < n; i++) {
+      let x = a.start + (i + 0.5) * w;
+      tri(x, y, -a.side, w - 1, a.h, '#dd514b');
+      tri(x, y, -a.side, w * 0.6, a.h * 0.84, '#ffb15f');
+    }
+    light(a.start, y - 2, a.end - a.start, 5, red);
+  }
+  D.sensors.forEach((f, i) => beacon(s, f, i));
+  D.doors.forEach((d) => drawGate(s, d));
+  for (const f of D.cells) {
+    if (s.cells.includes(f.id)) continue;
+    const y = E.contact(f.side) - f.side * 3;
+    c.save();
+    c.translate(f.x, y);
+    c.shadowBlur = 19;
+    c.shadowColor = '#ffe373';
+    box(-11, -13, 22, 26, '#f5d165', 5);
+    c.shadowBlur = 0;
+    box(-8, -10, 16, 20, '#5e4c21', 3);
+    box(-4, -16, 8, 4, '#ffe9ac', 1);
+    label('ϟ', 0, 0, '#ffedac', 19);
+    c.restore();
+    box(f.x - 31, y - 57 * f.side - 12, 62, 24, '#14222f', 5);
+    label('电芯 ' + f.id, f.x, y - 57 * f.side, '#ffda72', 13, 'center', 'sans-serif');
+  }
+  for (let j = 0; j < 19; j++)
+    for (let k = 0; k < 2; k++)
+      box(D.finish - 8 + k * 8, 80 + 16 * j, 8, 16, (j + k) % 2 ? '#eaeec8' : '#285463');
+  label('出库', D.finish + 43, 218, white, 16, 'center', 'sans-serif');
+  const color = s.g === 1 ? cyan : amber;
+  c.save();
+  c.translate(s.x, s.y);
+  c.scale(s.face, s.g);
+  if (!s.platform) {
+    box(-10, 12, 20, 6, color);
+    box(-7, 19, 14, 7, color + '88');
+  }
+  box(-16, -13, 32, 27, '#102233', 6);
+  box(-14, -14, 28, 24, '#f5ede1', 6);
+  box(-12, -11, 25, 13, '#0b2d39', 5);
+  light(2, -9, 5, 8, color);
+  light(9, -8, 2, 6, color);
+  box(-16, 3, 30, 6, '#e28855', 2);
+  box(-10, 4, 8, 4, '#5d392d');
+  for (let x of [-13, 4]) {
+    box(x, 9, 10, 8, '#233445', 2);
+    light(x, 15, 10, 2, color, 3);
+  }
+  box(-17, -3, 4, 11, '#d3704c', 2);
+  c.restore();
+  const ty = s.y - s.g * 43;
+  tri(s.x, ty - s.g * 4, s.g, 14, 11, color);
+  if (!s.tick && activeMode === 'play') {
+    box(110, 298, 164, 31, '#081d2aef', 5);
+    label('按 F 或点切换磁极', 192, 313, white, 14, 'center', 'sans-serif');
+  }
+  c.restore();
+  box(0, 0, wide, 34, '#081520b8');
+  label('DOCK 02      /      ' + Math.floor(s.x) + ' px', 17, 17, '#bbd4df', 13, 'left');
+  label(
+    s.status === 'won'
+      ? 'TRANSFER COMPLETE'
+      : activeMode === 'demo'
+        ? 'ROUTE CHECK'
+        : activeMode === 'record'
+          ? 'REPLAY'
+          : s.g > 0
+            ? '▼  FLOOR'
+            : '▲  CEILING',
+    wide - 16,
+    17,
+    color,
+    13,
+    'right',
+  );
+  if (s.status === 'won' && activeMode !== 'play') {
+    box(wide / 2 - 98, 50, 196, 39, '#102321ee', 6);
+    label('两枚电芯已送达', wide / 2, 70, '#baf989', 16, 'center', 'sans-serif');
+  }
+}
+let player = E.create(),
+  activeMode = 'play',
+  running = false,
+  paused = false;
+let record = [player],
+  frames = [],
+  index = 0,
+  selected = new Set(),
+  jump = false,
+  flip = false;
+let prev = performance.now(),
+  credit = 0;
+const interval = 1000 / D.tickRate,
+  manual = ['left', 'right', 'flip', 'jump'],
+  keys = {
+    ArrowLeft: 'left',
+    ArrowRight: 'right',
+    KeyA: 'left',
+    KeyD: 'right',
+    Space: 'jump',
+    ArrowUp: 'jump',
+    KeyF: 'flip',
+  };
+function moveOn(id) {
+  if (activeMode !== 'play' || paused || player.status !== 'live' || $('help').open) return;
+  running = true;
+  if (id === 'jump') jump = true;
+  if (id === 'flip') flip = true;
+  selected.add(id);
+  $(id).classList.add('active');
+}
+function stop(id) {
+  selected.delete(id);
+  $(id).classList.remove('active');
+}
+function release() {
+  manual.forEach(stop);
+  jump = false;
+  flip = false;
+}
+function restart() {
+  release();
+  player = E.create();
+  record = [player];
+  activeMode = 'play';
+  running = paused = false;
+  credit = 0;
+  paint();
+}
+function pause(value) {
+  if (activeMode === 'play' && player.status === 'won') return;
+  paused = value;
+  release();
+  credit = 0;
+  paint();
+}
+function watch(mode) {
+  release();
+  credit = 0;
+  index = 0;
+  paused = false;
+  activeMode = mode;
+  frames = mode === 'demo' ? E.trace() : record;
+  $('track').max = frames.length - 1;
+  paint();
+}
+function back() {
+  release();
+  activeMode = 'play';
+  credit = 0;
+  frames = [];
+  paused = running && player.status === 'live';
+  paint();
+}
+function paint() {
+  const replay = activeMode !== 'play',
+    s = replay ? frames[index] : player;
+  art(s);
+  $('charge').textContent = s.cells.length + ' / 2';
+  document
+    .querySelectorAll('.battery i')
+    .forEach((v, i) => v.classList.toggle('charged', i < s.cells.length));
+  $('gravity').textContent = s.g === 1 ? '↓ 下轨' : '↑ 上轨';
+  $('gravity').style.color = s.g === 1 ? cyan : amber;
+  $('grip').textContent = s.platform === 'transfer' ? '随板' : s.platform ? '已贴合' : '空中';
+  $('sensor').textContent = s.checkpoint + 1;
+  $('falls').textContent = s.deaths;
+  $('time').textContent = (s.tick / D.tickRate).toFixed(2) + ' s';
+  $('marker').style.left = (s.x / D.width) * 100 + '%';
+  document
+    .querySelectorAll('#map [data-sensor]')
+    .forEach((e, j) => e.classList.toggle('clear', s.checkpoint >= j));
+  $('cool').style.width = (s.cool / D.cooldown) * 100 + '%';
+  let phase = '寻找 1 号电芯',
+    tip = '在蓝色轨道上切极，沿顶棚向右移动。';
+  if (s.cells.length === 1) {
+    phase = '寻找 2 号电芯';
+    tip =
+      s.x < 970
+        ? '通过第一道闸门，信标点亮后切回下轨。'
+        : '等绿色转运板到左端，上板松开方向键，到右岸再向右移动。';
+  }
+  if (s.cells.length === 2) {
+    phase = '穿过终门';
+    tip = '在红色尖钉前起跳，向右越过终点线。';
+  }
+  if (s.status === 'won') {
+    phase = '完成转运';
+    tip = '可以按时间轴检查通关过程。';
+  }
+  $('phase').textContent = phase;
+  const note =
+    s.tick - s.lastAt < 52 && s.last
+      ? s.last
+      : s.platform === 'transfer'
+        ? '已上转运板，松开方向键，快到右侧时再前进。'
+        : tip;
+  if ($('tip').textContent !== note) $('tip').textContent = note;
+  $('timeline').hidden = !replay;
+  if (replay) {
+    $('track').value = index;
+    $('stepCount').textContent = index + ' / ' + (frames.length - 1);
+    $('step').disabled = index >= frames.length - 1;
+  }
+  $('pause').textContent = paused
+    ? replay && index === frames.length - 1
+      ? '重放'
+      : '继续'
+    : '暂停';
+  $('pause').disabled = !replay && (!running || s.status === 'won');
+  $('replay').disabled = replay || record.length === 1;
+  $('example').textContent = replay ? '回到实战' : '通关演示';
+  for (const id of manual) $(id).disabled = replay || paused || player.status === 'won';
+  const finished = player.status === 'won';
+  $('overlay').hidden = replay || (!finished && !paused);
+  if (!$('overlay').hidden) {
+    $('headline').textContent = finished ? '02 号仓转运完成' : '转运暂停';
+    $('subline').textContent = finished
+      ? '2 枚电芯 · ' + (player.tick / D.tickRate).toFixed(2) + ' s · 复位 ' + player.deaths + ' 次'
+      : '实战保留在当前物理步';
+    $('resume').textContent = finished ? '再玩一次' : '继续游戏';
+  }
+}
+function tick() {
+  if (activeMode !== 'play') {
+    if (index < frames.length - 1) index++;
+    if (index >= frames.length - 1) paused = true;
+  } else if (running && player.status === 'live') {
+    const dir = Number(selected.has('right')) - Number(selected.has('left'));
+    player = E.step(player, { dir, jump, flip });
+    jump = false;
+    flip = false;
+    if (record.length >= 36001) record.splice(0, 1800);
+    record.push(player);
+    if (player.status === 'won') {
+      running = false;
+      release();
+    }
+  }
+}
+function cycle(t) {
+  const dt = Math.max(0, Math.min(150, t - prev));
+  prev = t;
+  if (!paused && !$('help').open && (running || activeMode !== 'play')) {
+    credit += dt;
+    const last = activeMode === 'play' ? player.tick : index;
+    while (credit >= interval && !paused) {
+      tick();
+      credit -= interval;
+    }
+    if (last !== (activeMode === 'play' ? player.tick : index)) paint();
+  }
+  requestAnimationFrame(cycle);
+}
+function toggle() {
+  if (activeMode !== 'play' && paused && index === frames.length - 1) index = 0;
+  pause(!paused);
+}
+addEventListener('keydown', (e) => {
+  if ($('help').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyP' && !e.repeat && !$('pause').disabled) {
+    e.preventDefault();
+    toggle();
+    return;
+  }
+  if (activeMode !== 'play' || paused || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space' && e.target.tagName === 'BUTTON' && e.target.matches(':focus-visible'))
+    return;
+  const id = keys[e.code];
+  if (id) {
+    e.preventDefault();
+    if (!e.repeat) moveOn(id);
+  }
+});
+addEventListener('keyup', (e) => {
+  if (keys[e.code]) stop(keys[e.code]);
+});
+for (const id of manual) {
+  const btn = $(id);
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || btn.disabled) return;
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    moveOn(id);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    btn.addEventListener(type, () => stop(id));
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  btn.addEventListener('click', (e) => {
+    if (e.detail === 0 && !btn.disabled) {
+      moveOn(id);
+      tick();
+      stop(id);
+      paint();
+    }
+  });
+}
+$('reset').onclick = restart;
+$('example').onclick = () => (activeMode === 'play' ? watch('demo') : back());
+$('replay').onclick = () => {
+  if (record.length > 1) watch('record');
+};
+$('pause').onclick = toggle;
+$('resume').onclick = () => (player.status === 'won' ? restart() : pause(false));
+$('track').oninput = (e) => {
+  paused = true;
+  index = Number(e.target.value);
+  paint();
+};
+$('step').onclick = () => {
+  paused = true;
+  index = Math.min(frames.length - 1, index + 1);
+  paint();
+};
+$('info').onclick = () => {
+  release();
+  credit = 0;
+  $('help').showModal();
+};
+$('close').onclick = () => $('help').close();
+addEventListener('blur', () => {
+  release();
+  if (activeMode !== 'play' || running) pause(true);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && (activeMode !== 'play' || running)) pause(true);
+});
+addEventListener('resize', () => {
+  size();
+  paint();
+});
+$('map').innerHTML =
+  D.sensors
+    .map((p, i) => '<i data-sensor="' + i + '" style="left:' + (p.x / D.width) * 100 + '%"></i>')
+    .join('') + '<i id="marker"></i>';
+size();
+paint();
+requestAnimationFrame(cycle);
+</script></body></html>

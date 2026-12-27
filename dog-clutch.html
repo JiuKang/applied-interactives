@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>恒中心距双挡箱 | 换挡与备件校验</title>
+<style>
+:root{font:15px/1.58 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ink:#24343e;--muted:#576673;--rule:#cbd5da;--dark:#1b3445;--blue:#176296;--warm:#ad481b;--bg:#f5f6f6;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,figure{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input[type=number]{min-height:40px;border:1px solid #aebcc4;border-radius:6px;background:white;max-width:100%;padding:7px 12px;font-size:14px;font-weight:530}button:enabled:hover{border-color:#176296;background:#edf6fc}button:disabled{background:#f1f3f4;color:#6a7881;cursor:default}button.primary{background:var(--dark);color:white;border-color:var(--dark)}button.primary:enabled:hover{background:#0a5175}button:focus-visible,input:focus-visible,summary:focus-visible,div[tabindex]:focus-visible{outline:3px solid #dd7029;outline-offset:4px}input[type=range]{width:100%;min-height:30px;margin:0;accent-color:var(--dark)}input[type=number]{width:100%;min-width:0;text-align:right;max-width:100%}main{width:min(1250px,calc(100% - 80px));margin:0 auto;padding:27px 0 35px}
+header,.row,.legend,.btns,.ribbon,.middle,.statline,.speed{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:20px}h1{font-size:clamp(26px,3.1vw,36px);font-weight:665;letter-spacing:-.035em;line-height:1.3}h2{font-size:17px;line-height:1.45;font-weight:660}p{font-size:14px;color:var(--muted)}header p{margin-top:6px}.small,footer,.legend,.sub{color:#485f6a;font-size:13px;line-height:1.65}.board{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(350px,1fr);border:1px solid var(--rule);border-radius:10px;background:white;overflow:hidden}
+figure{background:#ecf1f4;padding:20px 21px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-right:1px solid var(--rule);min-width:0}.legend{justify-content:start;gap:13px}.legend span{display:inline-flex;align-items:center;gap:6px}.icon{display:inline-block;width:16px;height:9px;border:1px solid #6e8592;background:#c8d4da}.icon.path{background:var(--warm);border-color:var(--warm);height:4px;width:21px}.icon.loose{background:repeating-linear-gradient(120deg,#e9f1f4,#e9f1f4 3px,#93aaba 3px,#93aaba 4px)}.icon.lock{background:#1b6388;border-color:#185169}
+#drawing{width:100%;height:auto;display:block;overflow:visible}.vlabel{fill:#304a5b;font:15px "PingFang SC","Microsoft YaHei",sans-serif}.vnum{fill:#1a4054;font:620 16px "Helvetica Neue",Arial,"PingFang SC",sans-serif}.vnote{fill:#516975;font:13px "PingFang SC","Microsoft YaHei",sans-serif}.vgear{fill:#0f3145;font:600 18px "Helvetica Neue",Arial,"PingFang SC",sans-serif}
+aside{padding:19px 22px;min-width:0}.engage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 9px}.engage button{min-height:47px;font-size:16px}.engage button[aria-pressed=true]{background:#165a7b;color:white;border-color:#165a7b;font-weight:620}.gear-now{font-size:13px;color:#125477;background:#e1f0f6;padding:3px 8px;border-radius:5px}.speed{flex-wrap:nowrap;margin-top:11px}.speed label{font-size:13px;white-space:nowrap}.speed input[type=number]{width:100px;min-height:36px}.speed input[type=range]{min-width:54px}.alert{background:#f0f5f8;color:#244759;border-left:3px solid #467790;margin:11px 0 0;padding:10px 11px;font-size:13px;line-height:1.7}.alert.bad{background:#fff0e2;color:#833d13;border-color:#be541c}.telemetry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 0;border-top:1px solid var(--rule);padding-top:15px}dt{font-size:13px;color:var(--muted)}.telemetry dd{font:600 clamp(26px,2.35vw,35px)/1.32 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.025em}.telemetry dd.out{color:var(--warm)}.telemetry .out.open{font:600 23px/1.84 "PingFang SC",sans-serif;color:#496473}.statecopy{font-size:13px;color:var(--muted);margin-top:4px;min-height:41px}.tools{display:flex;gap:8px;margin-top:13px}.tools button{flex:1;font-size:13px;padding-inline:6px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{border:1px solid var(--rule);border-radius:10px;background:white;padding:18px 21px;min-width:0}.card h2{margin:0 0 7px}.sub{margin-bottom:12px}.pairRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums{display:grid;grid-template-columns:1fr 90px;gap:9px;align-items:center;background:#f4f7f8;padding:10px;border-radius:6px}.nums label{font-size:14px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inputs label{font-size:13px;color:var(--muted)}.inputs input{margin-top:4px;font-size:16px}.inert{font-size:13px;color:#53666e}.middle{margin-top:13px;gap:8px}.middle button{flex:auto;font-size:13px;padding-inline:6px}
+.spec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0 8px}.spec dd{font-size:20px;font-weight:640;letter-spacing:-.025em}.spec dt{color:var(--muted)}#errorValue.bad{color:#9b3d16}.measure{position:relative;height:20px;background:#f0f3f5;margin:12px 0 24px;border-radius:3px;border:1px solid #d0dadf}.measure::before{position:absolute;left:50%;height:31px;top:-5px;width:1px;background:#253f50;content:""}.measure i{display:block;position:absolute;top:2px;height:14px;width:5px;border-radius:2px;background:#006987;left:calc(50% - 2.5px)}.measure i.bad{background:#bf4d1e}.measure span{position:absolute;top:23px;left:0;font-size:11px;color:#456170}.measure span.center{left:50%;transform:translateX(-50%)}.measure span:last-child{left:auto;right:0}
+.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{border-bottom:1px solid #d9e1e5;padding:9px 7px;white-space:nowrap}th{font-size:12px;color:#4a616e;font-weight:550;background:#f2f5f7}td:first-child,th:first-child{text-align:left}.tick{color:#135c7b;font-weight:640}.selected td{background:#eaf6f9}.calc{font-size:13px;line-height:1.75;margin-top:12px;color:#445c69}.calc strong{color:#274556}.log{margin-top:18px}.log .tableWrap{margin-top:12px}.log table{min-width:585px}.log td:last-child,.log th:last-child{text-align:left}.log td:last-child{white-space:normal;min-width:240px;max-width:430px}.warn{color:#8e3d15}#traceStatus{font-size:13px;margin-top:6px}#traceStatus:empty{display:none}footer{padding:15px 1px 0}
+@media(max-width:1110px){main{width:calc(100% - 42px)}.board{grid-template-columns:minmax(0,1.4fr) minmax(325px,1fr)}aside,.card{padding:16px}figure{padding:15px 14px}.legend{gap:8px}.vlabel{font-size:17px}.vnote{font-size:15px}.comparison{gap:13px}th,td{padding:8px 5px}.telemetry dd{font-size:27px}.speed{gap:6px}.speed input[type=number]{max-width:79px}}
+@media(max-width:880px){main{width:min(680px,calc(100% - 26px));padding:17px 0 30px}.board,.comparison{display:grid;grid-template-columns:1fr}.comparison,.log{margin-top:13px}figure{border-right:none;border-bottom:1px solid var(--rule);padding:13px 14px}.board .row{gap:5px}header{margin-bottom:14px}header p{font-size:13px}.speed{gap:14px}.telemetry dd{font-size:32px}.card,.board>aside{padding:15px 16px}.statecopy{min-height:0}.legend{font-size:12px}.card table{font-size:13px}}
+@media(max-width:510px){header .btns{width:100%}.btns button{flex:auto}.row h2,.card h2{font-size:16px}.vlabel{font-size:21px}.vnote{font-size:19px}.vnum{font-size:21px}.vgear{font-size:21px}figure{padding:12px 10px}.card,.board>aside{padding:14px}.speed{gap:8px}.speed input[type=number]{min-width:76px}.spec{gap:8px}.spec dd{font-size:19px}.spec dt{font-size:12px}th,td{padding:8px 4px}.legend{gap:6px;font-size:11px}.telemetry dd{font-size:30px}.tableWrap table{min-width:395px}.log .tableWrap table{min-width:590px}.small,.calc,.sub{font-size:13px}.inputs input{margin-top:4px}.middle button{font-size:13px}.legend span{gap:4px}.icon{width:13px}}
+@media(max-width:355px){.legend{gap:5px}.legend span{font-size:11px}.speed{gap:5px}.speed label{font-size:12px}.speed input[type=number]{min-width:72px}.card,.board>aside{padding:12px}.telemetry dd{font-size:26px}.spec dd{font-size:17px}.spec dt{font-size:11px}.row .gear-now{font-size:12px}}
+@media(max-width:510px){
+ .comparison .tableWrap table{min-width:0}
+ .comparison .tableWrap thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #pairs{display:grid;grid-template-columns:1fr 1fr;gap:7px}#pairs tr{display:block;min-width:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+ #pairs td{display:flex;align-items:baseline;justify-content:space-between;gap:2px;font-weight:600;padding:5px 6px;font-size:12px}
+ #pairs td:before{content:attr(data-caption);font-size:11px;color:#506976;font-weight:400}#pairs td:last-child{border:0}
+ .log .tableWrap table{min-width:0;width:100%;display:block}
+ .log .tableWrap thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #events{display:block}#events tr{display:grid;grid-template-columns:1fr 1.7fr 1.2fr 1.55fr 1fr;gap:1px 4px;border-top:1px solid var(--rule);padding:6px 0}
+ #events td{font-size:12px;padding:2px 0;text-align:left;white-space:normal;border:none;overflow-wrap:anywhere}
+ #events td:not(:last-child):before{display:block;content:attr(data-caption);font-size:10px;color:#506976}
+ #events td:last-child{grid-column:1/-1;min-width:0;padding-top:4px}
+}
+</style>
+</head>
+<body><main>
+<header><div><h1>恒中心距双挡箱</h1><p>两组齿轮始终啮合，拨叉只把选中的从动轮接到输出轴。</p></div><div class="btns"><button id="save" disabled>导出试验记录</button><button id="reset">恢复出厂组合</button></div></header>
+<section class="board">
+<figure>
+ <div class="row"><h2>两轴展开图</h2><div class="legend"><span><i class="icon path"></i>传力路径</span><span><i class="icon lock"></i>锁定</span><span><i class="icon loose"></i>空套</span></div></div>
+ <svg id="drawing" viewBox="0 0 780 432" xmlns="http://www.w3.org/2000/svg" aria-labelledby="svgtitle svgdesc" role="img">
+  <title id="svgtitle">两轴常啮合双挡传动展开图</title><desc id="svgdesc">上方输入轴与两主动轮刚接，下方从动轮通过中部滑套选择挡位。固定轴距为 72 毫米。</desc>
+  <defs>
+   <pattern id="freeWheel" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><rect width="7" height="7" fill="#dfe8ee"/><path d="M0 0V7" stroke="#89a0af" stroke-width="2"/></pattern>
+   <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a7b9c3"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#9bacb7"/></linearGradient>
+   <linearGradient id="locked"><stop stop-color="#1c5774"/><stop offset=".42" stop-color="#3d85a8"/><stop offset="1" stop-color="#1c5470"/></linearGradient>
+   <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0 L10 5 0 10Z" fill="#bf4d17"/></marker>
+   <marker id="dimension" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#3c596e"/></marker>
+  </defs>
+  <rect x="131" y="10" width="544" height="395" rx="22" fill="#e6edf0" stroke="#9db1be" stroke-width="2"/>
+  <rect x="144" y="23" width="518" height="369" rx="12" fill="#f6f8f9" stroke="#c4d1d9" stroke-width="1.5"/>
+  <g id="hardware"></g>
+  <g fill="none" stroke="#3e5f70" stroke-width="1.5">
+   <path d="M43 104H701M81 262.4H742" stroke-width="1" opacity=".7" stroke-dasharray="11 5 2 5"/>
+   <path d="M104 104V262.4" marker-start="url(#dimension)" marker-end="url(#dimension)"/>
+  </g>
+  <text x="87" y="184" transform="rotate(-90 87 184)" text-anchor="middle" class="vnum">72 mm</text>
+  <text x="15" y="81" class="vlabel">输入轴</text><text x="685" y="241" class="vlabel">输出轴</text>
+  <g id="coupler"></g>
+  <g id="power"></g>
+  <g id="annotations"></g>
+ </svg>
+ <figcaption id="diagramNote" class="small"></figcaption>
+</figure>
+<aside>
+ <div class="row"><h2>拨叉操作</h2><span id="mode" class="gear-now"></span></div>
+ <div class="engage" role="group" aria-label="选择接合状态"><button id="g1">一挡</button><button id="neutral">空挡</button><button id="g2">二挡</button></div>
+ <div class="row"><p>换挡先回空挡。</p><button id="both">模拟双接合</button></div>
+ <p id="message" class="alert" role="status"></p>
+ <div class="speed"><label for="rpm">输入转速（rpm）</label><input type="range" min="-1200" max="1200" step="1" value="630" id="speed" aria-label="拖动设置输入转速"><input id="rpm" type="number" min="-1200" max="1200" step="1" value="630" required></div>
+ <div class="tools"><button id="rev">反转输入</button><button id="zero">输入置零</button><button id="rated">恢复 630 rpm</button></div>
+ <dl class="telemetry" aria-live="polite"><div><dt>输入轴（rpm）</dt><dd id="input"></dd></div><div><dt>输出轴（rpm）</dt><dd class="out" id="output"></dd></div></dl>
+ <p id="equation" class="statecopy"></p>
+</aside>
+</section>
+<div class="comparison">
+ <section class="card"><h2>已安装的齿轮</h2><p class="sub">模数均为 2 mm。正值代表从同一轴端看顺时针旋转。</p>
+  <div class="tableWrap" tabindex="0" aria-label="两组常啮合齿轮"><table><thead><tr><th>位置</th><th>输入齿</th><th>输出齿</th><th>轴距 mm</th><th>轮速 rpm</th><th>轮轴关系</th></tr></thead><tbody id="pairs"></tbody></table></div>
+  <p class="calc" id="current"></p>
+  <p class="calc">空挡时两组从动轮仍受输入轮驱动。输出轴没有与其中任何一个锁定，转速取决于惯性和外部负载。</p>
+ </section>
+ <section class="card">
+  <div class="row"><h2>二挡备件预检</h2><span class="inert">预检保留已安装件</span></div>
+  <div class="inputs"><label>输入轮齿数<input id="a" type="number" min="19" max="35" value="30" required></label><label>从动轮齿数<input id="b" type="number" min="37" max="54" value="42" required></label></div>
+  <dl class="spec"><div><dt>需要轴距</dt><dd id="required"></dd></div><div><dt>轴距偏差</dt><dd id="errorValue"></dd></div><div><dt>结论</dt><dd id="check"></dd></div></dl>
+  <div class="measure" aria-hidden="true"><i id="indicator"></i><span>−2 mm</span><span class="center">0</span><span>+2 mm</span></div>
+  <p id="reason" class="calc" aria-live="polite"></p>
+  <div class="middle"><button id="wrong">试装 30 / 43</button><button id="alternative">换成 29 / 43</button><button class="primary" id="install">确认换件</button></div>
+ </section>
+</div>
+<section class="card log">
+ <div class="row"><h2>拨叉与换件记录</h2><button id="run">回放输入样例</button></div>
+ <p class="small">下表保留最近 6 次操作。导出包含本轮全部离散操作。回放将从出厂组合重新开始。</p>
+ <div class="tableWrap" tabindex="0" aria-label="拨叉与换件记录表"><table><thead><tr><th>序号</th><th>请求</th><th>实际挡位</th><th>输出 rpm</th><th>结果</th><th>判定依据</th></tr></thead><tbody id="events"></tbody></table></div>
+ <p id="traceStatus" role="status"></p>
+</section>
+<footer>准静态运动学教学。图示为沿两条平行轴展开的节圆投影，以齿轮工作半径表示尺寸，齿宽与拨叉行程仅供说明。未模拟同步器、接合冲击、强度或实际设备操作。</footer>
+</main>
+<script type="application/json" id="fixture">{"module_mm":2,"axis_distance_mm":72,"input_rpm":630,"engaged":1,"gear_pairs":[[18,54],[30,42]],"spares":[[30,43],[30,41],[29,43]],"events":[["request",2,false,1,-210],["both",null,false,1,-210],["request",0,true,0,null],["request",2,true,2,-450],["speed",-630,true,2,450],["request",0,true,0,null],["speed",0,true,0,null],["install",[30,43],false,0,null],["install",[29,43],true,0,null],["speed",-630,true,0,null],["request",2,true,2,424.8837209302326]]}</script>
+<script id="kinematics">
+'use strict';
+const Gearbox=(()=>{
+ const center=(a,b,m)=>m*(a+b)/2;
+ const speed=(n,z)=>n===0?0:-n*z[0]/z[1];
+ function fresh(v){
+  const pairs=v.gear_pairs.map(p=>p.slice());
+  if(![0,1,2].includes(v.engaged)||v.module_mm!==2||v.axis_distance_mm!==72||pairs.length!==2||
+    !pairs.every(p=>p.length===2&&p.every(n=>Number.isInteger(n)&&n>0)&&center(...p,v.module_mm)===v.axis_distance_mm)||
+    !Number.isInteger(v.input_rpm)||Math.abs(v.input_rpm)>1200)throw Error('试验初值不符合装配要求');
+  return {gear:v.engaged,input:v.input_rpm,pairs,centers:pairs.map(p=>center(...p,v.module_mm)),m:v.module_mm,span:v.axis_distance_mm};
+ }
+ function inspect(s,a,b){
+  if(!Number.isInteger(a)||!Number.isInteger(b)||a<19||a>35||b<37||b>54)return {ok:false,reason:'输入轮可选 19 至 35 齿，从动轮可选 37 至 54 齿。请填写整数。'};
+  const dist=center(a,b,s.m),error=dist-s.span;
+  return {dist,error,ok:error===0,reason:error===0?'中心距吻合。换件时请先回空挡，再把输入转速置零。':
+   '备件需要的中心距比箱体'+(error>0?'大':'小')+' '+Math.abs(error)+' mm，保留原装组合。'};
+ }
+ function output(s){return s.gear===0?null:speed(s.input,s.pairs[s.gear-1])}
+ function act(s,op,value){
+  const reject=reason=>({s,ok:false,reason}),pass=(patch,reason)=>({s:{...s,...patch},ok:true,reason});
+  if(op==='both')return reject('互锁拒绝双接合。两挡速比不同，滑套每次只能锁定一侧。保留原挡位。');
+  if(op==='request'){
+   if(![0,1,2].includes(value))return reject('挡位无效。');
+   if(s.gear&&value&&value!==s.gear)return reject('请先回空挡释放滑套，再选择另一个挡位。');
+   if(!value)return pass({gear:0},'滑套居中，两个从动轮均为空套。输出轴转速未由输入轴决定。');
+   return pass({gear:value},value===1?'滑套左移，一挡从动轮与输出轴锁定。':'滑套右移，二挡从动轮与输出轴锁定。');
+  }
+  if(op==='speed'){
+   if(!Number.isInteger(value)||Math.abs(value)>1200)return reject('输入转速须为 −1200 至 1200 之间的整数。');
+   return pass({input:value},value===0?'输入置零。空挡下仍然无法推断输出轴转速。':'已按新的输入方向和转速重算两个从动轮。');
+  }
+  if(op==='install'){
+   if(!Array.isArray(value)||value.length!==2)return reject('缺少成对的齿数。');
+   const test=inspect(s,...value);
+   if(!test.ok)return reject(test.reason);
+   if(s.gear!==0||s.input!==0)return reject('换件需要空挡和零输入。原有齿轮和挡位均保留。');
+   return pass({pairs:[s.pairs[0].slice(),value.slice()],centers:[s.centers[0],test.dist]},'已在空挡替换二挡齿轮。中心距保持 72 mm。');
+  }
+  return reject('未知的操作。');
+ }
+ return {fresh,center,speed,inspect,act,output};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),kit=JSON.parse($('fixture').textContent),G=Gearbox,ns='http://www.w3.org/2000/svg';
+const name=['空挡','一挡','二挡'],num=x=>x===null?'未耦合':(+x.toFixed(2)).toString().replace('-','−');
+let state=G.fresh(kit),log=[],pendingSpeed=null;
+function node(parent,tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const [key,value]of Object.entries(attrs))e.setAttribute(key,String(value));if(txt!=null)e.textContent=txt;parent.append(e);return e}
+function box(g,x,y,width,height,fill,stroke='#446378',r=2){return node(g,'rect',{x,y,width,height,fill,stroke,rx:r,'stroke-width':1.3})}
+function label(g,x,y,v,cls='vlabel'){return node(g,'text',{x,y,class:cls,'text-anchor':'middle'},v)}
+function line(g,d,stroke,width=1.35,extra={}){return node(g,'path',{d,fill:'none',stroke,'stroke-width':width,...extra})}
+const positions=[259,545],shY=[104,262.4],scale=2.2;
+function schematic(){
+ const g=$('hardware'),h=$('annotations'),c=$('coupler'),f=$('power');
+ for(const el of [g,h,c,f])el.replaceChildren();
+ const a=state.gear;
+ for(const x of [157,645]){
+  for(const y of shY){
+   box(g,x-11,y-24,22,48,'#b9c5cd');box(g,x-8,y-20,16,40,'#fbfbfb');
+   for(const yoff of [-16,16])node(g,'circle',{cx:x,cy:y+yoff,r:4.3,fill:'#8398a8',stroke:'#3d5971'});
+  }
+ }
+ box(g,31,95,644,18,'url(#shaft)');box(g,123,253.4,613,18,'url(#shaft)');
+ for(const [idx,x]of positions.entries()){
+  const locked=a===idx+1,p=state.pairs[idx];
+  const yPitch=shY[0]+p[0]*scale;
+  for(let ax=0;ax<2;ax++){
+   const R=p[ax]*scale,y=shY[ax],loose=ax===1&&!locked;
+   box(g,x-33,y-R,66,2*R,loose?'url(#freeWheel)':'url(#locked)',loose?'#617b89':'#1e5064',3);
+   for(const edge of [-1,1])box(g,x-36,y+edge*R-2,72,4,loose?'#9aadb9':'#194965','#32596b',1);
+   box(g,x-37,y-15,74,30,loose?'#d4e0e4':'#276b8a','#32596b',2);
+   box(g,x-37,y-8.9,74,17.8,'url(#shaft)','#376078',0);
+   if(!loose)box(g,x-18,y-10,36,4,'#ecb66a','#825926',.5);
+   else for(const s of [-1,1])box(g,x-28,y+s*11.6-1.6,56,3.2,'#fff','#657c90',1);
+   const near=ax===0?y-22:y+32;
+   const k=label(h,x,near,p[ax]+' 齿','vgear');
+   k.style.fill=loose?'#1e4154':'white';
+  }
+  line(h,'M'+(x-47)+' '+yPitch+'h94','#b6561d',1.6,{'stroke-dasharray':'6 4'});
+  const dogX=idx===0?x+38:x-62;
+  box(g,dogX,238.4,24,48,locked?'#286a8b':'#a3b7c1');
+  for(const d of [-1,1])box(g,dogX,262.4+d*19-2,24,4,'#dce8ef','#4a6877',0);
+  label(h,x,425,name[idx+1]+'　'+(locked?'已锁定':'空套'),'vnum');
+ }
+ const center=402+(a===1?-40:a===2?40:0);
+ box(c,332,244.4,140,36,'#7f98aa','#405e75',2);
+ for(let i=0;i<15;i++)line(c,'M'+(337+9*i)+' 246.4v32','#c1d2dc',1);
+ box(c,center-46,234.4,92,56,a?'#d67b3f':'#a4b6bf','#5a6469',3);
+ box(c,center-19,231,38,62,a?'#bf622d':'#8297a5','#514a4b',2);
+ line(c,'M'+center+' 179V223m-15 11v-11h30v11','#48565b',5,{'stroke-linecap':'round'});
+ label(h,center,165,'拨叉','vnote');
+ label(h,402,324,'滑套'+['居中','向左','向右'][a],'vlabel');
+ for(const x of positions)line(h,'M'+x+' 12V388','#60839a',.8,{'stroke-dasharray':'8 5 1 5',opacity:.5});
+ const dx=a===1?positions[0]:positions[1];
+ if(a){
+  const path='M35 104H'+dx+'V242.4H'+center+'V262.4H727';
+  line(f,path,'white',8,{'stroke-linejoin':'round',opacity:.87});
+  line(f,path,'#bf4d17',4.6,{'stroke-linejoin':'round','marker-end':'url(#tip)','data-active':a,'id':'route'});
+ }
+ const out=G.output(state);
+ $('drawing').setAttribute('aria-label',name[a]+'，固定轴距 72 毫米。输出轴'+(out===null?'未耦合':num(out)+' rpm')+'。');
+ $('diagramNote').textContent=a?'橙色线表示当前接合关系。空套轮随对应主动轮转动，与输出轴相对自由。':'滑套居中。两只大轮可以各自转动，输出轴没有确定的转速。';
+}
+function preview(){
+ const a=$('a').valueAsNumber,b=$('b').valueAsNumber,z=G.inspect(state,a,b),valid=Number.isFinite(z.dist);
+ $('required').textContent=valid?z.dist+' mm':'待核';$('errorValue').textContent=valid?(z.error>0?'+':'')+num(z.error)+' mm':'待核';
+ $('check').textContent=!valid?'核对齿数':z.ok?'吻合':'不匹配';
+ $('errorValue').classList.toggle('bad',!z.ok);
+ $('indicator').classList.toggle('bad',!z.ok);$('indicator').hidden=!valid;
+ $('indicator').style.left='calc('+(50+Math.max(-2,Math.min(z.error||0,2))*24)+'% - 2.5px)';
+ $('reason').textContent=z.reason+(Math.abs(z.error)>2?' 指针超出量程，按上方读数核对。':'');
+}
+function show(msg,warning=false){
+ const a=state.gear,n=state.input,out=G.output(state);$('mode').textContent=name[a];$('speed').value=n;$('rpm').value=n;
+ $('input').textContent=num(n);$('output').textContent=num(out);$('output').classList.toggle('open',a===0);
+ for(const [i,b]of ['neutral','g1','g2'].entries())$(b).setAttribute('aria-pressed',String(i===a));
+ $('message').textContent=msg;$('message').classList.toggle('bad',warning);
+ $('equation').textContent=a?'输出 = −('+num(n)+') × '+state.pairs[a-1].join(' / ')+' = '+num(out)+' rpm。':'两轴未耦合，输出转速没有唯一数值。';
+ const table=$('pairs');table.replaceChildren();
+ state.pairs.forEach((pair,i)=>{
+  const tr=table.insertRow();if(i+1===a)tr.className='selected';
+  [name[i+1],pair[0],pair[1],state.centers[i],num(G.speed(n,pair)),i+1===a?'锁定':'空套'].forEach((val,j)=>{const cell=tr.insertCell();cell.dataset.caption=['位置','输入齿','输出齿','轴距 mm','轮速 rpm','轮轴关系'][j];cell.textContent=val});
+ });
+ $('current').textContent='一挡需要 '+state.m+' × ('+state.pairs[0].join(' + ')+') ÷ 2 = '+state.centers[0]+' mm。二挡需要 '+state.m+' × ('+state.pairs[1].join(' + ')+') ÷ 2 = '+state.centers[1]+' mm。';
+ const tb=$('events');tb.replaceChildren();
+ for(const e of log.slice(-6).reverse()){const row=tb.insertRow();[e.i,e.label,e.gear,num(e.output),e.ok?'通过':'拒绝',e.reason].forEach((v,j)=>{const c=row.insertCell();c.dataset.caption=['序号','请求','挡位','输出 rpm','结果','说明'][j];c.textContent=v});if(!e.ok)row.className='warn'}
+ if(!log.length){const c=tb.insertRow().insertCell();c.colSpan=6;c.textContent='尚未操作。可直接申请二挡，观察互锁如何响应。'}
+ $('save').disabled=!log.length;$('traceStatus').textContent='';
+ schematic();preview();
+}
+function request(op,value){
+ const next=G.act(state,op,value);
+ const label=op==='request'?'选'+name[value]:op==='both'?'双接合':op==='speed'?'输入 '+(Number.isInteger(value)?num(value):'无效'):'换件 '+value.map(x=>Number.isInteger(x)?x:'?').join('/');
+ state=next.s;
+ log.push({i:log.length+1,label,gear:name[state.gear],input:state.input,output:G.output(state),ok:next.ok,reason:next.reason});
+ show(next.reason,!next.ok);
+}
+function candidate(a,b){$('a').value=a;$('b').value=b;preview()}
+function factory(){state=G.fresh(kit);log=[];pendingSpeed=null;candidate(...kit.gear_pairs[1]);show('当前一挡已接合。试着直接选二挡，观察互锁如何保留原挡位。')}
+$('g1').onclick=()=>request('request',1);$('neutral').onclick=()=>request('request',0);$('g2').onclick=()=>request('request',2);$('both').onclick=()=>request('both',null);
+$('speed').oninput=()=>{
+ const n=$('speed').valueAsNumber;
+ if(pendingSpeed===null)pendingSpeed=state.input;
+ state=G.act(state,'speed',n).s;show('正在调整转速。松开滑块后记录本次设置。');
+};
+$('speed').onchange=()=>{request('speed',$('speed').valueAsNumber);pendingSpeed=null};
+$('rpm').onchange=()=>request('speed',$('rpm').valueAsNumber);
+$('rpm').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rpm').blur()}};
+$('zero').onclick=()=>request('speed',0);$('rev').onclick=()=>request('speed',-state.input);$('rated').onclick=()=>request('speed',630);
+$('a').oninput=preview;$('b').oninput=preview;
+$('wrong').onclick=()=>candidate(...kit.spares[0]);$('alternative').onclick=()=>candidate(...kit.spares[2]);
+$('install').onclick=()=>request('install',[$('a').valueAsNumber,$('b').valueAsNumber]);
+$('reset').onclick=factory;
+$('run').onclick=()=>{factory();for(const [op,value]of kit.events){if(op==='install')candidate(...value);request(op,value)}$('traceStatus').textContent='已按顺序执行 '+log.length+' 个请求。导出可见全部记录。'};
+$('save').onclick=()=>{
+ const lines=[['序号','请求','实际挡位','输入rpm','输出rpm','结果','判定依据']];
+ for(const e of log)lines.push([e.i,e.label,e.gear,e.input,e.output===null?'未耦合':+e.output.toFixed(6),e.ok?'通过':'拒绝',e.reason]);
+ const bytes='\uFEFF'+lines.map(a=>a.join(',')).join('\r\n')+'\r\n',u=URL.createObjectURL(new Blob([bytes],{type:'text/csv;charset=utf-8'}));
+ const e=document.createElement('a');e.href=u;e.download='dog-clutch-log.csv';document.body.append(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+ $('traceStatus').textContent='已导出 '+log.length+' 条试验记录。';
+};
+factory();
+</script>
+</body></html>

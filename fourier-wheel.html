@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>两只转臂画一条线 | 双频合成实验</title>
+<style>
+:root{color-scheme:light;background:#f2f5f7;color:#153244;font:15px/1.58 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--line:#cfdae0;--minor:#506573;--blue:#006972;--board:#102637;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}
+main{width:min(1110px,calc(100% - 64px));margin:auto;padding:25px 0 44px}h1{font-weight:670;font-size:clamp(25px,3.1vw,35px);line-height:1.3;letter-spacing:-.03em}h2{font-size:16px;font-weight:630}p,.note{font-size:13px;color:var(--minor)}header,.row,.options,.controls,.group,.inputs,.bar,.facts,.segment,.controls2,.chips{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header{margin-bottom:17px}header p{font-size:14px;margin-top:4px}button,select,input[type=number]{border:1px solid #aabdc6;color:inherit;background:white;min-height:39px;border-radius:5px;padding:7px 13px;font:inherit;font-size:14px;max-width:100%}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--blue);background:#eff8f8}button.major{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:580}button.major:hover{background:#004f56}button:disabled{color:#647584;border-color:#dae1e6;background:#eff2f3;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d37b1b;outline-offset:3px}
+input[type=range]{accent-color:#08747d;min-height:30px;width:100%;margin:0}input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--blue)}label{font-size:14px}input[type=number]{max-width:90px;text-align:right}
+.stage{border-radius:11px;background:#fff;overflow:hidden;border:1px solid var(--line)}canvas{width:100%;aspect-ratio:16/9;display:block;background:var(--board)}.timeline{padding:13px 21px 17px}.bar{flex-wrap:nowrap;gap:15px}.bar output{min-width:91px;font:530 16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#1a4957}.bar input{min-width:0}.bar span{font-size:13px;color:var(--minor);white-space:nowrap}.controls{margin-top:10px}.group{gap:7px;justify-content:flex-start}.group #play{min-width:90px}.group select{max-width:96px}.jump{border-color:transparent;background:transparent;color:#075f6b;padding-inline:7px}.jump[aria-pressed=true]{background:#dcf3f3}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:13px 21px 15px;border-top:1px solid #dfe7eb;gap:12px}.facts span,.facts strong{display:block}.facts span{color:var(--minor);font-size:12px}.facts strong{font:600 20px/1.5 "Helvetica Neue",Arial,sans-serif;color:#1a4755}.facts .warm{color:#9d4319}
+.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:17px;margin-top:17px}.panel{border-radius:10px;border:1px solid var(--line);background:white;padding:16px 19px;min-width:0}.options{margin-top:14px;gap:12px 20px;justify-content:flex-start}.options label{display:flex;align-items:center;gap:7px}.controls2{display:grid;grid-template-columns:100px 1fr 52px;margin-top:9px;gap:9px}.controls2 output{font-weight:620;text-align:right;color:var(--blue)}.panel p{line-height:1.7;margin-top:8px}.inputs{justify-content:start;margin-top:10px;gap:11px}.inputs label{display:flex;gap:7px;align-items:center}.inputs input{width:75px}.chips{gap:7px;justify-content:flex-start;margin-top:11px}.chips button{min-height:36px;font-size:13px}.chips button[aria-pressed="true"]{background:#e6f3f5;color:var(--blue);border-color:#6aa5b2}.segment{position:relative;justify-content:flex-start;margin-top:11px;gap:7px}
+.pagefoot{margin-top:17px;display:flex;flex-direction:column;gap:7px}.pagefoot p{max-width:84ch}summary{cursor:pointer;font-size:14px;font-weight:550}.info{color:var(--blue);min-height:21px}.info.bad{color:#a1361e}.info:empty{display:none}progress{width:100%;accent-color:var(--blue)}#frameSnip{margin-top:4px}.small{font-size:13px;color:var(--minor)}.topStatus{display:flex;align-items:center;gap:9px}.topStatus span{font-size:13px;color:#2c6771}.topStatus button{min-height:37px}.format{font-size:12px;color:var(--minor)}
+@media(max-width:930px){main{width:calc(100% - 36px)}.timeline{padding:12px 15px}.controls .group{gap:6px}.controls button{padding-inline:10px}.group #play{min-width:73px}.panels{gap:12px;grid-template-columns:1fr 1fr}.panel{padding:15px}.facts{padding:12px 15px}.facts strong{font-size:18px}.topStatus span{display:none}}
+@media(max-width:745px){main{width:min(640px,calc(100% - 24px));padding:15px 0 32px}header{gap:9px;align-items:start;margin-bottom:12px}header p{font-size:13px}.panels{grid-template-columns:1fr}.controls{display:flex;align-items:start;gap:10px}.controls .group{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.controls .group.bookmarks{grid-template-columns:repeat(5,1fr)}.jump{font-size:13px}.group select{width:100%;padding-inline:5px;max-width:none;text-align:center}.controls button{padding-inline:4px;font-size:13px}.facts{grid-template-columns:1fr 1fr;gap:9px 16px}.facts span{font-size:12px}.facts strong{font-size:19px}.bar{gap:8px}.bar span{display:none}.bar output{font-size:14px;min-width:78px}.controls .group #play{min-width:0}.topStatus button{font-size:13px}.controls2{grid-template-columns:91px 1fr 44px}.controls2 label{font-size:13px}}
+@media(max-width:400px){.timeline,.panel{padding:12px}.controls .group{gap:4px}.controls button{padding-inline:1px}.facts{gap:9px 12px}.options{gap:10px}.inputs{gap:8px}.inputs input{width:65px}.segment button{font-size:13px;padding-inline:8px}.chips{gap:5px}.chips button{padding-inline:9px}.facts strong{font-size:18px}.facts span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><h1>两只转臂画一条线</h1><p>长臂转一圈，短臂转两圈。看合成端点怎样写出同一条时间波形。</p></div><div class="topStatus"><span>12 秒　60 帧/秒</span><button id="defaults">恢复初始</button></div></header>
+<section class="stage" aria-label="教学短片与播放控制">
+ <figure><canvas id="stage" width="1280" height="720" aria-label="左侧是两只转臂与合成轨迹，右侧是端点纵坐标随时间变化的曲线"></canvas></figure>
+ <div class="timeline">
+  <div class="bar"><output id="time" for="scrub"></output><input id="scrub" type="range" min="0" max="720" value="0" aria-label="逐帧定位，末端 720 为闭合检查点"><span>12 秒</span></div>
+  <div class="controls"><div class="group">
+   <button class="major" id="play">播放</button><button id="prev">前一帧</button><button id="next">后一帧</button>
+   <select aria-label="预览倍速" id="rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+  </div><div class="group bookmarks" aria-label="关键帧"><button class="jump" data-frame="0">起点</button><button class="jump" data-frame="180">3 秒</button><button class="jump" data-frame="360">6 秒</button><button class="jump" data-frame="540">9 秒</button><button class="jump" data-frame="720">闭合</button></div></div>
+ </div>
+ <div class="facts"><div><span>检查帧</span><strong id="index"></strong></div><div><span>基频转角</span><strong id="theta"></strong></div><div><span>合成端点 X</span><strong class="warm" id="vx"></strong></div><div><span>波形当前值 Y</span><strong class="warm" id="vy"></strong></div></div>
+</section>
+<div class="panels">
+ <section class="panel"><div class="row"><h2>拆开两个分量</h2><span id="holdState" class="small">未冻结</span></div>
+  <div class="options"><label><input type="checkbox" id="fund" checked>一倍频，半径 100</label><label><input type="checkbox" id="harm" checked>二倍频，半径 30</label></div>
+  <div class="controls2"><label for="phase">二倍频初相</label><input id="phase" type="range" min="-180" max="180" value="0" step="1"><output id="phaseValue" for="phase"></output></div>
+  <div class="chips"><button id="hold" aria-pressed="false">冻结当前轨迹</button><button id="quarter">初相 +90°</button><button id="same">同相</button></div>
+  <p>先到 9 秒，冻结已经走过的路径，再去掉二倍频。虚线保留原轨迹，实线改为半径 100 的圆弧。</p>
+ </section>
+ <section class="panel"><div class="row"><h2>导出无声短片</h2><span class="format">1280 × 720　WebM</span></div>
+  <div class="inputs"><label>起帧<input id="start" type="number" min="0" max="719" value="0" step="1" required></label><label>止帧（不含）<input id="end" type="number" min="1" max="720" value="720" step="1" required></label></div>
+  <p id="frameSnip"></p>
+  <div class="segment"><button id="record" class="major">导出视频</button><button id="still">保存画面</button><button id="stop" hidden>取消导出</button></div>
+  <p id="progressText" class="info" role="status"></p><progress hidden id="bar" max="720" value="0"></progress>
+  <p>视频沿用点击时的分量、初相与冻结参考线。预览倍速只影响播放，导出始终按每秒 60 帧编码。</p>
+ </section>
+</div>
+<div class="pagefoot"><details><summary>怎样从端点得到波形</summary>
+ <p>令 θ = 2πk / 720，φ 为二倍频初相。两臂均启用时，X = 100 cos θ + 30 cos(2θ + φ)，Y = 100 sin θ + 30 sin(2θ + φ)。关闭分量就去掉对应项。坐标原点在固定转轴，向右、向上为正。</p>
+ <p>右侧纵轴与左图等比例，最左边是当前时刻，越向右越早。短臂角度以固定坐标轴为参照。视频帧号是 0 至 719，检查点 720 仅供核对回到起点的误差。时间码依次表示分、秒、帧。</p>
+ </details><p>网页在本机计算，无需上传。视频导出需要浏览器的 WebCodecs 和 VP9 编码能力。暂停时可用进度条的左右方向键逐帧检查。</p></div>
+</main>
+<script id="math">
+'use strict';
+const Orbit=(()=>{
+ const N=720,FPS=60;
+ const at=(k,param={first:true,second:true,phase:0})=>{
+  if(!Number.isInteger(k)||k<0||k>N||!Number.isFinite(param.phase)||Math.abs(param.phase)>180)throw RangeError('invalid time or phase');
+  const a=2*Math.PI*k/N,b=2*a+param.phase*Math.PI/180;
+  const r=param.first?100:0,l=param.second?30:0;
+  const px=r*Math.cos(a),py=r*Math.sin(a),dx=l*Math.cos(b),dy=l*Math.sin(b);
+  return {px,py,dx,dy,x:px+dx,y:py+dy};
+ };
+ const tc=k=>[Math.floor(k/(60*FPS)),Math.floor(k/FPS)%60,k%FPS].map(v=>String(v).padStart(2,'0')).join(':');
+ const micros=i=>Math.round(i*1000000/FPS);
+ function clip(start,end){return Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&start<end&&end<=N}
+ function samples(param){return Array.from({length:N+1},(_,k)=>at(k,param))}
+ return {N,FPS,at,tc,micros,clip,samples};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),O=Orbit,cnv=$('stage'),g=cnv.getContext('2d',{alpha:false});
+const rgb={bg:'#102634',fg:'#f2f7f8',sub:'#afc6cf',grid:'#294856',axis:'#60818c',a:'#5ee0c7',b:'#ffb15e',trail:'#e8fbfb',muted:'#778fa9',pin:'#ffce85'};
+const read=()=>({first:$('fund').checked,second:$('harm').checked,phase:Number($('phase').value)});
+let params=read(),points=O.samples(params),frame=0,raf=0,held=null,originTick=0,originTime=0,exporting=false,cancelled=false;
+const digits=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace('-','−');
+const toXY=({x,y})=>[319+x*1.78,357-y*1.78];
+const waveX=(k,i)=>691+(k-i)*535/720;
+function draw(ctx,k,p,seq,ref){
+ const q=seq[k],cx=319,cy=357,s=1.78,a=cx+s*q.px,b=cy-s*q.py,[x,y]=toXY(q);
+ ctx.save();ctx.fillStyle=rgb.bg;ctx.fillRect(0,0,1280,720);
+ const line=(x1,y1,x2,y2,col,w=1,d=[])=>{
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(d);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+ };
+ const circle=(xx,yy,r,col,fill=null,w=1.5,d=[])=>{
+  ctx.save();ctx.beginPath();ctx.setLineDash(d);ctx.arc(xx,yy,r,0,Math.PI*2);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(col){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}ctx.restore();
+ };
+ const text=(txt,xx,yy,size,col=rgb.fg,align='left',weight=500)=>{
+   ctx.fillStyle=col;ctx.textAlign=align;ctx.font=weight+' '+size+'px "Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif';ctx.fillText(txt,xx,yy);
+ };
+ const vector=(x1,y1,x2,y2,color)=>{
+   const ang=Math.atan2(y2-y1,x2-x1),ca=Math.cos(ang),sa=Math.sin(ang);
+   ctx.save();ctx.lineCap='round';line(x1,y1,x2-7*ca,y2-7*sa,color,5);
+   ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-16*ca-6*sa,y2-16*sa+6*ca);ctx.lineTo(x2-16*ca+6*sa,y2-16*sa-6*ca);ctx.closePath();ctx.fill();ctx.restore();
+ };
+ const path=(a,end,to,color,width,dashed=[])=>{
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  for(let i=0;i<=end;i++){const [x,y]=to(a[i],i);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}
+  ctx.stroke();ctx.restore();
+ };
+ text('两只转臂画一条线',48,58,34,rgb.fg,'left',650);
+ text('平面轨迹',48,99,20,rgb.sub);text('端点的纵坐标',691,99,20,rgb.sub);
+ text(O.tc(k),1232,57,27,rgb.fg,'right',550);
+ text('当前',691,617,17,rgb.pin,'center');
+ const factor=s*50;
+ for(let i=-2;i<=2;i++){
+  const u=cx+i*factor,v=cy+i*factor;
+  line(u,115,u,599,i?rgb.grid:rgb.axis,i?1:1.4);line(66,v,572,v,i?rgb.grid:rgb.axis,i?1:1.4);
+  line(691,v,1226,v,i?rgb.grid:rgb.axis,i?1:1.4);
+ }
+ for(let i=0;i<=4;i++){
+  const xx=691+535*i/4;
+  line(xx,116,xx,598,i?rgb.grid:rgb.axis,i?1:1.7);
+  if(i>0)text((3*i)+' 秒前',xx,617,17,rgb.sub,i===4?'right':'center');
+ }
+ text('Y',cx+9,131,17,rgb.sub);
+ if(p.first)circle(cx,cy,100*s,'#44897e',null,1.7,[4,6]);
+ if(p.second)circle(a,b,30*s,'#af794e',null,1.8,[5,5]);
+ if(ref){path(ref.seq,ref.k,toXY,rgb.muted,2.1,[8,6]);path(ref.seq,ref.k,(v,i)=>[waveX(ref.k,i),cy-v.y*s],rgb.muted,2.1,[8,6])}
+ path(seq,k,toXY,rgb.trail,3.4);path(seq,k,(v,i)=>[waveX(k,i),cy-v.y*s],rgb.trail,3.6);
+ line(x+6,y,691,y,'#e6a758',1.7,[6,6]);
+ ctx.fillStyle=rgb.bg;ctx.fillRect(577,345,19,24);
+ text('X',581,363,17,rgb.sub);
+ for(let j=-2;j<=2;j++){
+  const yy=cy+j*factor;
+  ctx.fillStyle=rgb.bg;ctx.fillRect(627,yy-11,48,22);
+  text(j===0?'0':String(-50*j),671,yy+6,16,rgb.sub,'right');
+ }
+ if(p.first)vector(cx,cy,a,b,rgb.a);
+ if(p.second)vector(a,b,x,y,rgb.b);
+ circle(cx,cy,6,rgb.a,rgb.bg,2.4);
+ if(p.first&&p.second)circle(a,b,6,rgb.a,rgb.bg,2.5);
+ for(const xx of [x,691]){circle(xx,y,13,null,'rgba(255,177,94,.16)');circle(xx,y,6.3,rgb.bg,rgb.pin,2)}
+ text('X  '+digits(q.x),48,618,19,rgb.sub);
+ text('Y  '+digits(q.y),212,618,19,rgb.pin);
+ text('θ  '+digits(k/2,1)+'°',380,618,19,rgb.sub);
+ line(48,641,1232,641,rgb.grid);
+ for(const [xx,on,col,caption]of [[49,p.first,rgb.a,'长臂 100，转 1 圈'],[326,p.second,rgb.b,'短臂 30，转 2 圈']]){
+  line(xx,678,xx+27,678,on?col:rgb.axis,4);text(on?caption:caption.slice(0,2)+'已关闭',xx+40,685,20,on?col:rgb.sub)
+ }
+ const tip=!p.first&&!p.second?'两个分量都关闭，端点留在原点':!p.first?'只保留短臂，半径为 30':!p.second?'只保留长臂，半径为 100':ref?'灰色虚线保留第 '+ref.k+' 帧的轨迹':p.phase!==0?'二倍频初相为 '+p.phase+'°':k<180?'看短臂怎样跟随长臂的端点':k<360?'长臂转过四分之一圈，短臂已经转过半圈':k<540?'长臂转过半圈，短臂已完成第一圈':'两条曲线记录同一端点的运动';
+ text(tip,1232,685,20,rgb.fg,'right',540);
+ ctx.fillStyle='#28414f';ctx.fillRect(0,715,1280,5);ctx.fillStyle=rgb.a;ctx.fillRect(0,715,1280*k/O.N,5);
+ ctx.restore();
+}
+function paint(){
+ const q=points[frame];draw(g,frame,params,points,held);
+ $('scrub').value=frame;$('time').textContent=O.tc(frame);
+ $('index').textContent=frame===720?'720 / 闭合':frame+' / 719';
+ $('theta').textContent=digits(frame/2,1)+'°';$('vx').textContent=digits(q.x,3);$('vy').textContent=digits(q.y,3);
+ $('phaseValue').textContent=params.phase+'°';
+ $('prev').disabled=frame===0;$('next').disabled=frame===720;
+ for(const el of document.querySelectorAll('.jump'))el.setAttribute('aria-pressed',String(Number(el.dataset.frame)===frame));
+ $('hold').setAttribute('aria-pressed',String(!!held));$('hold').textContent=held?'移除冻结轨迹':'冻结当前轨迹';
+ $('holdState').textContent=held?'已冻结第 '+held.k+' 帧':'未冻结';
+}
+function pause(){if(raf)cancelAnimationFrame(raf);raf=0;$('play').textContent='播放';$('play').setAttribute('aria-pressed','false')}
+function seek(k){pause();frame=Math.min(720,Math.max(0,Math.round(k)));paint()}
+function tick(now){
+ const k=Math.min(O.N,originTick+Math.floor(Math.max(0,now-originTime)*O.FPS*Number($('rate').value)/1000));
+ if(k!==frame){frame=k;paint()}
+ if(frame===O.N)pause();else raf=requestAnimationFrame(tick);
+}
+function play(){if(raf){pause();return}if(frame===720)seek(0);originTick=frame;originTime=performance.now();$('play').textContent='暂停';$('play').setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)}
+function change(){pause();params=read();points=O.samples(params);paint()}
+$('play').onclick=play;$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('scrub').oninput=e=>seek(Number(e.target.value));$('rate').onchange=()=>{originTick=frame;originTime=performance.now()};
+for(const el of document.querySelectorAll('.jump'))el.onclick=()=>seek(Number(el.dataset.frame));
+for(const key of ['fund','harm','phase'])$(key).oninput=change;
+$('quarter').onclick=()=>{$('phase').value=90;change()};$('same').onclick=()=>{$('phase').value=0;change()};
+$('hold').onclick=()=>{pause();held=held?null:{k:frame,seq:points};paint()};
+$('defaults').onclick=()=>{$('phase').value=0;$('rate').value='1';$('fund').checked=$('harm').checked=true;held=null;frame=0;$('start').value='0';$('end').value='720';change();rangeInfo()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function save(blob,name){
+ const href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
+}
+$('still').onclick=()=>{pause();const at=frame;cnv.toBlob(blob=>{if(blob)save(blob,'fourier-wheel-'+at+'.png')},'image/png')};
+function rangeInfo(){
+ const a=$('start').valueAsNumber,b=$('end').valueAsNumber,ok=O.clip(a,b);
+ $('frameSnip').textContent=ok?O.tc(a)+' 至 '+O.tc(b)+'，共 '+(b-a)+' 帧，'+((b-a)/60).toFixed(3)+' 秒。':'请输入区间内的整数帧，起帧应小于止帧。';
+ $('record').disabled=exporting||!ok;
+}
+$('start').oninput=rangeInfo;$('end').oninput=rangeInfo;
+// Minimal WebM container. All track timestamps use microsecond ticks.
+// Keeping each cluster at its own frame time avoids signed relative-time overflow.
+function wrapWebM(frames){
+ const join=(...a)=>{const v=new Uint8Array(a.reduce((s,b)=>s+b.length,0));let p=0;for(const b of a){v.set(b,p);p+=b.length}return v};
+ const id=x=>Uint8Array.from(x.match(/../g),p=>parseInt(p,16));
+ const bytes=x=>{let z=BigInt(x),a=[];do{a.unshift(Number(z&255n));z>>=8n}while(z>0);return Uint8Array.from(a)};
+ const size=x=>{let n=1;while(x>=2**(7*n)-1)n++;return bytes((1n<<BigInt(7*n))+BigInt(x))};
+ const element=(code,body)=>join(id(code),size(body.length),body);
+ const uint=(key,v)=>element(key,bytes(v)),str=(key,v)=>element(key,new TextEncoder().encode(v));
+ const f64=(key,v)=>{const b=new Uint8Array(8);new DataView(b.buffer).setFloat64(0,v,false);return element(key,b)};
+ const master=(code,...a)=>element(code,join(...a));
+ const hdr=master('1A45DFA3',uint('4286',1),uint('42F7',1),uint('42F2',4),uint('42F3',8),str('4282','webm'),uint('4287',4),uint('4285',2));
+ const info=master('1549A966',uint('2AD7B1',1000),str('4D80','Orbit'),str('5741','Orbit'),f64('4489',O.micros(frames.length)));
+ const track=master('1654AE6B',master('AE',uint('D7',1),uint('73C5',1),uint('83',1),uint('9C',0),str('86','V_VP9'),uint('23E383',16666667),master('E0',uint('B0',1280),uint('BA',720))));
+ const clusters=[],cues=[];let pos=info.length+track.length;
+ frames.forEach((f,i)=>{
+   const pts=O.micros(i);
+   if(f.pts!==pts)throw Error('视频时间戳未对齐，已停止导出。');
+   if(f.key)cues.push(master('BB',uint('B3',pts),master('B7',uint('F7',1),uint('F1',pos))));
+   const block=element('A3',join(Uint8Array.of(129,0,0,f.key?128:0),f.data));
+   const cluster=master('1F43B675',uint('E7',pts),block);pos+=cluster.length;clusters.push(cluster);
+ });
+ const cueBlock=master('1C53BB6B',...cues);
+ return new Blob([hdr,id('18538067'),size(pos+cueBlock.length),info,track,...clusters,cueBlock],{type:'video/webm'});
+}
+async function exportMovie(){
+ const first=$('start').valueAsNumber,end=$('end').valueAsNumber;
+ if(exporting||!O.clip(first,end))return;
+ pause();exporting=true;cancelled=false;rangeInfo();
+ const msg=$('progressText'),progress=$('bar'),frames=[];
+ msg.classList.remove('bad');msg.textContent='准备本地编码…';progress.max=end-first;progress.value=0;progress.hidden=false;$('stop').hidden=false;
+ const p={...params},seq=points,ref=held;let encoder,failure;
+ try{
+  if(!window.VideoEncoder||!window.VideoFrame)throw Error('当前浏览器未提供 WebCodecs。请用支持 VP9 编码的 Chrome 打开。');
+  const settings={codec:'vp09.00.41.08',width:1280,height:720,framerate:60,bitrate:4400000,latencyMode:'realtime',hardwareAcceleration:'prefer-software'};
+  if(!(await VideoEncoder.isConfigSupported(settings)).supported)throw Error('当前浏览器缺少 VP9 编码支持。仍可保存单帧。');
+  encoder=new VideoEncoder({error:e=>{failure=e},output(c){const data=new Uint8Array(c.byteLength);c.copyTo(data);frames.push({data,pts:c.timestamp,key:c.type==='key'})}});
+  encoder.configure(settings);const cc=document.createElement('canvas');cc.width=1280;cc.height=720;const ctx=cc.getContext('2d',{alpha:false});
+  for(let k=first;k<end;k++){
+   if(cancelled)throw Error('已取消导出，未保存不完整的视频。');
+   if(failure)throw failure;
+   while(encoder.encodeQueueSize>6){await new Promise(r=>setTimeout(r,6));if(failure||cancelled)throw failure||Error('已取消导出。')}
+   const i=k-first;draw(ctx,k,p,seq,ref);
+   const v=new VideoFrame(cc,{timestamp:O.micros(i),duration:O.micros(i+1)-O.micros(i)});
+   try{encoder.encode(v,{keyFrame:i%60===0})}finally{v.close()}
+   if(i%12===0){progress.value=i;msg.textContent='已绘制 '+(i+1)+' / '+(end-first)+' 帧。';await new Promise(r=>setTimeout(r,0))}
+  }
+  await encoder.flush();if(failure)throw failure;
+  if(cancelled)throw Error('已取消导出。');
+  if(frames.length!==end-first)throw Error('编码结果缺帧，请关闭占用较高的标签页后重试。');
+  const file=wrapWebM(frames);save(file,'fourier-wheel-'+first+'-'+end+'.webm');
+  msg.textContent='已导出 '+frames.length+' 帧无声 WebM。';
+ }catch(e){msg.textContent=String(e.message||e);msg.classList.add('bad')}
+ finally{if(encoder&&encoder.state!=='closed')encoder.close();exporting=false;progress.hidden=true;$('stop').hidden=true;rangeInfo()}
+}
+$('record').onclick=exportMovie;$('stop').onclick=()=>{cancelled=true};paint();rangeInfo();
+</script></body></html>

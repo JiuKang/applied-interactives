@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>过桥轮改变了什么 | 齿轮传动实训</title>
+<style>
+:root{font:15px/1.58 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f6f7f9;color:#1c3044;--rule:#d4dde6;--ink:#143454;--muted:#4d6174;--brand:#245599;--gold:#ad5218;--teal:#006b69;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dt,dd,figure{margin:0}main{width:min(1200px,calc(100% - 72px));margin:auto;padding:25px 0 40px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid #b0becc;border-radius:6px;min-height:39px;padding:6px 13px;font-size:14px;font-weight:550}button:hover,select:hover{background:#f3f6ff;border-color:#254980}button[aria-pressed=true],button.go{color:white;background:var(--brand);border-color:var(--brand)}button.go:hover{background:#133d78}button:disabled{color:#66778a;background:#f4f6f8;border-color:var(--rule);cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #cc6728;outline-offset:3px}h1{font-size:clamp(25px,3vw,35px);letter-spacing:-.035em;line-height:1.35;font-weight:660}h2{font-size:17px;font-weight:650}p,.unit,footer,summary{font-size:13px;line-height:1.7;color:var(--muted)}header,.inline,.controls,.actions,.bar,.indicators,.panelTop,.units,.thumbs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{margin-bottom:19px}header p{font-size:14px;margin-top:4px}.actions{gap:7px}.lab{border-radius:10px;overflow:hidden;background:#fff;border:1px solid #cbd9e4}.controls{padding:15px 20px;border-bottom:1px solid var(--rule);background:#fefefe}.controls label{display:flex;align-items:center;gap:10px;font-size:14px}.controls input{width:145px;margin:0;accent-color:var(--brand)}.controls output{font:600 16px "Helvetica Neue",Arial,sans-serif;color:var(--ink);display:inline-block;min-width:51px;text-align:right}.controls input:disabled+output{color:#6d8091}.controls .actions button{flex:auto}.panelTop{background:#f0f4f7;padding:14px 19px 3px}.unit{font-size:13px}.backdrop{background:#f0f4f7;padding:0 15px}.diagram{display:block;width:100%;height:auto;max-height:387px;overflow:visible}.bar{padding:8px 20px 13px;background:#f0f4f7}.bar label{display:flex;align-items:center;gap:7px;font-size:13px}.bar input{accent-color:var(--brand);width:16px;height:16px;margin:0}.bar .actions{gap:6px}.bar button{padding-inline:12px}.speedline{display:flex;align-items:center;gap:8px}.indicators{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px 22px;border-top:1px solid var(--rule);gap:18px}.indicators>div{border-right:1px solid #d4dde6}.indicators>div:last-child{border:0}dt{font-size:13px;color:var(--muted)}dd{font:600 30px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}dd small{font:500 13px "PingFang SC",sans-serif;letter-spacing:0;margin-left:5px}#last{color:var(--teal)}#lead{color:var(--gold)}.row2{display:grid;grid-template-columns:1.28fr 1fr;gap:17px;margin-top:17px}.sheet{min-width:0;padding:18px 20px;background:white;border-radius:10px;border:1px solid var(--rule)}.sheet>p{margin-top:7px}.sheet .inline p{font-size:12px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap;margin-top:12px}th,td{padding:8px 7px;border-bottom:1px solid #dfe6eb}th{font-size:13px;font-weight:540;color:#456176;background:#edf3f7}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:620}.frac{display:inline-grid;text-align:center;vertical-align:middle;min-width:36px;font:580 20px "Helvetica Neue",Arial,sans-serif}.frac span:first-child{border-bottom:1.4px solid #2d3d51;padding-bottom:5px}.frac span:last-child{padding-top:5px}.cancel{color:#705528;position:relative}.cancel:after{content:"";position:absolute;top:50%;height:1.8px;left:-2px;right:-2px;background:#b84a20;transform:rotate(-24deg)}.eq{display:flex;gap:11px;align-items:center;flex-wrap:wrap;justify-content:flex-start;font-size:18px;padding:15px 0;margin:4px 0 9px;color:#193a60;border-bottom:1px solid var(--rule)}.eq b{font-size:20px}.eq .sep{font-size:17px;color:#5d7487}.strip{background:#ecf5f3;color:#19594d;padding:10px 13px;border-left:3px solid #167265;margin-top:12px;font-size:14px}.keyline{font-size:13px;color:var(--muted)}.thresh{margin-top:13px}.thresh label{font-size:14px;display:flex;align-items:center;gap:9px}.thresh select{flex:auto;max-width:150px}.thresh output{font-weight:600}footer{margin-top:18px;border-top:1px solid var(--rule);padding:13px 0 0}.units{gap:6px}.units span{font-size:13px}.small{font-size:12px;color:var(--muted)}#exportHint:empty{display:none}
+@media(max-width:1040px){main{width:calc(100% - 40px)}.controls input{width:115px}.controls{padding:13px 15px}.controls label{gap:7px}.row2{grid-template-columns:1.1fr 1fr;gap:14px}.sheet{padding:16px}.indicators{padding:16px;gap:13px}dd{font-size:27px}.bar{padding-inline:15px}.eq{gap:8px}th,td{padding-inline:6px}.controls .actions button{padding-inline:10px}}
+@media(max-width:850px){main{width:min(710px,calc(100% - 30px));padding-top:18px}header{margin-bottom:15px}.row2{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.controls .actions{grid-column:1/-1}.controls input{min-width:0;flex:1}.controls label{font-size:13px}.controls output{min-width:34px}.units span{font-size:12px}.panelTop{padding:13px 14px 3px}.bar .actions{width:100%}.bar .actions button{flex:auto}.bar{gap:10px}.indicators{grid-template-columns:1fr 1fr}.indicators>div:nth-child(even){border-right:0}.sheet{padding:15px}.diagram{max-height:315px}.backdrop{padding-inline:6px}.bar button{padding-inline:6px}.controls input{width:40%}h2{font-size:16px}.dimtxt,.rtext{font-size:18px!important}}
+@media(max-width:500px){main{width:calc(100% - 22px);padding-top:16px}.controls{gap:9px;grid-template-columns:1fr}.controls label{gap:8px}.controls output{min-width:47px}button,select{padding:7px 9px;font-size:13px}header .actions{width:100%}header .actions button{flex:1}header p{font-size:13px}.controls .actions{gap:4px}.controls .actions button{padding-inline:6px}.panelTop{gap:5px}.panelTop .unit{font-size:12px}.bar,.sheet{padding:13px}.indicators{gap:10px;padding:13px}dd{font-size:24px}dd small{font-size:12px}.frac{font-size:18px;min-width:30px}.eq{gap:8px}.eq b{font-size:18px}th,td{padding-inline:5px;font-size:12px}.bar .actions{gap:6px}.bar .actions button{min-width:43%}.sheet table{min-width:340px}.strip{font-size:13px}.thresh select{max-width:128px}.rtext,.dimtxt{font-size:21px!important}.backdrop{overflow-x:auto}.diagram{min-width:505px}.mobile{display:block!important}}
+@media(max-width:500px){.diagram{min-width:0}.backdrop.zoom .diagram{min-width:660px}.sheet table{min-width:0}th,td{padding:8px 2px;font-size:11.5px}.sheet .inline{gap:6px}.mobile{display:inline-flex!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><h1>过桥轮改变了什么</h1><p>包装线换向实训。拆装惰轮，比较末轮的方向、速度和轴间距离。</p></div><div class="actions"><button id="reset">恢复初始</button><button id="export">导出轮系</button></div></header>
+<section class="lab">
+ <div class="controls">
+  <div class="actions" role="group" aria-label="选择惰轮数量"><button data-n="0">无惰轮</button><button data-n="1">一只惰轮</button><button data-n="2">两只惰轮</button></div>
+  <label>惰轮 A<input id="az" type="range" min="18" max="60" step="1" value="36" aria-label="惰轮 A 齿数"><output id="av">36 齿</output></label>
+  <label>惰轮 B<input id="bz" type="range" min="18" max="60" step="1" value="30" aria-label="惰轮 B 齿数"><output id="bv">30 齿</output></label>
+ </div>
+ <figure>
+  <div class="panelTop"><h2 id="headline">外啮合链</h2><span class="unit">统一模数 2 mm　顺时针为正</span></div>
+  <div class="backdrop" tabindex="0" aria-label="可横向滚动的轮系"><svg id="diagram" class="diagram" viewBox="0 0 1060 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="齿轮侧视图"></svg></div>
+  <div class="bar"><div class="actions">
+   <button id="play" class="go">慢放</button><button id="step">前进一齿</button><button id="reverse">反向输入</button><button id="zero">首轮零位</button>
+  </div>
+  <label><input type="checkbox" id="pitch" checked>显示节圆</label><span class="small">角标跟随零号齿，慢放为标称转速的 1/30。</span>
+  <label style="display:none" class="mobile"><input type="checkbox" id="zoom">放大后可左右滑动</label></div>
+ </figure>
+ <dl class="indicators">
+  <div><dt>首轮转速</dt><dd id="lead"></dd></div>
+  <div><dt>末轮转速</dt><dd id="last"></dd></div>
+  <div><dt>首末轮转速比幅值</dt><dd id="ratio"></dd></div>
+  <div><dt>首末轴距</dt><dd id="span"></dd></div>
+ </dl>
+</section>
+<div class="row2">
+ <section class="sheet">
+  <div class="inline"><h2>各轴读数</h2><p>角度相对各轮的装配零位</p></div>
+  <div class="scroll" tabindex="0" aria-label="转速和间距表">
+   <table><thead><tr><th>齿轮</th><th>齿数</th><th>转速 rpm</th><th>角度 °</th><th>至下轴 mm</th></tr></thead><tbody id="readings"></tbody></table>
+  </div>
+  <div class="inline thresh">
+   <label>首轮幅值<select id="speed"><option value="0">0 rpm</option><option value="60">60 rpm</option><option value="120">120 rpm</option><option value="300" selected>300 rpm</option><option value="600">600 rpm</option></select></label>
+   <span id="phaseNote" class="keyline"></span>
+  </div>
+ </section>
+ <section class="sheet">
+  <h2>逐级相乘</h2><p>末轮转速除以首轮转速的理论系数</p>
+  <div class="eq" id="equation"></div>
+  <div class="strip" id="difference" role="status"></div>
+  <p>相同齿数在分子和分母中抵消。每增加一个外啮合副，转向再反转一次。本例每个中间轴上只有一个轮。</p>
+ </section>
+</div>
+<footer><p id="exportHint" role="status"></p>更换惰轮时固定首轮相位，按新齿数组合重新对齿。轴距为节圆相切的理论值，未计入箱体、侧隙、负载和强度限制。</footer>
+</main>
+<script type="application/json" id="fixture">{"module":2,"input":{"teeth":24,"rpm":300},"idlers":[36,30],"output":{"teeth":60},"examples":[{"count":0,"distances":[84],"speeds":[300,-120]},{"count":1,"distances":[60,96],"speeds":[300,-200,120]},{"count":2,"distances":[60,66,90],"speeds":[300,-200,240,-120]}]}</script>
+<script id="engine">
+'use strict';
+const Chain=(()=>{
+ const rad=Math.PI/180;
+ const wrap=d=>((d%360)+360)%360;
+ const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a};
+ function build(zs,m,n){
+  if(!Array.isArray(zs)||zs.length<2||zs.length>4||!zs.every(z=>Number.isInteger(z)&&z>=18&&z<=60)||!(Number.isFinite(m)&&m>0)||!Number.isFinite(n))throw Error('invalid gear train');
+  const radii=zs.map(z=>m*z/2),spacing=[],centers=[0],rpm=[n],phase0=[0],g=gcd(zs[0],zs.at(-1));
+  for(let i=1;i<zs.length;i++){
+   const d=radii[i-1]+radii[i];
+   spacing.push(d);centers.push(centers[i-1]+d);
+   rpm.push(n===0?0:-rpm[i-1]*zs[i-1]/zs[i]);
+   phase0.push(180+(180-zs[i-1]*phase0[i-1])/zs[i]);
+  }
+  return {zs,radii,centers,spacing,rpm,phase0,span:centers.at(-1),top:zs[0]/g,base:zs.at(-1)/g,sign:zs.length%2===0?-1:1};
+ }
+ function pose(s,deg){
+  if(!Number.isFinite(deg))throw Error('phase');
+  const v=[deg];for(let i=1;i<s.zs.length;i++)v.push(-v[i-1]*s.zs[i-1]/s.zs[i]);
+  return v.map((x,j)=>({motion:wrap(x),assembly:wrap(x+s.phase0[j])}));
+ }
+ function contour(z){
+  const r=z,pressure=20*rad,rb=r*Math.cos(pressure),rt=r+2,root=r-2.5,start=Math.max(root,rb);
+  const half=a=>Math.PI/(2*z)+Math.tan(pressure)-pressure-(Math.tan(a)-a);
+  const xy=(rho,th)=>[rho*Math.cos(th),rho*Math.sin(th)].map(n=>n.toFixed(4)).join(' ');
+  const flank=Array.from({length:14},(_,j)=>{const v=start+(rt-start)*j/13;return [v,half(Math.acos(rb/v))]});
+  let path='';
+  for(let j=0;j<z;j++){
+   const a=j*2*Math.PI/z;path+=(j?'L':'M')+xy(root,a-flank[0][1]);
+   for(const [v,theta] of flank)path+='L'+xy(v,a-theta);
+   path+='L'+xy(rt,a);
+   for(let k=flank.length-1;k>=0;k--)path+='L'+xy(flank[k][0],a+flank[k][1]);
+   path+='L'+xy(root,a+flank[0][1]);
+   const gap=2*Math.PI/z-2*flank[0][1];
+   for(let k=1;k<=5;k++)path+='L'+xy(root,a+flank[0][1]+gap*k/6);
+  }
+  return path+'Z';
+ }
+ return {build,pose,contour,wrap};
+})();
+</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),F=JSON.parse($('fixture').textContent),C=Chain;
+const ns='http://www.w3.org/2000/svg';
+const diagram=$('diagram');
+let count=1,sign=1,angle=0,request=0,startTime=0,startAngle=0,s,rotors=[],pitches=[],names=[],angles=[];
+const profile=new Map();
+const fmt=(v,n=2)=>Number(v.toFixed(n)).toString().replace('-','−'),signed=x=>x>0?'+'+fmt(x):fmt(x);
+function add(root,tag,a,tx){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(a))n.setAttribute(k,v);if(tx!==undefined)n.textContent=tx;root.append(n);return n}
+function lbl(x,y,str,color='#3b5871',size=16,weight=520){
+ return add(diagram,'text',{x,y,fill:color,'text-anchor':'middle','font-size':size,'font-family':'Helvetica Neue, PingFang SC, sans-serif','font-weight':weight},str)
+}
+const line=(root,d,col,width=1,extra={})=>add(root,'path',{d,stroke:col,'stroke-width':width,fill:'none',...extra});
+function arrow(x,y,dir,color){
+ if(dir===0)return;
+ const xx=(a,r)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
+ const a=dir>0?-2.95:-.19,b=dir>0?-.19:-2.95,r=16;
+ const p=xx(a,r),v=xx(b,r),turn=dir>0?1:0;
+ line(diagram,'M'+p.join(' ')+' A 16 16 0 0 '+turn+' '+v.join(' '),color,2.4);
+ const forward=[-Math.sin(b)*dir,Math.cos(b)*dir],aside=[-forward[1],forward[0]];
+ const q=[v[0]-forward[0]*8+aside[0]*4,v[1]-forward[1]*8+aside[1]*4],u=[v[0]-forward[0]*8-aside[0]*4,v[1]-forward[1]*8-aside[1]*4];
+ add(diagram,'path',{d:'M'+v.join(' ')+'L'+q.join(' ')+'L'+u.join(' ')+'Z',fill:color});
+}
+function render(){
+ diagram.replaceChildren();rotors=[];pitches=[];angles=[];
+ const total=s.span+s.radii[0]+s.radii.at(-1)+4;
+ const scale=Math.min(965/total,141/Math.max(...s.radii.map(v=>v+2)));
+ const offset=(1060-scale*total)/2+scale*(s.radii[0]+2),y=186;
+ const xs=s.centers.map(v=>offset+v*scale);
+ const vw=Math.min(1060,total*scale+54),vx=(1060-vw)/2;
+ diagram.setAttribute('viewBox',vx+' 0 '+vw+' 398');
+ line(diagram,'M'+(vx+8)+' '+y+'H'+(1060-vx-8),'#8297aa',1.3,{'stroke-dasharray':'8 6'});
+ for(let i=0;i<s.zs.length;i++){
+  const cx=xs[i],r=s.radii[i],z=s.zs[i],input=i===0,out=i===s.zs.length-1;
+  const color=input?'#a34f1d':out?'#00645c':'#365d99',fill=input?'#f3c59b':out?'#abd8ca':'#bbcee8';
+  const g=add(diagram,'g',{transform:'translate('+cx+' '+y+') scale('+scale+')','data-shaft':i}),rot=add(g,'g',{'data-rotor':i});
+  if(!profile.has(z))profile.set(z,C.contour(z));
+  add(rot,'path',{d:profile.get(z),fill,stroke:color,'stroke-width':.52,'stroke-linejoin':'round'});
+  add(rot,'circle',{r:r*.785,fill:'none',stroke:color,opacity:.55,'stroke-width':.36});
+  const holes=z<28?4:z<41?5:7;
+  for(let j=0;j<holes;j++){
+   const a=2*Math.PI*(j+.5)/holes;
+   add(rot,'circle',{cx:r*.56*Math.cos(a),cy:r*.56*Math.sin(a),r:r*.125,fill:'#f0f4f7',stroke:color,'stroke-width':.41});
+  }
+  line(rot,'M0 0H'+(r+1.2),color,1.55);
+  add(rot,'circle',{cx:r*.76,cy:0,r:1.55,fill:'#fff',stroke:color,'stroke-width':.6});
+  add(g,'circle',{r:r*.29,fill:'#fff',stroke:color,'stroke-width':.6});
+  const ring=add(g,'circle',{r,stroke:color,fill:'none','stroke-width':.38,'stroke-dasharray':'2 1.5'});
+  pitches.push(ring);rotors.push(rot);
+  lbl(cx,y+6,z,color,18,640);
+  const dir=Math.sign(s.rpm[i]);
+  arrow(cx,32,dir,color);lbl(cx,356,names[i],color,18,630);
+  lbl(cx,382,(dir===0?'静止':dir>0?'顺时针':'逆时针'),color,15,540).setAttribute('class','rtext');
+  if(i<s.zs.length-1){
+   const end=xs[i+1],height=330;
+   line(diagram,'M'+cx+' '+(y+r*scale+8)+'V'+(height+5)+'M'+end+' '+(y+s.radii[i+1]*scale+8)+'V'+(height+5),'#8199aa',1,{'stroke-dasharray':'3 3'});
+   line(diagram,'M'+cx+' '+height+'H'+end,'#647e91');
+   const mid=(cx+end)/2;add(diagram,'rect',{x:mid-34,y:height-12,width:68,height:23,fill:'#f0f4f7'});
+   lbl(mid,height+5,fmt(s.spacing[i])+' mm','#405972',15).setAttribute('class','dimtxt');
+   add(diagram,'circle',{cx:cx+r*scale,cy:y,r:4.2,fill:'#253445',stroke:'white','stroke-width':1.2,'data-contact':i});
+  }
+ }
+ for(const marker of [...diagram.querySelectorAll('[data-contact]')])diagram.append(marker);
+ diagram.setAttribute('aria-label',names.map((v,i)=>v+' '+s.zs[i]+' 齿，转速 '+signed(s.rpm[i])+' rpm').join('。'));
+ $('readings').replaceChildren();
+ names.forEach((name,i)=>{
+  const tr=$('readings').insertRow();for(const txt of [name,s.zs[i],signed(s.rpm[i]),'0',s.spacing[i]===undefined?'—':fmt(s.spacing[i])])tr.insertCell().textContent=txt;
+  angles.push(tr.cells[3]);
+ });
+ for(const [id,value,unit]of [['lead',signed(s.rpm[0]),'rpm'],['last',signed(s.rpm.at(-1)),'rpm'],['ratio',fmt(s.base/s.top),''],['span',fmt(s.span),'mm']]){
+  const n=document.createElement('small');n.textContent=unit;$(id).replaceChildren(document.createTextNode(value),n)
+ }
+ $('headline').textContent=s.zs.length+' 轮，'+(s.zs.length-1)+' 对外啮合';
+ $('equation').replaceChildren();const eq=$('equation');
+ const el=(root,k,str,cls='')=>{const e=document.createElement(k);e.textContent=str;e.className=cls;root.append(e);return e};
+ for(let i=0;i<s.zs.length-1;i++){
+  el(eq,'span',i?'× (−':'(−','sep');const frac=el(eq,'span','','frac');
+  el(frac,'span',s.zs[i],i>0?'cancel':'');el(frac,'span',s.zs[i+1],i<s.zs.length-2?'cancel':'');
+  el(eq,'span',')','sep');
+ }
+ el(eq,'b','= '+(s.sign<0?'−':'+')+s.top+'/'+s.base);
+ $('difference').textContent='相对直接啮合，轴距增加 '+fmt(s.span-84)+' mm。'+(s.rpm[0]===0?'两端都静止，仍可比较结构速比。':'首末轮'+(s.sign<0?'反向':'同向')+'，末轮速度幅值为首轮的 40%。');
+ $('exportHint').textContent='';
+ showPitch();update();
+}
+function update(){
+ const poses=C.pose(s,angle);
+ poses.forEach(({assembly,motion},i)=>{
+  rotors[i].setAttribute('transform','rotate('+assembly+')');
+  angles[i].textContent=fmt(motion,1)==='360'?'0':fmt(motion,1);
+ });
+ $('phaseNote').textContent='首轮相位 '+angles[0].textContent+'°';
+}
+function halt(){if(request)cancelAnimationFrame(request);request=0;$('play').textContent='慢放';$('play').setAttribute('aria-pressed','false')}
+function refresh(){
+ halt();const zs=[F.input.teeth,...[Number($('az').value),Number($('bz').value)].slice(0,count),F.output.teeth];
+ names=['首轮',...['惰轮 A','惰轮 B'].slice(0,count),'末轮'];s=C.build(zs,F.module,Number($('speed').value)*sign);
+ for(const bt of document.querySelectorAll('[data-n]'))bt.setAttribute('aria-pressed',String(Number(bt.dataset.n)===count));
+ for(const [id,show,visible]of [['az','av',count>0],['bz','bv',count>1]]){
+  $(id).disabled=!visible;$(show).textContent=visible?$(id).value+' 齿':'未装';
+ }
+ $('play').disabled=s.rpm[0]===0;render();
+}
+function showPitch(){pitches.forEach(el=>el.style.display=$('pitch').checked?'':'none')}
+function loop(t){angle=startAngle+Math.max(0,t-startTime)/1000*s.rpm[0]*6/30;update();request=requestAnimationFrame(loop)}
+$('play').onclick=()=>{if(request){halt();return}startTime=performance.now();startAngle=angle;$('play').textContent='暂停';$('play').setAttribute('aria-pressed','true');request=requestAnimationFrame(loop)};
+$('step').onclick=()=>{halt();angle+=sign*360/F.input.teeth;update()};
+$('reverse').onclick=()=>{sign*=-1;refresh()};$('zero').onclick=()=>{halt();angle=0;update()};
+$('pitch').onchange=showPitch;$('speed').onchange=refresh;$('az').oninput=$('bz').oninput=refresh;
+for(const bt of document.querySelectorAll('[data-n]'))bt.onclick=()=>{count=Number(bt.dataset.n);refresh()};
+$('zoom').onchange=()=>$('diagram').parentElement.classList.toggle('zoom',$('zoom').checked);
+$('reset').onclick=()=>{count=1;sign=1;angle=0;$('az').value=36;$('bz').value=30;$('pitch').checked=true;$('speed').value='300';$('zoom').checked=false;$('diagram').parentElement.classList.remove('zoom');refresh()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+$('export').onclick=()=>{
+ halt();const poses=C.pose(s,angle);const v=[['shaft','teeth','rpm','angle_deg','next_distance_mm']];
+ names.forEach((name,i)=>v.push([name,s.zs[i],+s.rpm[i].toFixed(6),+poses[i].motion.toFixed(6),s.spacing[i]??'']));
+ const u=URL.createObjectURL(new Blob(['\uFEFF'+v.map(line=>line.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download='idler-parity.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+ $('exportHint').textContent='已导出 '+names.length+' 根轴。';
+};
+refresh();
+</script>
+</body></html>
