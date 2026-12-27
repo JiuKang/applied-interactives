@@ -1,0 +1,1304 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>量具图鉴 / 01　数显卡尺</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #eff2f2;
+  color: #182c38;
+  margin: 0;
+  font:
+    15px/1.55 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: #fdfefe;
+  border: 1px solid #aebfc7;
+  border-radius: 6px;
+  padding: 8px 15px;
+  min-height: 42px;
+  cursor: pointer;
+}
+button[aria-pressed='true'],
+button.dark {
+  background: #183241;
+  color: white;
+  border-color: #183241;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+button:focus-visible,
+input:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #cc5015;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  width: min(1230px, 92vw);
+  margin: 0 auto;
+  padding: 24px 0 max(30px, env(safe-area-inset-bottom));
+}
+header,
+nav,
+.line,
+.brand,
+.switch,
+.controls,
+.read,
+.targets,
+.rot,
+.links,
+footer,
+.arrows,
+.xy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.line,
+.controls,
+footer,
+.switch {
+  justify-content: space-between;
+}
+.brand svg {
+  width: 38px;
+  height: 38px;
+}
+.brand {
+  gap: 11px;
+}
+.brand strong {
+  font-size: 18px;
+}
+.brand span,
+.tag,
+.note,
+small,
+.meta {
+  color: #536a78;
+  font-size: 13px;
+}
+header {
+  padding: 0 0 22px;
+  border-bottom: 1px solid #becbd0;
+}
+.line {
+  padding: 22px 0 16px;
+}
+nav,
+.targets,
+.rot {
+  gap: 8px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(25px, 3.2vw, 39px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-size: 16px;
+}
+.tag {
+  font:
+    600 12px/1.6 ui-monospace,
+    Menlo,
+    monospace;
+  color: #a84216;
+  letter-spacing: 0.09em;
+}
+.meta {
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+#scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/1;
+  background: radial-gradient(ellipse at 50% 46%, #f9faf8 0, #e4ecec 75%);
+  border: 1px solid #bccbd2;
+  border-radius: 11px;
+  isolation: isolate;
+}
+#scene:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background-image:
+    linear-gradient(#6a869019 1px, transparent 1px),
+    linear-gradient(90deg, #6a869019 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(#0003, #000);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#gl {
+  outline-offset: -4px;
+  cursor: grab;
+  touch-action: none;
+}
+#gl:active {
+  cursor: grabbing;
+}
+#marks {
+  pointer-events: none;
+}
+.top,
+.mark {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font:
+    600 12px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+  color: #45616f;
+}
+.top {
+  top: 16px;
+  left: 18px;
+}
+.mark {
+  right: 18px;
+  top: 17px;
+}
+#mode {
+  color: #23736a;
+}
+.shadow {
+  position: absolute;
+  left: 15%;
+  right: 12%;
+  bottom: 12%;
+  height: 12%;
+  background: radial-gradient(ellipse, #20414d24, transparent 68%);
+  filter: blur(9px);
+}
+#notice {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  background: #edf3f3;
+}
+.controls {
+  padding: 20px 24px;
+  background: #fff;
+  border-radius: 10px;
+  margin-top: 12px;
+  border: 1px solid #c2cfd3;
+  gap: 27px;
+}
+.read {
+  gap: 9px;
+  align-items: baseline;
+}
+.read input {
+  font:
+    600 34px/1.3 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -0.07em;
+  color: #1c3947;
+  width: 125px;
+  max-width: 100%;
+  background: #f2f6f5;
+  border: 1px solid #c4d1d0;
+  border-radius: 5px;
+  text-align: right;
+  padding: 5px 9px;
+}
+.read .unit {
+  color: #3c5967;
+  font-weight: 600;
+}
+.rangebox {
+  flex: 1;
+  min-width: 200px;
+}
+.rangebox input {
+  width: 100%;
+  margin: 0;
+  accent-color: #146762;
+  cursor: ew-resize;
+}
+.rangebox label {
+  font-size: 13px;
+  color: #46626b;
+}
+.targets {
+  gap: 6px;
+}
+.targets button {
+  font:
+    600 14px ui-monospace,
+    Menlo,
+    monospace;
+}
+.targets button b {
+  font-weight: 500;
+  font-size: 11px;
+  margin-left: 3px;
+}
+footer {
+  margin-top: 17px;
+  align-items: start;
+}
+.help {
+  max-width: 620px;
+}
+footer button {
+  font-size: 13px;
+  min-height: 37px;
+  min-width: 40px;
+  padding: 7px 12px;
+}
+details {
+  margin-top: 19px;
+  padding: 14px 0;
+  border-block: 1px solid #c1cfd1;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+table {
+  font-size: 14px;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 11px;
+  border-bottom: 1px solid #cfdbdc;
+}
+td {
+  text-align: right;
+}
+tr > :first-child {
+  text-align: left;
+}
+@media (max-width: 820px) {
+  main {
+    width: 94vw;
+  }
+  .controls {
+    padding: 16px;
+    gap: 14px;
+  }
+  .targets {
+    width: 100%;
+  }
+  .targets button {
+    flex: 1;
+  }
+  .line {
+    padding: 16px 0;
+  }
+  .brand span {
+    display: none;
+  }
+  header {
+    padding-bottom: 16px;
+  }
+  header button,
+  nav button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .mark,
+  .top {
+    font-size: 11px;
+  }
+  .read input {
+    width: 104px;
+    font-size: 27px;
+  }
+  .help {
+    max-width: 100%;
+  }
+  #scene {
+    aspect-ratio: 1.72;
+  }
+}
+@media (max-width: 610px) {
+  #scene {
+    aspect-ratio: 1.12;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .brand strong {
+    font-size: 17px;
+  }
+  nav {
+    width: 100%;
+    gap: 6px;
+  }
+  nav button {
+    flex: 1;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 7px 10px;
+    min-height: 37px;
+  }
+  .line {
+    gap: 8px;
+  }
+  .mark,
+  .top {
+    font-size: 10px;
+    top: 10px;
+  }
+  .mark {
+    right: 10px;
+  }
+  .top {
+    left: 10px;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .switch {
+    gap: 7px;
+  }
+  .controls {
+    padding: 13px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .rangebox {
+    min-width: 0;
+  }
+  .read {
+    gap: 4px;
+  }
+  .read input {
+    font-size: 24px;
+    width: 92px;
+  }
+  .targets {
+    grid-column: 1/3;
+  }
+  .rangebox label {
+    font-size: 12px;
+  }
+  .rangebox small {
+    font-size: 11px;
+  }
+  .read .unit {
+    font-size: 12px;
+  }
+  .targets button {
+    min-height: 36px;
+  }
+  footer {
+    margin-top: 14px;
+  }
+  .rot {
+    gap: 6px;
+  }
+  .rot button {
+    padding: 7px 10px;
+  }
+  .rot .meta {
+    width: 100%;
+  }
+  main {
+    padding-top: 15px;
+  }
+  .note {
+    font-size: 12px;
+  }
+  table {
+    font-size: 12px;
+  }
+  th,
+  td {
+    padding: 7px 5px;
+  }
+}
+@media (max-width: 380px) {
+  .line .note {
+    font-size: 11px;
+  }
+  .controls {
+    display: flex;
+  }
+  .rangebox {
+    min-width: 120px;
+  }
+  .switch small {
+    font-size: 10px;
+  }
+  .read input {
+    width: 82px;
+    font-size: 22px;
+  }
+  .targets button {
+    padding: 6px 9px;
+  }
+  .rot button {
+    padding: 6px 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .mark,
+  .top {
+    font-size: 9px;
+  }
+  .line {
+    gap: 6px;
+  }
+}
+</style></head><body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect height="40" width="40" rx="8" fill="#163745"/><path stroke="#f1f7f4" stroke-width="3" fill="none" d="M8 14h24m-21-5v21l5-5m10-16v21l-5-5"/><path stroke="#ff9454" stroke-width="2" d="M16 31h5"/></svg><strong>量具图鉴</strong><span>机械结构交互实验</span></div>
+<nav><button id="explode" aria-pressed="false">展开部件</button><button id="labels" aria-pressed="true">部件标注</button><button id="reset">复位视角</button></nav></header>
+<div class="line"><div><div class="tag">01　/　LINEAR GAUGE</div><h1>数显卡尺</h1></div><span class="note">教学模型　·　量程 0–80 mm</span></div>
+<div id="scene"><div class="shadow"></div>
+<canvas id="gl" tabindex="0" aria-label="三维卡尺。拖动深色滑块调节开口，拖动其他位置旋转视角，方向键也能旋转。"></canvas><canvas id="marks" aria-hidden="true"></canvas>
+<span class="top" id="mode">已装配</span><span class="mark" id="degrees"></span><p id="notice" hidden role="alert"></p></div>
+<div class="controls">
+<div class="read"><input id="number" aria-label="开口毫米" inputmode="decimal" value="24.00" autocomplete="off"><span class="unit">mm</span></div>
+<div class="rangebox"><div class="switch"><label for="gap">测量面间距</label><small>0 — 80 mm</small></div><input id="gap" value="24" type="range" min="0" max="80" step="0.01"></div>
+<div class="targets" aria-label="预设开口"><button data-v="0">归零</button><button data-v="24" aria-pressed="true">24<b>mm</b></button><button data-v="80">80<b>mm</b></button></div>
+</div>
+<footer><div class="help"><h2 id="hint" role="status">拖动深色滑块调整开口</h2><p class="note">拖动其他位置旋转视角。展开后，滑块前盖和锁紧轮沿装配方向分离。着色及尺寸为合成示例。</p></div>
+<div class="rot"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="front">正面</button><button id="side">背面</button><span class="meta" id="zoom"></span></div></footer>
+<details><summary>尺寸自检　/　测量面法向间距</summary>
+<p class="note">以两侧测量面上的点沿主轴作投影。一个模型单位对应 1 mm。旋转镜头与展开外壳都保持量程几何不变。</p>
+<table><thead><tr><th scope="col">请求值</th><th scope="col">实测间距</th><th scope="col">正确值</th><th scope="col">误差</th></tr></thead><tbody id="cases"></tbody></table></details>
+</main>
+<script type="application/json" id="spec">
+{
+  "units": "mm",
+  "range": [
+    0,
+    80
+  ],
+  "precision": 0.01,
+  "presets": [
+    0,
+    24,
+    80
+  ],
+  "axis": [
+    1,
+    0,
+    0
+  ],
+  "fixed": {
+    "zero": 0,
+    "depth": 4,
+    "outline": [
+      [
+        -13,
+        15
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        -30
+      ],
+      [
+        -3,
+        -30
+      ],
+      [
+        -12,
+        -16
+      ],
+      [
+        -13,
+        1
+      ]
+    ]
+  },
+  "moving": {
+    "zero": 0,
+    "depth": 4,
+    "outline": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        -30
+      ],
+      [
+        3,
+        -30
+      ],
+      [
+        13,
+        -16
+      ],
+      [
+        13,
+        3
+      ]
+    ]
+  },
+  "beam": {
+    "origin": [
+      -1,
+      0,
+      -2
+    ],
+    "size": [
+      132,
+      15,
+      4
+    ],
+    "tick": 1
+  },
+  "block": {
+    "offset": [
+      -4,
+      -2,
+      3.15
+    ],
+    "size": [
+      28,
+      18,
+      6
+    ]
+  },
+  "readout": {
+    "offset": [
+      -1,
+      2.5,
+      10
+    ],
+    "size": [
+      22,
+      9,
+      1
+    ]
+  },
+  "coverSeparation": 12,
+  "knobSeparation": 13,
+  "materials": {
+    "steel": "#b5c6cb",
+    "titanium": "#879aa3",
+    "ground": "#d5e0df",
+    "carbon": "#253844",
+    "dial": "#304c52",
+    "accent": "#f18845",
+    "mint": "#92f4cc",
+    "line": "#33434c",
+    "ink": "#17252c"
+  },
+  "initial": {
+    "gap": 24,
+    "yaw": -18,
+    "pitch": 16,
+    "zoom": 1
+  }
+}
+</script><script id="model">
+function caliper(cfg) {
+  const toRad = (v) => (v * Math.PI) / 180;
+  function gap(value) {
+    const f = Number(value);
+    if (!Number.isFinite(f)) throw Error('输入有限数字');
+    return Math.floor(Math.min(cfg.range[1], Math.max(cfg.range[0], f)) * 100 + 0.5000001) / 100;
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const add = (u, v) => u.map((x, i) => x + v[i]);
+  const sub = (u, v) => u.map((x, i) => x - v[i]);
+  function assembly(v, opened = 0) {
+    v = gap(v);
+    const fix = cfg.fixed.outline.map(([x, y]) => [x, y, 0]);
+    const move = cfg.moving.outline.map(([x, y]) => [x + v, y, 0]);
+    const p0 = fix[2],
+      p1 = move[1],
+      norm = [1, 0, 0];
+    const dist = dot(sub(p1, p0), norm);
+    const base = [v, 0, cfg.coverSeparation * opened];
+    const block = add(base, cfg.block.offset),
+      lcd = add(base, cfg.readout.offset);
+    const lid = [v + 9, 19 + cfg.knobSeparation * opened, 0];
+    return {
+      v,
+      dist,
+      fix,
+      move,
+      p0,
+      p1,
+      block,
+      lcd,
+      lid,
+      grip: add(lcd, [11, 4.5, 1.2]),
+      labels: [[0, -23, 2], [v, -23, 2], [124, 8, 2], lid, add(block, [26, 1.5, 6])],
+    };
+  }
+  function camera(yaw, pitch, zoom, w, h) {
+    const a = toRad(yaw),
+      b = toRad(pitch);
+    const right = [Math.cos(a), 0, -Math.sin(a)];
+    const up = [-Math.sin(a) * Math.sin(b), Math.cos(b), -Math.cos(a) * Math.sin(b)];
+    const eye = [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)];
+    const centre = [58, -2, 0],
+      scale = Math.min(w / 179, h / 95) * zoom;
+    const project = (p) => {
+      const d = sub(p, centre);
+      return [w / 2 + scale * dot(right, d), h / 2 - scale * dot(up, d), dot(eye, d)];
+    };
+    const axis = [right[0] * scale, -up[0] * scale];
+    function slide(dx, dy) {
+      const length2 = axis[0] ** 2 + axis[1] ** 2;
+      return length2 < 0.03 ? 0 : (dx * axis[0] + dy * axis[1]) / length2;
+    }
+    return { right, up, eye, centre, scale, project, axis, slide };
+  }
+  return { gap, add, sub, dot, camera, assembly };
+}
+</script><script>
+function product(part) {
+  const vertices = [];
+  const colors = Object.fromEntries(
+    Object.entries(D.materials).map(([k, v]) => [
+      k,
+      v
+        .slice(1)
+        .match(/../g)
+        .map((q) => parseInt(q, 16) / 255),
+    ]),
+  );
+  function tri(a, b, d, finish) {
+    const u = M.sub(b, a),
+      v = M.sub(d, a);
+    const raw = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const len = Math.hypot(...raw);
+    if (len < 1e-8) return;
+    const n = raw.map((q) => q / len);
+    const kind = ['steel', 'ground', 'titanium'].includes(finish) ? 1 : finish === 'mint' ? 2 : 0;
+    for (const p of [a, b, d]) vertices.push(...p, ...n, ...colors[finish], kind);
+  }
+  function quad(a, b, d, e, m) {
+    tri(a, b, d, m);
+    tri(a, d, e, m);
+  }
+  function bridge(a, b, m) {
+    for (let i = 0; i < a.length; i++) {
+      const j = (i + 1) % a.length;
+      quad(a[i], a[j], b[j], b[i], m);
+    }
+  }
+  function cap(a, m) {
+    for (let i = 1; i < a.length - 1; i++) tri(a[0], a[i], a[i + 1], m);
+  }
+  function extrude(poly, z, depth, m, bevel = 0) {
+    let cx = 0,
+      cy = 0;
+    for (const p of poly) {
+      cx += p[0] / poly.length;
+      cy += p[1] / poly.length;
+    }
+    const pts = (height, shrink = 0) =>
+      poly.map(([x, y]) => {
+        const r = Math.hypot(x - cx, y - cy) || 1;
+        return [x - ((x - cx) * shrink) / r, y - ((y - cy) * shrink) / r, height];
+      });
+    const a = pts(z, bevel),
+      b = pts(z + depth, bevel),
+      l = pts(z + bevel),
+      r = pts(z + depth - bevel);
+    cap(a, m);
+    cap(b, m);
+    bridge(l, r, m);
+    if (bevel > 0) {
+      bridge(a, l, m);
+      bridge(r, b, m);
+    }
+  }
+  function block(p, dim, m, bevel = 0) {
+    const [x, y, z] = p,
+      [w, h, d] = dim,
+      t = Math.min(w / 4, h / 4, bevel * 1.4);
+    const poly =
+      t > 0
+        ? [
+            [x + t, y],
+            [x + w - t, y],
+            [x + w, y + t],
+            [x + w, y + h - t],
+            [x + w - t, y + h],
+            [x + t, y + h],
+            [x, y + h - t],
+            [x, y + t],
+          ]
+        : [
+            [x, y],
+            [x + w, y],
+            [x + w, y + h],
+            [x, y + h],
+          ];
+    extrude(poly, z, d, m, Math.min(bevel, d * 0.41));
+  }
+  function cylinder([x, y, z], r, h, mat, axis = 'z', flute = 0) {
+    const count = flute ? 64 : 24;
+    const circle = (d) =>
+      Array.from({ length: count }, (_, i) => {
+        const a = (i * 2 * Math.PI) / count,
+          k = r - (i % 2 ? flute : 0),
+          u = k * Math.cos(a),
+          v = k * Math.sin(a);
+        return axis === 'z' ? [x + u, y + v, z + d] : [x + u, y + d, z + v];
+      });
+    const b = circle(0),
+      t = circle(h);
+    cap(b, mat);
+    cap(t, mat);
+    bridge(b, t, mat);
+  }
+  const { v, block: handle, lcd, lid } = part;
+  block(D.beam.origin, D.beam.size, 'steel', 0.37);
+  block([0, 1.4, 2.01], [130.3, 2, 0.06], 'titanium');
+  block([-0.1, 2.25, 2.08], [131, 0.16, 0.05], 'line');
+  block([-0.1, 13.6, 2.02], [130.6, 0.19, 0.08], 'ink');
+  block([5, 2.4, -2.13], [122, 9, 0.09], 'titanium');
+  block([123, 0.3, -2.25], [7.9, 14.4, 4.5], 'carbon', 0.3);
+  for (let i = 0; i <= 120; i += D.beam.tick) {
+    const h = i % 10 === 0 ? 6 : i % 5 === 0 ? 4.25 : 2.6;
+    block([i - 0.06, 13.6 - h, 2.05], [i % 5 ? 0.12 : 0.2, h, 0.05], 'ink');
+  }
+  extrude(part.fix, -2, D.fixed.depth, 'steel', 0.3);
+  extrude(part.move, -2, D.moving.depth, 'titanium', 0.32);
+  block([-0.7, -29, -2.08], [0.7, 18, 4.16], 'ground', 0.12);
+  block([v, -29, -2.08], [0.7, 18, 4.16], 'ground', 0.12);
+  extrude(
+    [
+      [-12, 14],
+      [-4, 14],
+      [-4, 28],
+      [-5, 28],
+      [-12, 19],
+    ],
+    -1.7,
+    3.4,
+    'titanium',
+    0.23,
+  );
+  extrude(
+    [
+      [v + 3, 14],
+      [v + 12, 14],
+      [v + 12, 19],
+      [v + 5, 28],
+      [v + 3, 28],
+    ],
+    -1.7,
+    3.4,
+    'titanium',
+    0.23,
+  );
+  block([v - 2, -1.3, -4], [24, 17.5, 1.8], 'titanium', 0.25);
+  block([v - 2, 15.28, -4], [24, 1.5, 7], 'titanium', 0.23);
+  block([v - 2, -1.6, -4], [24, 1.5, 7], 'titanium', 0.23);
+  block(handle, D.block.size, 'carbon', 0.8);
+  block(M.add(handle, [0.35, 13.8, 6.1]), [27.3, 1.1, 0.36], 'accent', 0.12);
+  block(M.add(handle, [0.6, 1.9, 5.98]), [26.8, 11.5, 0.5], 'ink', 0.18);
+  block(lcd, D.readout.size, 'dial', 0.23);
+  block(M.add(lcd, [-1.7, 1.25, 1.2]), [0.65, 6.5, 0.4], 'accent', 0.12);
+  block(M.add(handle, [4, 0, 0.05]), [0.3, 3, 6.7], 'mint', 0.06);
+  for (let i = 0; i < 2; i++) cylinder(M.add(handle, [2 + i * 24, 16.4, 5.86]), 0.69, 0.43, 'steel');
+  cylinder([lid[0], lid[1] - 3, lid[2]], 1.7, 3.8, 'steel', 'y');
+  cylinder(lid, 3.4, 3.8, 'carbon', 'y', 0.28);
+  cylinder(M.add(lid, [0, 3.81, 0]), 3.2, 0.5, 'accent', 'y');
+  cylinder([v + 18, -3.45, -1], 3.05, 5, 'titanium', 'z', 0.32);
+  cylinder([v + 18, -3.45, 4.01], 1.9, 0.35, 'carbon');
+  for (const x of [-8, -4]) cylinder([x, 11, 2], 1, 0.25, 'line');
+  // Seven segment display drawn as physical geometry on the front face.
+  const digits = [
+    'abcedf',
+    'bc',
+    'abged',
+    'abgcd',
+    'fgbc',
+    'afgcd',
+    'afgecd',
+    'abc',
+    'abcdefg',
+    'abfgcd',
+  ];
+  const numbers = part.dist.toFixed(2).padStart(5, '0');
+  const z = lcd[2] + 1.04;
+  let cursor = lcd[0] + 2.4;
+  for (const digit of numbers) {
+    if (digit === '.') {
+      cylinder([cursor, lcd[1] + 1.6, z], 0.44, 0.05, 'mint');
+      cursor += 1.54;
+      continue;
+    }
+    const a = cursor,
+      y = lcd[1] + 1.42,
+      w = 3.08,
+      h = 6.14,
+      thick = 0.48;
+    const strokes = {
+      a: [a, y + h, w, thick],
+      b: [a + w, y + h / 2, thick, h / 2],
+      c: [a + w, y, thick, h / 2],
+      d: [a, y, w, thick],
+      e: [a, y, thick, h / 2],
+      f: [a, y + h / 2, thick, h / 2],
+      g: [a, y + h / 2, w, thick],
+    };
+    for (const k of digits[Number(digit)]) {
+      const [x0, y0, width, height] = strokes[k];
+      block([x0, y0, z], [width, height, 0.05], 'mint');
+    }
+    cursor += 4.29;
+  }
+  return new Float32Array(vertices);
+}
+const vertex =
+  '#version 300 es\n' +
+  `precision highp float;
+in vec3 vPosition;in vec3 vNormal;in vec3 vColor;in float vMode;
+uniform vec3 eye;uniform vec3 rightward;uniform vec3 upward;uniform vec3 center;
+uniform vec2 scaling;
+out vec3 normal;out vec3 base;out vec3 pos;out float mode;
+void main(){
+ vec3 q=vPosition-center;
+ gl_Position=vec4(dot(q,rightward)*scaling.x,dot(q,upward)*scaling.y,-dot(q,eye)/250.,1.);
+ normal=vNormal;base=vColor;mode=vMode;pos=vPosition;
+}`;
+const frag =
+  '#version 300 es\n' +
+  `precision highp float;
+in vec3 normal;in vec3 base;in vec3 pos;in float mode;
+uniform vec3 eye;
+out vec4 rgba;
+void main(){
+ vec3 n=normalize(normal);
+ if(dot(n,eye)<0.)n=-n;
+ vec3 key=normalize(vec3(-.5,.75,.8));
+ float diffuse=max(dot(n,key),0.);
+ float edge=pow(1.-abs(dot(eye,n)),2.);
+ float q=max(dot(n,normalize(eye+key)),0.);
+ vec3 color=base*(.70+.47*diffuse)+vec3(.12,.17,.19)*edge;
+ if(mode>.5&&mode<1.5){
+  float reflection=dot(reflect(-eye,n),normalize(vec3(-.36,.85,.46)));
+  float band=.07*sin(8.*reflection+.07*pos.x)+.09*cos(.085*pos.x+.09*pos.y);
+  float grain=sin(211.*pos.y+2.*pos.z+.15*pos.x)*.009;
+  color=base*(.70+.34*diffuse+band+grain)+vec3(.28)*pow(q,24.)+vec3(.18,.20,.26)*edge;
+ } else if(mode>1.5)color=base;
+ else color+=vec3(.04)*pow(q,10.);
+ rgba=vec4(color,1.);
+}`;
+const $ = (id) => document.getElementById(id),
+  D = JSON.parse($('spec').textContent),
+  M = caliper(D);
+const scene = $('scene'),
+  canvas = $('gl'),
+  topLayer = $('marks'),
+  ink = topLayer.getContext('2d');
+const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true });
+let w = 0,
+  h = 0,
+  scale = 1,
+  state = { ...D.initial, open: false, labels: true },
+  view,
+  part,
+  touch = null,
+  shader,
+  buffer,
+  total = 0;
+let ready = false;
+function compile(kind, code) {
+  const sh = gl.createShader(kind);
+  gl.shaderSource(sh, code);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh));
+  return sh;
+}
+function init() {
+  if (!gl) throw Error('需要支持 WebGL2 的浏览器和图形环境。');
+  shader = gl.createProgram();
+  gl.attachShader(shader, compile(gl.VERTEX_SHADER, vertex));
+  gl.attachShader(shader, compile(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(shader);
+  if (!gl.getProgramParameter(shader, gl.LINK_STATUS)) throw Error('着色器链接失败');
+  gl.useProgram(shader);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.clearColor(0, 0, 0, 0);
+  buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  for (const [name, k, offset] of [
+    ['vPosition', 3, 0],
+    ['vNormal', 3, 3],
+    ['vColor', 3, 6],
+    ['vMode', 1, 9],
+  ]) {
+    const id = gl.getAttribLocation(shader, name);
+    gl.enableVertexAttribArray(id);
+    gl.vertexAttribPointer(id, k, gl.FLOAT, false, 40, offset * 4);
+  }
+  ready = true;
+}
+function resize() {
+  w = scene.clientWidth;
+  h = scene.clientHeight;
+  scale = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1));
+  for (const el of [canvas, topLayer]) {
+    el.width = Math.round(w * scale);
+    el.height = Math.round(h * scale);
+  }
+  ink.setTransform(scale, 0, 0, scale, 0, 0);
+  render();
+}
+function assemble() {
+  part = M.assembly(state.gap, state.open ? 1 : 0);
+  if (ready) {
+    const mesh = product(part);
+    total = mesh.length / 10;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.DYNAMIC_DRAW);
+  }
+}
+function path(points, color, weight = 1) {
+  ink.beginPath();
+  ink.lineWidth = weight;
+  ink.strokeStyle = color;
+  points.forEach(([x, y], i) => (i ? ink.lineTo(x, y) : ink.moveTo(x, y)));
+  ink.stroke();
+}
+function text(t, x, y, color = '#345563', font = '12px monospace') {
+  ink.textBaseline = 'middle';
+  ink.textAlign = 'center';
+  ink.fillStyle = color;
+  ink.font = font;
+  ink.fillText(t, x, y);
+}
+function rect(x, y, width, height, col, r = 5) {
+  ink.beginPath();
+  ink.roundRect(x, y, width, height, r);
+  ink.fillStyle = col;
+  ink.fill();
+}
+function dot(p) {
+  ink.fillStyle = '#da642d';
+  ink.beginPath();
+  ink.arc(p[0], p[1], 3.5, 0, Math.PI * 2);
+  ink.fill();
+  ink.lineWidth = 1.5;
+  ink.strokeStyle = 'white';
+  ink.stroke();
+}
+function annotate() {
+  const projected = (point) => view.project(point);
+  const tiny = w < 560;
+  ink.clearRect(0, 0, w, h);
+  const left = projected(part.p0),
+    right = projected(part.p1);
+  const nearFace = view.eye[2] > 0.28;
+  if (nearFace) {
+    const a = projected([0, 5.4, 2.25]);
+    const angle = Math.atan2(view.axis[1], view.axis[0]);
+    const height = Math.min(13, 2.55 * view.scale);
+    if (height >= 6) {
+      ink.save();
+      ink.translate(a[0], a[1]);
+      ink.rotate(angle);
+      for (let n = 0; n <= 120; n += 10) {
+        const p = projected([n, 5.4, 2.25]),
+          dx = (p[0] - a[0]) * Math.cos(angle) + (p[1] - a[1]) * Math.sin(angle);
+
+        const [gx, gy] = projected(part.grip);
+        const cursor = Math.hypot(p[0] - gx, p[1] - gy);
+        if (
+          cursor < Math.hypot(D.block.size[0] / 2 + 2, D.block.size[1] / 2 + 3) * view.scale ||
+          (n > part.v - 5 && n < part.v + 26 && state.open)
+        )
+          continue;
+        text(n, dx, 0, '#1c3541', '600 ' + height + 'px monospace');
+      }
+      ink.restore();
+    }
+  }
+  const p0 = projected([0, -35, 0]),
+    p1 = projected([part.v, -35, 0]);
+  const length = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]);
+  if (length > 5) {
+    path([left, p0, p1, right], '#a74822', 1.4);
+    dot(p0);
+    dot(p1);
+  } else {
+    path([left, p0], '#a74822', 1.3);
+    dot(p0);
+  }
+  const y = Math.min(h - 17, Math.max(16, (p0[1] + p1[1]) / 2 + 18));
+  const mid = Math.min(w - 50, Math.max(50, (p0[0] + p1[0]) / 2));
+  rect(mid - 45, y - 12, 90, 24, '#183745', 6);
+  text(part.dist.toFixed(2) + ' mm', mid, y, 'white', 'bold 13px monospace');
+  if (!state.labels) return;
+  const marks = [
+    [2, '03　主尺', 0.84, 0.18],
+    [3, '04　锁紧轮', 0.29, 0.13],
+    [4, '05　滑块', 0.8, 0.8],
+    [0, '01　固定爪', 0.13, 0.7],
+    [1, '02　移动爪', 0.43, 0.78],
+  ];
+  const occupied = [[mid - 47, y - 13, 94, 26]];
+  for (const [i, title, rx, ry] of marks) {
+    const target = projected(part.labels[i]),
+      width = tiny ? 76 : 94,
+      height = tiny ? 23 : 28;
+    if (target[0] < 0 || target[0] > w || target[1] < 0 || target[1] > h) continue;
+    let x = Math.max(
+      width / 2 + 6,
+      Math.min(w - width / 2 - 6, (view.right[0] < 0 ? 1 - rx : rx) * w),
+    );
+    let y = tiny ? (ry < 0.5 ? Math.max(44, h * 0.16) : h * (0.83 + 0.04 * (i % 2))) : h * ry;
+    if (i === 4 && state.open) y = Math.min(0.83 * h, y);
+    if (!tiny && (i === 0 || i === 1)) {
+      x = Math.max(
+        width / 2 + 8,
+        Math.min(
+          w - width / 2 - 8,
+          target[0] + (i === 0 ? -1 : 1) * w * 0.08 * Math.sign(view.right[0] || 1),
+        ),
+      );
+      y = Math.max(0.66 * h, Math.min(h - 30, target[1] - 13));
+    }
+    let tries = 0;
+    while (
+      tries < 4 &&
+      occupied.some(
+        ([u, v, a, b]) =>
+          x + width / 2 >= u &&
+          x - width / 2 <= u + a &&
+          y + height / 2 >= v &&
+          y - height / 2 <= v + b,
+      )
+    ) {
+      y += y > h * 0.5 ? -(height + 6) : height + 6;
+      tries++;
+    }
+    occupied.push([x - width / 2, y - height / 2, width, height]);
+    const edgeX =
+      Math.abs(x - target[0]) < width * 0.65 ? x : x + (x > target[0] ? -1 : 1) * (width / 2 - 3);
+    path([target, [edgeX, target[1] + (y - target[1]) * 0.68], [edgeX, y]], '#556d7b', 1.15);
+    dot(target);
+    rect(x - width / 2, y - height / 2, width, height, '#fcfefdF5', 5);
+    text(title, x, y, '#173744', '600 ' + (tiny ? 11 : 13) + 'px sans-serif');
+  }
+}
+function render() {
+  if (!w || !h || !part) return;
+  view = M.camera(state.yaw, state.pitch, state.zoom, w, h);
+  if (ready) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    for (const [k, v] of Object.entries({
+      eye: view.eye,
+      center: view.centre,
+      upward: view.up,
+      rightward: view.right,
+    }))
+      gl.uniform3fv(gl.getUniformLocation(shader, k), v);
+    gl.uniform2f(
+      gl.getUniformLocation(shader, 'scaling'),
+      (2 * view.scale) / w,
+      (2 * view.scale) / h,
+    );
+    gl.drawArrays(gl.TRIANGLES, 0, total);
+  }
+  annotate();
+  $('number').value = part.dist.toFixed(2);
+  $('gap').value = state.gap;
+  for (const b of document.querySelectorAll('[data-v]'))
+    b.setAttribute('aria-pressed', String(Number(b.dataset.v) === state.gap));
+  $('explode').setAttribute('aria-pressed', String(state.open));
+  $('explode').textContent = state.open ? '合拢部件' : '展开部件';
+  $('labels').setAttribute('aria-pressed', String(state.labels));
+  $('mode').textContent = state.open ? '展开视图　/　尺寸保持' : '装配视图';
+  $('degrees').textContent = 'Y ' + Math.round(state.yaw) + '°　P ' + Math.round(state.pitch) + '°';
+  $('zoom').textContent = Math.round(state.zoom * 100) + '%';
+  $('plus').disabled = state.zoom >= 1.55;
+  $('minus').disabled = state.zoom <= 0.65;
+}
+function setGap(raw) {
+  if (String(raw).trim() === '' || !Number.isFinite(Number(raw))) {
+    $('hint').textContent = '请输入 0 到 80 之间的数值。';
+    render();
+    return;
+  }
+  const val = M.gap(Number(raw));
+  state.gap = val;
+  $('hint').textContent =
+    Number(raw) > 80 || Number(raw) < 0
+      ? '已限制到量程边界 ' + val.toFixed(2) + ' mm'
+      : '两侧测量面间距 ' + val.toFixed(2) + ' mm';
+  assemble();
+  render();
+}
+function pose(yaw, pitch) {
+  state.yaw = ((((yaw + 180) % 360) + 360) % 360) - 180;
+  state.pitch = Math.min(70, Math.max(-70, pitch));
+  render();
+}
+function zoom(dir) {
+  state.zoom = Math.max(0.65, Math.min(1.55, Math.round(100 * (state.zoom + dir)) / 100));
+  render();
+}
+function pos(e) {
+  const a = canvas.getBoundingClientRect();
+  return [e.clientX - a.left, e.clientY - a.top];
+}
+function near(x, y) {
+  const [tx, ty] = view.project(part.grip);
+  return (
+    Math.abs(x - tx) <= Math.max(22, view.scale * 15) &&
+    Math.abs(y - ty) <= Math.max(19, view.scale * 11) &&
+    Math.abs(view.right[0]) > 0.13
+  );
+}
+canvas.onpointerdown = (e) => {
+  if (e.button !== 0 || touch) return;
+  const [x, y] = pos(e);
+  touch = { id: e.pointerId, x, y, ...state, move: near(x, y) };
+  canvas.setPointerCapture(e.pointerId);
+  canvas.style.cursor = touch.move ? 'ew-resize' : 'grabbing';
+};
+canvas.onpointermove = (e) => {
+  const [x, y] = pos(e);
+  if (!touch) {
+    canvas.style.cursor = near(x, y) ? 'ew-resize' : 'grab';
+    return;
+  }
+  if (e.pointerId !== touch.id) return;
+  const { x: ox, y: oy, gap, yaw, pitch } = touch;
+  if (touch.move) setGap(gap + view.slide(x - ox, y - oy));
+  else pose(yaw - (180 * (x - ox)) / w, pitch + (110 * (y - oy)) / h);
+};
+canvas.onpointerup =
+  canvas.onpointercancel =
+  canvas.onlostpointercapture =
+    (e) => {
+      if (touch?.id === e.pointerId) {
+        touch = null;
+        canvas.style.cursor = 'grab';
+      }
+    };
+canvas.onkeydown = (e) => {
+  const bind = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowDown: [0, -5], ArrowUp: [0, 5] };
+  if (bind[e.key]) {
+    e.preventDefault();
+    const [a, b] = bind[e.key];
+    pose(state.yaw + a, state.pitch + b);
+  }
+};
+$('number').onchange = (e) => setGap(e.target.value);
+$('number').onkeydown = (e) => {
+  if (e.key === 'Enter') e.target.blur();
+};
+$('gap').oninput = (e) => setGap(e.target.value);
+$('explode').onclick = () => {
+  state.open = !state.open;
+  assemble();
+  render();
+};
+$('labels').onclick = () => {
+  state.labels = !state.labels;
+  render();
+};
+$('reset').onclick = () => {
+  state.zoom = 1;
+  pose(D.initial.yaw, D.initial.pitch);
+};
+$('front').onclick = () => pose(0, 0);
+$('side').onclick = () => pose(180, 0);
+$('minus').onclick = () => zoom(-0.15);
+$('plus').onclick = () => zoom(0.15);
+for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => setGap(b.dataset.v);
+$('cases').innerHTML = [0, 24, 80, 120]
+  .map((v) => {
+    const d = M.assembly(v).dist,
+      t = Math.min(v, 80);
+    return (
+      '<tr><td>' +
+      v +
+      '</td><td>' +
+      d.toFixed(2) +
+      '</td><td>' +
+      t.toFixed(2) +
+      '</td><td>' +
+      Math.abs(d - t).toFixed(3) +
+      '</td></tr>'
+    );
+  })
+  .join('');
+function boot() {
+  try {
+    init();
+    $('notice').hidden = true;
+  } catch (e) {
+    $('notice').hidden = false;
+    $('notice').textContent = e.message;
+  }
+  assemble();
+  resize();
+}
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  ready = false;
+  $('notice').hidden = false;
+  $('notice').textContent = '图形上下文暂时中断，正在等待浏览器恢复。';
+});
+canvas.addEventListener('webglcontextrestored', boot);
+new ResizeObserver(resize).observe(scene);
+boot();
+</script></body></html>

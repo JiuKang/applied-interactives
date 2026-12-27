@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>河口争渡 · 三道卡牌对局</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --bg: #0a2427;
+  --board: #123236;
+  --paper: #f8eed1;
+  --yellow: #f4d587;
+  --blue: #a5e1d0;
+  --red: #ffa68f;
+  --muted: #afc4b7;
+  --border: #55716b;
+  --ink: #153838;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 22%, #214647 0%, #0c2a2d 67%, #071e20);
+  color: var(--paper);
+  font:
+    15px/1.5 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border-radius: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 38px;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff694;
+  outline-offset: 4px;
+}
+button:enabled:hover {
+  filter: brightness(1.09);
+}
+a {
+  color: inherit;
+}
+b {
+  font-weight: 650;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.serif {
+  font-family:
+    Songti SC,
+    STSong,
+    Georgia,
+    'Noto Serif CJK SC',
+    serif;
+}
+p {
+  line-height: 1.65;
+}
+.shell {
+  max-width: 1260px;
+  margin: auto;
+  padding: 0 4vw 24px;
+}
+.row,
+.brand,
+header,
+.actions,
+.side,
+.coins,
+.identity,
+.sideCards,
+.turn,
+.legend,
+.counter,
+.action,
+.choices,
+.sampleLine,
+.dialogHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row,
+header,
+.side,
+.turn,
+.counter,
+.dialogHead,
+.action,
+.sampleLine {
+  justify-content: space-between;
+}
+header {
+  min-height: 78px;
+  border-bottom: 1px solid #5a736b;
+}
+.brand svg {
+  width: 43px;
+  height: 43px;
+  flex: none;
+}
+.brand {
+  gap: 13px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.small,
+.en,
+.index,
+.num {
+  font:
+    12px/1.35 ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    monospace;
+}
+.en {
+  font-size: 10px;
+  color: var(--yellow);
+  letter-spacing: 0.2em;
+}
+.small {
+  color: var(--muted);
+}
+.actions {
+  gap: 9px;
+}
+.actions button,
+.outline {
+  font-weight: 500;
+  border: 1px solid #88a69a72;
+  font-size: 13px;
+  border-radius: 30px;
+  padding: 7px 15px;
+}
+.actions button:hover,
+.outline:hover {
+  background: #d2e7dd0a;
+}
+.turn {
+  padding: 17px 0 11px;
+}
+.turn .index {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.token {
+  background: #324e49;
+  color: var(--yellow);
+  border: 1px solid #63715d;
+  border-radius: 4px;
+  padding: 5px 9px;
+}
+.round {
+  font-size: 19px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.round b {
+  color: var(--yellow);
+}
+.rounds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rounds i {
+  width: 26px;
+  height: 4px;
+  border-radius: 4px;
+  background: #65827a;
+}
+.rounds i.hit {
+  background: #ecc77b;
+}
+.wind {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.wind svg {
+  width: 33px;
+  height: 32px;
+}
+.wind b {
+  color: var(--yellow);
+}
+.riverbank {
+  border-radius: 18px;
+  background: linear-gradient(90deg, #08252888, #164041, #08252888);
+  border: 1px solid #6c8c8144;
+  padding: 0 22px 2px;
+}
+.side {
+  min-height: 69px;
+  gap: 13px;
+}
+.identity {
+  gap: 10px;
+}
+.near {
+  color: var(--blue);
+}
+.far {
+  color: var(--red);
+}
+.identity svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.identity .tag {
+  color: var(--muted);
+  font-size: 12px;
+}
+.coins {
+  gap: 5px;
+  margin-left: 4px;
+}
+.coins i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.coins .full {
+  background: currentColor;
+  opacity: 1;
+}
+.counter {
+  gap: 18px;
+}
+.counter strong {
+  font:
+    700 27px Georgia,
+    serif;
+  color: var(--paper);
+}
+.sideCards {
+  gap: 5px;
+}
+.back {
+  display: block;
+  border-radius: 3px;
+  width: 19px;
+  height: 28px;
+  border: 1px solid #e79b84;
+  background: repeating-linear-gradient(45deg, #774741 0px 4px, #ad6350 4px 5px);
+  box-shadow: inset 0 0 0 2px #583a39;
+}
+.rivers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.lane {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d1bf8e88;
+  background: #efe4bb;
+  color: var(--ink);
+  border-radius: 11px;
+  text-align: center;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+}
+.lane .scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+}
+.lane .mapNo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  font-size: 11px;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+.mapNo .down {
+  font: 600 12px/1.6 system-ui;
+  color: #194646;
+  background: #fff8deaa;
+  padding: 0 7px;
+  border-radius: 12px;
+}
+.lane .stamp {
+  margin: auto 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+}
+.lane .name {
+  font-size: 29px;
+  letter-spacing: 0.18em;
+  font-weight: bold;
+  text-shadow: 0 1px 0 #fff9df;
+  line-height: 1.2;
+  text-indent: 0.18em;
+}
+.lane .benefit {
+  font-size: 12px;
+  background: var(--paper);
+  border: 1px solid #fdf4c9;
+  color: #334d40;
+  padding: 2px 10px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.lane .tally {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 24px 11px 11px;
+  background: #092a2be8;
+  min-height: 53px;
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+.tally b {
+  font:
+    700 27px/1 Georgia,
+    serif;
+}
+.tally .owner {
+  font-size: 12px;
+  color: #e9e7d2;
+  white-space: nowrap;
+}
+.lane .owner.near {
+  color: var(--blue);
+}
+.lane .owner.far {
+  color: var(--red);
+}
+.lane[aria-pressed='true'] {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.lane .note {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 16px;
+  background: #183930;
+  color: var(--yellow);
+  font: 700 12px/1.5 system-ui;
+  white-space: nowrap;
+}
+.tray {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 29%);
+  align-items: start;
+  gap: 24px;
+  padding: 22px 0 17px;
+}
+.hand {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  justify-content: start;
+}
+.card {
+  position: relative;
+  border: 1px solid #feefc4;
+  background: #f6ecd0;
+  color: #153638;
+  text-align: left;
+  padding: 5px 5px 9px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 0 #081e20,
+    0 14px 22px #02161566;
+  min-width: 0;
+}
+.card .art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+.art > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1.6;
+}
+.card .cost,
+.card .force {
+  position: absolute;
+  top: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  font:
+    700 17px Georgia,
+    serif;
+}
+.card .cost {
+  left: 6px;
+  border-radius: 50%;
+}
+.card .force {
+  right: 6px;
+  background: #963e2c;
+  border-radius: 6px 6px 14px 14px;
+}
+.card .copy {
+  display: grid;
+  gap: 5px;
+  padding: 9px 5px 0;
+}
+.card .copy b {
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+.card .copy span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.card[aria-pressed='true'] {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  background: #ffedb6;
+  transform: translateY(-5px);
+}
+.card:disabled {
+  filter: saturate(0.32);
+  background: #d4d1bc;
+}
+.card .locked {
+  color: #8e2d1d;
+  font-size: 12px;
+  font-weight: 600;
+}
+aside {
+  padding: 0 0 5px;
+}
+aside h2 {
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  margin: 0 0 8px;
+}
+aside p {
+  font-size: 13px;
+  color: #c8d8c9;
+  margin: 0 0 10px;
+}
+.action {
+  gap: 10px;
+}
+.primary {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+  background: #f7d688;
+  font-weight: 700;
+  color: #143433;
+}
+.primary:disabled {
+  background: #55726b;
+  color: #d6e2d8;
+}
+#pass {
+  min-width: 62px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+#undo {
+  font-size: 13px;
+}
+.record {
+  border-top: 1px solid #54706b;
+  padding: 15px 0;
+}
+.record h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--yellow);
+  white-space: nowrap;
+}
+#latest {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  color: #c5d9cb;
+  font-size: 13px;
+}
+footer {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.legend {
+  font-size: 12px;
+  gap: 6px;
+}
+dialog {
+  width: min(490px, 94vw);
+  max-height: 85dvh;
+  overflow: auto;
+  color: #1a3531;
+  background: #f7edcf;
+  padding: 27px;
+  border-radius: 12px;
+  border: 1px solid #ebddbc;
+}
+dialog::backdrop {
+  background: #051b19bd;
+  backdrop-filter: blur(5px);
+}
+dialog h2 {
+  font-size: 25px;
+}
+dialog p,
+dialog li {
+  font-size: 14px;
+  line-height: 1.75;
+}
+dialog p {
+  margin: 13px 0;
+}
+dialog ol {
+  padding-left: 1.35em;
+}
+dialog li + li {
+  margin-top: 8px;
+}
+.dialogHead {
+  border-bottom: 1px solid #cabd9b;
+  padding-bottom: 12px;
+}
+.dialogHead button {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.demoTable {
+  background: #fef8e4;
+  border: 1px solid #dcd0ac;
+  border-radius: 8px;
+  margin: 12px 0;
+  padding: 10px 14px;
+}
+.sampleLine {
+  font-size: 15px;
+  padding: 7px 0;
+}
+.sampleLine b {
+  font:
+    700 21px Georgia,
+    serif;
+}
+.demoTable .sampleLine + .sampleLine {
+  border-top: 1px solid #ded4b8;
+}
+.demoTable em {
+  font-style: normal;
+  color: #a43f23;
+}
+dialog .primary {
+  background: var(--ink);
+  color: var(--paper);
+  width: 100%;
+}
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.steps button {
+  border-radius: 6px;
+  padding: 4px 12px;
+  border: 1px solid #96b59c;
+}
+.steps button:disabled {
+  opacity: 0.5;
+}
+.steps .primary {
+  width: auto;
+}
+@media (min-width: 1600px) {
+  .shell {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .lane {
+    min-height: 265px;
+  }
+}
+@media (max-width: 1050px) {
+  .shell {
+    padding: 0 3vw 25px;
+  }
+  .tray {
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(225px, 31%);
+  }
+  .hand {
+    gap: 8px;
+  }
+  .card .copy b {
+    font-size: 15px;
+  }
+  .card .copy {
+    padding: 7px 2px 0;
+  }
+  .card .copy span {
+    font-size: 11px;
+  }
+  .riverbank {
+    padding: 0 15px;
+  }
+  .rivers {
+    gap: 10px;
+  }
+  .lane .note {
+    top: 46px;
+  }
+}
+@media (max-width: 880px) {
+  .shell {
+    max-width: 740px;
+  }
+  .tray {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    padding-top: 17px;
+  }
+  .tray aside {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr minmax(176px, 40%);
+    column-gap: 16px;
+    align-items: center;
+  }
+  .tray h2,
+  .tray p {
+    margin: 0;
+  }
+  .tray .action,
+  .tray .steps {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .hand {
+    width: 100%;
+  }
+  .lane {
+    min-height: 210px;
+  }
+  .lane .tally {
+    gap: 6px;
+    margin: 16px 7px 7px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button {
+    padding: 6px 10px;
+  }
+  .side {
+    min-height: 57px;
+  }
+  .lane .mapNo {
+    padding: 10px;
+  }
+  .sideCards {
+    gap: 3px;
+  }
+  .counter {
+    gap: 9px;
+  }
+  .wind {
+    gap: 6px;
+  }
+  .rounds i {
+    width: 15px;
+  }
+  #latest {
+    font-size: 12px;
+  }
+}
+@media (max-width: 610px) {
+  header {
+    min-height: 65px;
+  }
+  .brand .en,
+  .sideCards,
+  .rounds,
+  .identity .tag {
+    display: none;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  .actions button,
+  .outline {
+    font-size: 12px;
+    padding: 4px 10px;
+    min-height: 33px;
+  }
+  .turn {
+    padding: 12px 0;
+  }
+  .round {
+    font-size: 15px;
+  }
+  .turn,
+  .turn .index {
+    gap: 5px;
+  }
+  .wind {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .wind svg {
+    width: 23px;
+  }
+  .wind span {
+    display: grid;
+    justify-items: end;
+    gap: 0;
+  }
+  .turn .token {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .rivers {
+    gap: 7px;
+  }
+  .riverbank {
+    padding: 0 10px;
+    border-radius: 13px;
+  }
+  .lane {
+    min-height: 183px;
+    border-radius: 8px;
+  }
+  .lane .mapNo {
+    padding: 9px 7px;
+  }
+  .lane .name {
+    font-size: 22px;
+    letter-spacing: 0.1em;
+  }
+  .lane .benefit {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+  .lane .tally {
+    gap: 2px;
+    margin: 11px 5px 5px;
+    padding: 6px 4px;
+    min-height: 45px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lane .owner {
+    font-size: 10px;
+    grid-row: 2;
+    grid-column: 1/3;
+  }
+  .lane .tally b {
+    font-size: 19px;
+  }
+  .lane .note {
+    position: static;
+    transform: none;
+    align-self: center;
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+  .mapNo .down {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+  .identity {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .identity svg {
+    width: 26px;
+    height: 26px;
+  }
+  .coins {
+    gap: 4px;
+  }
+  .coins i {
+    width: 8px;
+    height: 8px;
+  }
+  .counter strong {
+    font-size: 21px;
+  }
+  .side {
+    gap: 6px;
+    min-height: 48px;
+  }
+  .side .small {
+    font-size: 11px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .tray {
+    gap: 13px;
+    padding: 14px 0;
+  }
+  .tray aside {
+    display: block;
+  }
+  .tray aside h2 {
+    font-size: 18px;
+  }
+  .tray aside p {
+    font-size: 12px;
+    margin: 4px 0 9px;
+  }
+  .action {
+    gap: 13px;
+  }
+  .primary {
+    min-height: 40px;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .card {
+    padding: 3px 3px 7px;
+    border-radius: 7px;
+  }
+  .card .art svg {
+    aspect-ratio: 1.1;
+  }
+  .card .cost,
+  .card .force {
+    width: 20px;
+    height: 20px;
+    font-size: 13px;
+    top: 3px;
+  }
+  .card .cost {
+    left: 3px;
+  }
+  .card .force {
+    right: 3px;
+  }
+  .card .copy b {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .card .copy span {
+    font-size: 11px;
+  }
+  .card .copy {
+    padding: 7px 3px 1px;
+  }
+  .card[aria-pressed='true'] {
+    outline-width: 2px;
+    outline-offset: 2px;
+    transform: translateY(-3px);
+  }
+  .hand {
+    gap: 7px;
+    grid-template-columns: repeat(var(--mobile), minmax(0, 1fr));
+  }
+  .record {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #latest {
+    flex-basis: 60%;
+    order: 3;
+    flex-grow: 1;
+  }
+  .record h3 {
+    display: none;
+  }
+  dialog {
+    padding: 19px;
+  }
+  .sampleLine {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .sampleLine b {
+    font-size: 18px;
+  }
+  footer .small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 410px) {
+  .hand {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card .art svg {
+    aspect-ratio: 2.55;
+  }
+  .lane {
+    min-height: 165px;
+  }
+  .legend {
+    display: none;
+  }
+  .actions button {
+    padding: 4px 8px;
+  }
+  .coins {
+    gap: 3px;
+  }
+  .lane .mapNo {
+    font-size: 10px;
+  }
+  .card .copy {
+    padding-top: 5px;
+  }
+  .card .copy b {
+    font-size: 14px;
+  }
+  .tray aside p {
+    line-height: 1.45;
+  }
+  .actions {
+    gap: 5px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  .side .small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .shell {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .riverbank {
+    padding: 0 7px;
+  }
+  .lane .name {
+    font-size: 19px;
+  }
+  .mapNo .down {
+    font-size: 9px;
+  }
+  .rivers {
+    gap: 5px;
+  }
+  .actions button {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .lane .mapNo {
+    gap: 4px;
+    padding: 6px 5px;
+  }
+  .identity {
+    gap: 5px;
+  }
+  .coins i {
+    width: 7px;
+    height: 7px;
+  }
+  .counter {
+    gap: 6px;
+  }
+  .turn .token {
+    font-size: 10px;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  .card .cost,
+  .card .force {
+    top: 2px;
+  }
+  .wind svg {
+    display: none;
+  }
+  .card .art svg {
+    aspect-ratio: 2.8;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .lane {
+    transition:
+      transform 0.13s,
+      filter 0.13s;
+  }
+  .lane:enabled:hover {
+    transform: translateY(-3px);
+  }
+  .lane[aria-pressed='true'] {
+    transform: translateY(-3px);
+  }
+}
+</style></head><body>
+<div class="shell"><header><div class="brand"><div id="flag"></div><div><h1>河口争渡</h1><div class="en">ESTUARY &nbsp; / &nbsp; 03</div></div></div>
+<div class="actions"><button id="help">玩法</button><button id="trial">试算</button><button id="again">重开</button></div></header>
+<main><div class="turn"><div class="index"><div class="round" id="period"></div><div class="rounds" id="segments"></div><span class="token" id="step"></span></div><div class="wind"><svg aria-hidden="true" viewBox="0 0 40 40"><g stroke="#ecd08a" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M4 14h18a5 5 0 1 0-5-5M9 20h20a6 6 0 1 0-4-10M5 26h14a5 5 0 1 1-5 5"/></g></svg><span id="wind"></span></div></div>
+<section class="riverbank" aria-label="三道河况">
+<div class="side far" id="theirs"></div>
+<div class="rivers" id="lanes"></div>
+<div class="side near" id="ours"></div>
+</section>
+<div class="tray">
+<section class="hand" id="hand" aria-label="我的手牌"></section>
+<aside>
+<h2 id="prompt" aria-live="polite"></h2><p id="detail"></p>
+<div id="playControls" class="action"><button id="pass">停手</button><button class="primary" id="go"></button></div>
+<div id="playback" class="steps" hidden><button id="prev">上一步</button><button id="next">下一步</button><button class="primary" id="leave">退出回放</button></div>
+</aside>
+</div>
+<div class="record row"><h3>河口手记</h3><div id="latest"></div><button class="outline" id="log">航程记录</button></div></main>
+<footer class="row"><span>圆符为费用，盾形为航力</span><span class="small" id="seed"></span></footer>
+</div>
+<dialog id="sheet" aria-labelledby="caption"><div class="dialogHead"><h2 id="caption"></h2><button id="cancel">关闭</button></div><div id="body"></div></dialog>
+<script id="data" type="application/json">
+{
+  "title": "河口争渡",
+  "seed": 2387,
+  "starts": [
+    [
+      "egret",
+      "stern",
+      "cove",
+      "drifter"
+    ],
+    [
+      "puffin",
+      "beacon",
+      "reach",
+      "swell"
+    ]
+  ],
+  "reserves": [
+    [
+      "sail",
+      "inlet"
+    ],
+    [
+      "pioneer",
+      "channel"
+    ]
+  ],
+  "crossings": [
+    {
+      "id": 0,
+      "name": "苇湾",
+      "short": "苇",
+      "tag": "苇滩",
+      "color": "#517b63"
+    },
+    {
+      "id": 1,
+      "name": "灯峡",
+      "short": "峡",
+      "tag": "岩岸",
+      "color": "#84634b"
+    },
+    {
+      "id": 2,
+      "name": "沙洲",
+      "short": "洲",
+      "tag": "浅滩",
+      "color": "#92773e"
+    }
+  ],
+  "winds": [
+    {
+      "name": "东南风",
+      "lane": 0
+    },
+    {
+      "name": "西北风",
+      "lane": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "egret",
+      "name": "白鹭引航",
+      "fee": 2,
+      "power": 3,
+      "lane": 0,
+      "art": 0,
+      "kind": "crew"
+    },
+    {
+      "id": "stern",
+      "name": "蓝舷掌舵",
+      "fee": 3,
+      "power": 4,
+      "lane": 1,
+      "art": 1,
+      "kind": "crew"
+    },
+    {
+      "id": "cove",
+      "name": "浅滩向导",
+      "fee": 1,
+      "power": 2,
+      "lane": 2,
+      "art": 2,
+      "kind": "crew"
+    },
+    {
+      "id": "drifter",
+      "name": "随波逐浪",
+      "fee": 1,
+      "power": 0,
+      "lane": -1,
+      "art": 3,
+      "kind": "tide"
+    },
+    {
+      "id": "sail",
+      "name": "长帆快船",
+      "fee": 4,
+      "power": 6,
+      "lane": 2,
+      "art": 4,
+      "kind": "crew"
+    },
+    {
+      "id": "inlet",
+      "name": "渡口领队",
+      "fee": 2,
+      "power": 3,
+      "lane": 1,
+      "art": 5,
+      "kind": "crew"
+    },
+    {
+      "id": "puffin",
+      "name": "青羽哨兵",
+      "fee": 2,
+      "power": 3,
+      "lane": 0,
+      "art": 0,
+      "kind": "crew"
+    },
+    {
+      "id": "beacon",
+      "name": "守塔人",
+      "fee": 3,
+      "power": 4,
+      "lane": 1,
+      "art": 1,
+      "kind": "crew"
+    },
+    {
+      "id": "reach",
+      "name": "沙桥向导",
+      "fee": 1,
+      "power": 2,
+      "lane": 2,
+      "art": 2,
+      "kind": "crew"
+    },
+    {
+      "id": "swell",
+      "name": "借潮东去",
+      "fee": 1,
+      "power": 0,
+      "lane": -1,
+      "art": 3,
+      "kind": "tide"
+    },
+    {
+      "id": "pioneer",
+      "name": "远帆双桅",
+      "fee": 4,
+      "power": 6,
+      "lane": 2,
+      "art": 4,
+      "kind": "crew"
+    },
+    {
+      "id": "channel",
+      "name": "湾口领队",
+      "fee": 2,
+      "power": 3,
+      "lane": 1,
+      "art": 5,
+      "kind": "crew"
+    }
+  ],
+  "fee": 5,
+  "hands": 2,
+  "count": 2,
+  "sample": {
+    "near": [
+      5,
+      2,
+      4
+    ],
+    "far": [
+      4,
+      3,
+      4
+    ],
+    "lift": 2,
+    "bonus": 1
+  }
+}
+</script>
+<script id="rules">
+function estuary(D) {
+  const deck = Object.fromEntries(D.cards.map((c) => [c.id, c]));
+  const card = (id) => deck[id];
+  const key = (seed, n) => (Math.imul(seed ^ 0x3cc17, n + 2383) >>> 0) % 32768;
+  function start(seed = D.seed) {
+    if (!Number.isSafeInteger(seed) || seed < 1 || seed > 999999) throw new Error('无效种子');
+    return {
+      seed,
+      round: 0,
+      turn: 0,
+      phase: 'plan',
+      hand: D.starts.map((a) => a.slice()),
+      fees: [D.fee, D.fee],
+      rows: [[], []],
+      logs: [],
+      seal: null,
+    };
+  }
+  function score(a, b) {
+    const flags = a.map((v, i) => Math.sign(v - b[i]));
+    return { flags, points: [flags.filter((f) => f > 0).length, flags.filter((f) => f < 0).length] };
+  }
+  function sample(on) {
+    const { near, far, lift, bonus } = D.sample,
+      ours = near.map((v, i) => v + Number(on && i === lift) * bonus);
+    return { ...score(ours, far), ours, theirs: far.slice() };
+  }
+  function value(id, lane, r) {
+    if (!id) return 0;
+    const c = card(id);
+    if (c.kind === 'tide') return D.winds[r].lane === lane ? 3 : 1;
+    return c.power + Number(c.lane === lane);
+  }
+  const totals = (s) =>
+    s.rows.map((a) =>
+      a.reduce(
+        (s, p) => {
+          s[p.lane] += p.gain;
+          return s;
+        },
+        [0, 0, 0],
+      ),
+    );
+  function legal(s, team, id, lane) {
+    return (
+      s.phase === 'plan' &&
+      Number.isInteger(lane) &&
+      lane >= 0 &&
+      lane < 3 &&
+      s.hand[team].includes(id) &&
+      card(id).fee <= s.fees[team]
+    );
+  }
+  function hint(s, id, lane) {
+    if (!legal(s, 0, id, lane)) return null;
+    const before = totals(s),
+      addition = value(id, lane, s.round);
+    before[0][lane] += addition;
+    return { gain: addition, points: before[0][lane], left: s.fees[0] - card(id).fee };
+  }
+  function reply(s) {
+    // The computer sees the public river and its own hand only.
+    const [mine, other] = totals(s);
+    let best = null,
+      hi = -Infinity;
+    for (const [j, id] of s.hand[1].entries())
+      for (let lane = 0; lane < 3; lane++) {
+        if (!legal(s, 1, id, lane)) continue;
+        const gain = value(id, lane, s.round),
+          gap = mine[lane] - other[lane];
+        const swing = Number(gap >= 0 && gain > gap) * 3 + Number(gap > 0 && gain === gap);
+        const save = s.turn === 0 && s.fees[1] - card(id).fee < 2 ? 1.45 : 0;
+        const tie = key(s.seed, 71 * j + 43 * lane + 11 * s.round + 5 * s.turn) / 32768;
+        const priority = swing + 0.39 * gain - 0.2 * card(id).fee - save + tie;
+        if (priority > hi) {
+          best = { id, lane };
+          hi = priority;
+        }
+      }
+    return best;
+  }
+  function play(s, action) {
+    if (action.type === 'lock' || action.type === 'pass') {
+      if (s.phase !== 'plan') return s;
+      const ours = action.type === 'pass' ? null : { id: action.id, lane: action.lane };
+      if (ours && !legal(s, 0, ours.id, ours.lane)) return s;
+      const theirs = reply(s);
+      return { ...s, phase: 'sealed', seal: [ours, theirs] };
+    }
+    if (action.type === 'show') {
+      if (s.phase !== 'sealed') return s;
+      const hand = s.hand.map((h) => h.slice()),
+        fees = s.fees.slice(),
+        rows = s.rows.map((a) => a.slice());
+      const event = { round: s.round, turn: s.turn, plays: [] };
+      for (const [team, pick] of s.seal.entries()) {
+        if (!pick) {
+          event.plays.push(null);
+          continue;
+        }
+        const { id, lane } = pick,
+          c = card(id),
+          gain = value(id, lane, s.round);
+        const move = { id, lane, gain, cost: c.fee };
+        hand[team].splice(hand[team].indexOf(id), 1);
+        fees[team] -= c.fee;
+        rows[team].push(move);
+        event.plays.push(move);
+      }
+      const next = { ...s, phase: 'shown', hand, fees, rows, seal: null };
+      event.fees = fees.slice();
+      event.totals = totals(next);
+      event.result = score(...event.totals);
+      next.logs = s.logs.concat(event);
+      return next;
+    }
+    if (action.type === 'next' && s.phase === 'shown') {
+      if (s.turn + 1 < D.count) return { ...s, phase: 'plan', turn: s.turn + 1 };
+      if (s.round + 1 === D.hands) return { ...s, phase: 'end' };
+      return {
+        ...s,
+        phase: 'plan',
+        round: s.round + 1,
+        turn: 0,
+        fees: [D.fee, D.fee],
+        hand: s.hand.map((a, i) => a.concat(D.reserves[i])),
+      };
+    }
+    return s;
+  }
+  function replay(seed, logs) {
+    let state = start(seed);
+    const timeline = [state];
+    for (const e of logs) {
+      const first = e.plays[0];
+      state = play(
+        state,
+        first ? { type: 'lock', id: first.id, lane: first.lane } : { type: 'pass' },
+      );
+      if (state.phase !== 'sealed') throw new Error('回放动作不合法');
+      timeline.push(state);
+      state = play(state, { type: 'show' });
+      timeline.push(state);
+      state = play(state, { type: 'next' });
+      timeline.push(state);
+    }
+    return timeline;
+  }
+  return { start, score, sample, card, value, totals, legal, hint, reply, play, replay };
+}
+</script>
+<script>
+const waveMark =
+  '<path d="M3 22q6-10 13-1t13-1q5-5 9-1M5 28q6-7 11-1t13-2q4-4 7-1" fill="none" stroke="currentColor" stroke-width="2.3"/>';
+function badge(k = 0) {
+  return `<svg aria-hidden="true" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" stroke="currentColor" fill="none"/><circle cx="21" cy="14" r="5.5" fill="currentColor"/>${waveMark}${k ? '<path d="M11 11l6 17m10-17-4 17" stroke="currentColor" opacity=".5"/>' : ''}</svg>`;
+}
+function panorama(n) {
+  const sky = ['#efdaa3', '#f6c19b', '#edd790'][n],
+    rear = ['#7a9c7d', '#9e7e68', '#b39463'][n],
+    rock = ['#3e6659', '#6b625a', '#997042'][n],
+    foreground = ['#1e4e45', '#394c48', '#5f5c3b'][n];
+  const cuts = [
+    'M0 96L51 110L102 138L126 151L69 165L144 194L66 238H0Z M390 104L304 115L248 153L317 166L291 178L362 209L390 218Z',
+    'M0 35L80 63L111 145L144 160L62 178L177 229H0Z M390 42L314 77L283 127L236 155L327 165L277 198L390 202Z',
+    'M0 111L63 93L135 138L75 158L24 174L125 189L172 234H0Z M390 122L365 108L280 136L235 156L345 163L270 199L390 229Z',
+  ][n];
+  const terrain = [
+    'M0 126L64 120L87 146L35 157L108 175L80 189L135 222H0Z M390 135L347 117L292 149L350 156L325 163L390 188Z',
+    'M0 45L53 81L93 148L46 164L81 187L39 190L159 235H0Z M390 69L336 80L316 144L283 150L355 171L301 203L390 186Z',
+    'M0 118L36 114L98 137L73 144L28 158L53 180L96 189L63 207L160 250H0Z M390 120L348 132L320 157L375 173L274 198L390 202Z',
+  ][n];
+  const reeds = Array.from(
+    { length: 20 },
+    (_, i) =>
+      `<path d="M${17 + i * 3} 181q-3 -17 ${(i % 5) - 7} ${-25 - (i % 7) * 2}" stroke="${foreground}" stroke-width="2" fill="none"/>`,
+  ).join('');
+  const water = Array.from(
+    { length: 26 },
+    (_, i) =>
+      `<path d="M${((i * 199 + 38) % 399) - 25} ${137 + i * 3.6}q12 -1 22 0t${(i % 4) * 6 + 10} 0" fill="none" stroke="#fff7cb" stroke-opacity=".6" stroke-width="1.4"/>`,
+  ).join('');
+  return `<svg class="scene" viewBox="0 0 390 250" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="dust${n}" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" opacity=".13" fill="#684320"/></pattern></defs>
+ <rect width="390" height="250" fill="${sky}"/><circle cx="${[268, 203, 109][n]}" cy="91" r="${[25, 32, 27][n]}" fill="#ffefd0"/>
+ <path d="M-8 88Q72 44 144 108T250 127L312 79L356 95L400 34V162H0Z" fill="${rear}" opacity=".5"/><path d="M0 81L89 128L113 109L180 137L252 119L297 123L400 83V160H0Z" fill="${rear}" opacity=".7"/>
+ <path d="M0 139H390V250H0Z" fill="${['#74a393', '#8faca3', '#839f8e'][n]}"/>${water}
+ <path d="${cuts}" fill="${rock}"/><path d="${terrain}" fill="${foreground}"/>
+ <path d="M0 231L75 192L136 220L194 242L351 197L398 186V253H0Z" fill="${foreground}" opacity=".76"/>
+ <path d="M112 59q6-8 13 0q4-7 11-5M248 65q4-5 8-1q4-6 10-5" fill="none" stroke="${foreground}" stroke-width="1.8" stroke-linecap="round"/>
+ ${n === 0 ? reeds : n === 1 ? '<path fill="#704335" d="M314 88l5-51h9l7 51z"/><path fill="#f3dbb2" d="M317 53h13l1 7h-15zM318 33h11v8h-11z"/><path fill="#4c4030" d="M313 34l11-8 11 8ZM316 41h16v3h-16z"/>' : '<path d="M82 151l27 4 21-5-9 11H88Z" fill="#65402b"/><path d="M106 121V153H89Z" fill="#fbedc7"/><path d="M109 124v27h15Z" fill="#c96942"/>'}
+ <rect width="390" height="250" fill="url(#dust${n})"/></svg>`;
+}
+function portrait(n) {
+  const sky = ['#9cc7ba', '#efb27c', '#e7d4a2', '#96bbb0', '#e7b58f', '#91afa2'][n];
+  const mark = [
+    '<path d="M45 64q27-8 35-33q13-18 22-7l-7 5q-9-2-9 12t14 15q-4 24-36 17l-19 1Z" fill="#fff2cb"/><path d="M58 65q10-2 26-20l-8 19Z" fill="#9da990"/><path d="M99 23l20 6-21 1z" fill="#af4d27"/><circle cx="96" cy="24" r="1.8" fill="#0a3b36"/><path d="M77 71v14h-7m15-14v14h7" fill="none" stroke="#6c452f" stroke-width="2"/>',
+    '<g transform="translate(80 53)"><circle r="28" fill="#eac27e" stroke="#623d2a" stroke-width="5"/><circle r="22" fill="none" stroke="#623d2a" stroke-width="2"/>' +
+      Array.from(
+        { length: 8 },
+        (_, i) =>
+          `<path transform="rotate(${i * 45})" d="M0 0V-35" stroke="#623d2a" stroke-width="4" stroke-linecap="round"/>`,
+      ).join('') +
+      '<circle r="8" fill="#35544b" stroke="#f4db98" stroke-width="3"/></g>',
+    '<path d="M18 90L56 69l69 6 35 19v10H0Z" fill="#5c7558"/><path d="M55 75l5-6 3-29h12l3 29 7 6Z" fill="#ffebbc"/><path d="M58 41h22l-3-12H61Z" fill="#d36240"/><path d="M55 30l13-10 15 10Z" fill="#173e37"/><path d="M64 33h10v6H64Z" fill="#fbe58f"/><path d="M76 34l69 7v5L75 38Z" fill="#ffefaa"/><path d="M62 49h14l1 7H62Z" fill="#bd593a"/>',
+    '<path d="M12 86C59 89 40 20 97 27Q120 30 121 55Q94 42 88 56Q76 78 141 81L147 97H0Z" fill="#225e5c"/><path d="M24 87q22-8 36-44Q71 22 93 25Q63 31 62 51T92 84Q67 74 56 67T24 87Z" fill="#daedd2"/><path d="M55 43q31-45 62-8q7 10 5 22q-8-19-16-11q-9-11-16 1q0-12-17-12Z" fill="#ffe9be"/>',
+    '<path d="M37 71L136 69L119 84H54Z" fill="#54382c"/><path d="M78 14V71M105 32V69" stroke="#663e28" stroke-width="3"/><path d="M75 17L46 62H75ZM81 24V62H102Z" fill="#fff1ca"/><path d="M108 36V65H126Z" fill="#a24131"/>',
+    '<path d="M18 70Q70 97 142 66L123 86H53Z" fill="#703d26"/><path d="M65 53q6-23 24-8l17 35H57Z" fill="#d07143"/><circle cx="78" cy="40" r="9" fill="#553321"/><path d="M53 39L74 23L101 37Z" fill="#fae7ae"/><path d="M35 22L118 90" stroke="#3e3826" stroke-width="4"/><path d="M69 59L87 54L105 75" fill="none" stroke="#f2cd91" stroke-width="5"/>',
+  ][n];
+  return `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="160" height="100" fill="${sky}"/><circle cx="99" cy="40" r="20" fill="#fdf2c6"/>
+ <path d="M0 48l39 5 13-8 30 18 64-18 14 7v30H0Z" fill="#78927d"/><path d="M0 68h160v32H0Z" fill="#528d82"/>
+ ${Array.from({ length: 10 }, (_, j) => `<path d="M${((j * 67) % 157) - 10} ${j * 2.9 + 70}h${12 + (j % 5) * 6}" stroke="#d9e7ca" stroke-width="1.4"/>`).join('')}${mark}
+ <path d="M14 96Q34 92 49 95T100 96T151 93" stroke="#e6c591" stroke-width="2" fill="none"/></svg>`;
+}
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($('data').textContent),
+  E = estuary(D);
+const lanes = D.crossings,
+  wind = (r) => D.winds[r],
+  who = ['白鹭社', '赤帆社'];
+let active = E.start(),
+  choice = '',
+  channel = -1,
+  frames = null,
+  cursor = 0,
+  boost = true;
+$('flag').innerHTML = badge();
+function side(s, k, count) {
+  const waiting = s.phase === 'sealed';
+  const fee = s.fees[k];
+  const hand =
+    k === 1
+      ? `<div class="sideCards" aria-label="对方剩 ${s.hand[1].length} 张手牌">${s.hand[1].map(() => '<i class="back"></i>').join('')}</div>`
+      : '<div class="legend">我的手牌 · ' + s.hand[0].length + ' 张</div>';
+  return `<div class="identity">${badge(k)}<b>${who[k]}</b><span class="tag">${k ? '对方' : '我方'}</span>
+ <div class="coins" aria-hidden="true">${Array.from({ length: D.fee }, (_, j) => `<i class="${j < fee ? 'full' : ''}"></i>`).join('')}</div><span class="small">${fee}/5 费</span></div>
+ <div class="counter">${waiting ? '<span class="tag">已封牌</span>' : hand}<span>${k ? '对方' : '我方'} <strong>${count}</strong> 道</span></div>`;
+}
+function tell(p) {
+  return p ? E.card(p.id).name + ' → ' + lanes[p.lane].name + ' +' + p.gain : '停手';
+}
+function phrase(ev) {
+  return '我方 ' + tell(ev.plays[0]) + '　/　对方 ' + tell(ev.plays[1]);
+}
+function render(focus = '') {
+  const s = frames ? frames[cursor] : active,
+    plan = s.phase === 'plan' && !frames;
+  const last = s.logs.at(-1),
+    sum = E.totals(s),
+    res = E.score(...sum),
+    w = wind(s.round);
+  $('seed').textContent = '局号 ' + s.seed + (frames ? ' · 回放' : '');
+  $('period').innerHTML = `第 <b>${s.round + 1}</b> / 2 回合`;
+  $('step').textContent = s.phase === 'end' ? '终局' : '第 ' + (s.turn + 1) + ' 手';
+  $('segments').innerHTML = [0, 1, 2, 3]
+    .map((i) => `<i class="${i <= s.round * 2 + s.turn ? 'hit' : ''}"></i>`)
+    .join('');
+  $('wind').innerHTML = `<b>${w.name}</b>　${lanes[w.lane].name}潮流牌 +3`;
+  $('theirs').innerHTML = side(s, 1, res.points[1]);
+  $('ours').innerHTML = side(s, 0, res.points[0]);
+  $('lanes').innerHTML = lanes
+    .map((l, i) => {
+      const f = res.flags[i],
+        owner = ['赤帆社', '未分胜负', '白鹭社'][1 + f];
+      const hint = plan && choice ? E.hint(s, choice, i) : null,
+        local = s.seal?.[0];
+      const tag = hint ? '预估 +' + hint.gain : local && local.lane === i ? '已封牌' : '';
+      return `<button class="lane" id="lane-${i}" data-lane="${i}" aria-pressed="${(plan && channel === i) || Boolean(local && local.lane === i)}" aria-label="${l.name}，我方 ${sum[0][i]}，对方 ${sum[1][i]}，${owner}，${tag}" ${plan ? '' : 'disabled'}>
+  ${panorama(i)}
+  <span class="mapNo"><span>0${i + 1}</span>${w.lane === i ? '<span class="down">顺风</span>' : ''}</span>
+  ${tag ? '<span class="note">' + tag + '</span>' : ''}
+  <span class="stamp"><span class="name serif">${l.name}</span><span class="benefit">${l.tag}</span></span>
+  <span class="tally"><b class="near">${sum[0][i]}</b><span class="owner ${f === 1 ? 'near' : f === -1 ? 'far' : ''}">${owner}</span><b class="far">${sum[1][i]}</b></span>
+  </button>`;
+    })
+    .join('');
+  $('hand').style.setProperty('--n', Math.max(s.hand[0].length, 4));
+  $('hand').style.setProperty('--mobile', s.hand[0].length > 4 ? 3 : Math.max(s.hand[0].length, 2));
+  $('hand').innerHTML = s.hand[0]
+    .map((id, i) => {
+      const c = E.card(id),
+        can = plan && c.fee <= s.fees[0],
+        costly = c.fee > s.fees[0];
+      const description = c.kind === 'crew' ? lanes[c.lane].name + '额外 +1' : '顺风 +3，其他 +1';
+      return `<button class="card" id="card-${id}" data-card="${id}" ${can ? '' : 'disabled'} aria-pressed="${choice === id || s.seal?.[0]?.id === id}" aria-label="${c.name}，${c.fee} 费，航力 ${c.power}，${description}${costly ? '，费用不足' : ''}">
+   <div class="art">${portrait(c.art)}<b class="cost">${c.fee}</b><b class="force">${c.power}</b></div>
+   <div class="copy"><b class="serif">${c.name}</b><span>${description}</span>${costly ? '<span class="locked">费用不足</span>' : ''}</div></button>`;
+    })
+    .join('');
+  $('latest').textContent = last ? phrase(last) : '比较三条水道的航力，占领更多水道的一方胜出。';
+  $('go').disabled = false;
+  $('pass').hidden = !plan;
+  $('playControls').hidden = !!frames;
+  $('playback').hidden = !frames;
+  let title, detail, go;
+  if (plan) {
+    const any = s.hand[0].some((id) => E.card(id).fee <= s.fees[0]);
+    const info = E.hint(s, choice, channel);
+    if (!any) {
+      title = '本手费用不足';
+      detail = '可以停手，等待对方揭牌。下一回合开始时费用重置。';
+    } else if (!choice) {
+      title = channel === -1 ? '挑一张手牌' : '投向' + lanes[channel].name;
+      detail = '选牌，再点一条水道。双方封牌后同时揭晓。每回合两手，共用 5 费。';
+    } else if (!info) {
+      title = E.card(choice).name;
+      detail = '请点一条水道。预估只计算自己的新牌，场上分数保持原值。';
+    } else {
+      title = E.card(choice).name + ' → ' + lanes[channel].name;
+      detail =
+        '航力 +' +
+        info.gain +
+        '，本方该道将有 ' +
+        info.points +
+        ' 点。揭牌后还剩 ' +
+        info.left +
+        ' 费。';
+    }
+    go = '封牌';
+    $('go').disabled = !info;
+  } else if (s.phase === 'sealed') {
+    title = '双方已封牌';
+    detail = '对方的牌和水道在揭牌后公开。此时尚未付费。';
+    go = '同时揭牌';
+  } else if (s.phase === 'shown') {
+    title = '第 ' + (s.round * 2 + s.turn + 1) + ' 手已揭晓';
+    detail = phrase(last);
+    go = s.turn === 0 ? '下一手' : s.round === 0 ? '换风向，补牌' : '查看终局';
+  } else if (s.phase === 'end') {
+    const [m, t] = res.points;
+    title = (m === t ? '平局' : m > t ? '白鹭社胜' : '赤帆社胜') + '　' + m + ' ∶ ' + t;
+    detail = '航力相同的水道无人占领。点“航程记录”复核每手，或按同一局号逐步回看。';
+    go = '回放这局';
+  } else {
+    title = '封牌前';
+    detail = '双方根据当时河况选牌和水道。';
+  }
+  $('go').textContent = go || '封牌';
+  $('prompt').textContent = frames
+    ? '回放 ' + (cursor + 1) + ' / ' + frames.length + ' · ' + title
+    : title;
+  $('detail').textContent = detail;
+  if (frames) {
+    $('prev').disabled = cursor === 0;
+    $('next').disabled = cursor === frames.length - 1;
+  }
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function act(a) {
+  if (frames) return;
+  const prior = active;
+  active = E.play(prior, a);
+  if (active === prior) return;
+  choice = '';
+  channel = -1;
+  render();
+}
+$('hand').onclick = (e) => {
+  const b = e.target.closest('[data-card]');
+  if (!b || b.disabled || frames || active.phase !== 'plan') return;
+  choice = b.dataset.card;
+  render(b.id);
+};
+$('lanes').onclick = (e) => {
+  const b = e.target.closest('[data-lane]');
+  if (!b || b.disabled || frames || active.phase !== 'plan') return;
+  channel = Number(b.dataset.lane);
+  render(b.id);
+};
+function beginReplay() {
+  if (!active.logs.length || active.phase === 'sealed') return;
+  const timeline = E.replay(active.seed, active.logs);
+  if (active.phase === 'shown') timeline.pop();
+  frames = timeline;
+  cursor = 0;
+  choice = '';
+  channel = -1;
+  render('next');
+}
+$('go').onclick = () => {
+  if (frames) return;
+  if (active.phase === 'end') {
+    beginReplay();
+    return;
+  }
+  if (active.phase === 'plan') {
+    act({ type: 'lock', id: choice, lane: channel });
+    return;
+  }
+  act({ type: active.phase === 'sealed' ? 'show' : 'next' });
+};
+$('pass').onclick = () => act({ type: 'pass' });
+$('prev').onclick = () => {
+  cursor = Math.max(0, cursor - 1);
+  render();
+};
+$('next').onclick = () => {
+  cursor = Math.min(cursor + 1, frames.length - 1);
+  render();
+};
+$('leave').onclick = () => {
+  frames = null;
+  cursor = 0;
+  render();
+};
+function show(title, content) {
+  $('caption').textContent = title;
+  $('body').innerHTML = content;
+  $('sheet').showModal();
+}
+$('cancel').onclick = () => $('sheet').close();
+$('help').onclick = () =>
+  show(
+    '争渡规则',
+    `<ol><li>你指挥白鹭社。两回合各出两手，每回合开始恢复到 5 费，第二回合再补两张手牌。费用不足可停手。</li>
+<li>点手牌，选一道河，再封牌。选中时可以改选。封牌后不能撤回，揭牌才扣费。电脑根据上一手的公开局势出牌。</li>
+<li>圆符为费用，盾形为基础航力。船员在标注的水道额外加 1。潮流牌在顺风水道加 3，其他水道只加 1。下一回合顺风从苇湾转至沙洲，已结算牌不变。</li>
+<li>每道左侧青色是我方，右侧珊瑚色为对方。四手后比较总航力，赢一道得一分，平手道双方都得零分。</li>
+<li>键盘可用 Tab 选择控件，按空格或回车确认。局号固定电脑的取舍，按相同动作可逐手重现。</li></ol>`,
+  );
+function demo() {
+  const t = E.sample(boost);
+  return `<p>独立试算局，只改变第三道的顺流修正，实战进度保持原样。</p>
+ <div class="demoTable">${lanes.map((l, j) => `<div class="sampleLine">${l.name} <b>${t.ours[j]} ∶ ${t.theirs[j]}</b><span>${['赤帆社', '平手', '白鹭社'][t.flags[j] + 1]}</span></div>`).join('')}
+ <div class="sampleLine">占道数 <b id="sampleScore">${t.points.join(' ∶ ')}</b><span>${boost ? '顺流 +1' : '无修正'}</span></div></div>
+ <button class="primary" id="flip">${boost ? '移除顺流' : '加入顺流'}</button>`;
+}
+$('trial').onclick = () => {
+  boost = true;
+  show('三道临界试算', demo());
+};
+$('again').onclick = () =>
+  show(
+    '重新开局',
+    `<p>重新开局会清除本局记录。还可以换个局号，观察对手怎样调整策略。</p><div class="steps"><button id="same">同一局号</button><button class="primary" id="fresh">换个局号</button></div>`,
+  );
+$('log').onclick = () => {
+  const s = frames ? frames[cursor] : active;
+  show(
+    '航程记录',
+    s.logs.length
+      ? s.logs
+          .map(
+            (
+              x,
+              i,
+            ) => `<div class="demoTable"><div class="sampleLine"><strong>第 ${i + 1} 手</strong><span>${wind(x.round).name}</span></div><p>${phrase(x)}</p>
+ <div class="sampleLine"><span>余费 ${x.fees.join(' ∶ ')}</span><span>占道 ${x.result.points.join(' ∶ ')}</span></div><div class="sampleLine">航力 <span>${x.totals[0].join(' / ')}　对　${x.totals[1].join(' / ')}</span></div></div>`,
+          )
+          .join('') +
+          (frames || active.phase === 'sealed'
+            ? ''
+            : '<button id="watch" class="primary">按手回放</button>')
+      : '<p>揭牌后会记录双方的出牌、水道、航力和余费。</p>',
+  );
+};
+$('body').onclick = (e) => {
+  const id = e.target.id;
+  if (id === 'flip') {
+    boost = !boost;
+    $('body').innerHTML = demo();
+    $('flip').focus();
+  }
+  if (id === 'same' || id === 'fresh') {
+    active = E.start(id === 'same' ? active.seed : (active.seed % 999999) + 1);
+    choice = '';
+    channel = -1;
+    frames = null;
+    cursor = 0;
+    $('sheet').close();
+    render();
+  }
+  if (id === 'watch') {
+    $('sheet').close();
+    beginReplay();
+  }
+};
+render();
+</script></body></html>

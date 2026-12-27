@@ -1,0 +1,1133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三个信封 · 月度预算练习</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.5 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #24382f;
+  background: #f7f7f0;
+  font-variant-numeric: tabular-nums;
+}
+:root {
+  --d: #203f35;
+  --muted: #59695e;
+  --paper: #fffef9;
+  --line: #d7dcd1;
+  --danger: #ad3325;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #bcc9bb;
+  background: var(--paper);
+  padding: 8px 14px;
+  border-radius: 8px;
+  min-height: 42px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #04756a;
+  outline-offset: 3px;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+.solid {
+  background: var(--d);
+  color: white;
+  border-color: var(--d);
+  font-weight: 600;
+}
+main {
+  width: min(1150px, 92vw);
+  margin: auto;
+  padding: 22px 0 35px;
+}
+header,
+.bar,
+.brand,
+.row,
+nav,
+.numbers,
+.filters,
+.ops,
+.transactions li,
+.desc,
+.category,
+.footer,
+.line,
+.choice,
+.tag,
+.chips,
+.help {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.bar,
+.row,
+.category,
+.transactions li,
+.footer,
+.line,
+.help {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid #cdd6cd;
+  padding: 0 0 19px;
+}
+.brand {
+  gap: 9px;
+}
+.brand strong {
+  font-size: 19px;
+}
+.brand svg {
+  width: 36px;
+  height: 34px;
+  flex: none;
+}
+.small,
+small {
+  font-size: 13px;
+  color: var(--muted);
+}
+nav button,
+.ops button,
+.filters select {
+  font-size: 13px;
+}
+button.link {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+  padding: 5px 8px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(33px, 4.2vw, 53px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 17px;
+}
+.bar {
+  padding: 29px 0 21px;
+  gap: 30px;
+}
+.numbers {
+  gap: 0;
+}
+.numbers > div {
+  padding: 0 30px;
+  border-left: 1px solid #cdd6cd;
+}
+.numbers div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.numbers > div:last-child {
+  padding-right: 0;
+}
+.numbers small {
+  display: block;
+  margin-bottom: 3px;
+}
+.numbers b {
+  font-weight: 550;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.amount span {
+  font-size: 0.64em;
+  padding-right: 4px;
+  font-weight: 450;
+}
+.eyebrow {
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  color: #456052;
+  font-weight: 620;
+  margin-bottom: 5px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.envelope {
+  border: 1px solid #dedfd4;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 0 21px 18px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.paper {
+  height: 96px;
+  background: var(--shade);
+  margin: 0 -21px 11px;
+  position: relative;
+  overflow: hidden;
+}
+.paper > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.paper .id {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font:
+    600 13px/1.2 ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--tone);
+}
+.stamp {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  transform: rotate(6deg);
+  width: 58px;
+  height: 66px;
+  border: 3px dashed var(--shade);
+  background: var(--paper);
+  box-shadow: 0 1px 1px #183d2029;
+  display: grid;
+  place-items: center;
+}
+.stamp svg {
+  width: 87%;
+  height: 87%;
+  background: var(--shade);
+}
+.category {
+  gap: 9px;
+}
+.category b {
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+.envelope .line {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+}
+.envelope .line button {
+  background: none;
+  border: 0;
+  min-height: 28px;
+  padding: 0;
+  color: var(--d);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+.track {
+  background: #e2e7dc;
+  border-radius: 9px;
+  height: 9px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.track i {
+  display: block;
+  background: var(--tone);
+  height: 100%;
+  border-radius: 9px;
+}
+.over .track i {
+  background: #bc4736;
+}
+.over .category b,
+.over .warn {
+  color: var(--danger);
+}
+.warn {
+  font-size: 12px;
+  color: #40624a;
+  line-height: 20px;
+}
+.action {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-block: 1px solid #c8d3c8;
+  padding: 15px 0;
+  margin: 23px 0;
+}
+#notice {
+  font-size: 14px;
+  line-height: 1.6;
+  flex: 1;
+  min-width: 235px;
+  color: #365845;
+}
+.ops,
+.filters {
+  gap: 7px;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(270px, 1fr);
+  gap: 42px;
+  align-items: start;
+}
+.filters select {
+  min-height: 36px;
+  padding: 6px 8px;
+}
+.transactions {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.transactions li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 13px 0;
+  border-top: 1px solid #e0e4d9;
+}
+.desc {
+  gap: 13px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.desc div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desc small {
+  display: block;
+  font-size: 12px;
+}
+.desc b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.date {
+  width: 43px;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  background: #edeee6;
+  border-radius: 8px;
+  padding: 6px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.date b {
+  font-size: 14px;
+  color: var(--d);
+}
+.sum {
+  text-align: right;
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.sum small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+.sum.plus {
+  color: #007451;
+}
+aside {
+  background: #edf0e6;
+  border-radius: 13px;
+  padding: 19px 22px;
+}
+aside .line {
+  gap: 7px;
+  padding: 11px 0;
+  font-size: 14px;
+}
+aside h3 {
+  margin-bottom: 8px;
+}
+aside .total {
+  border-block: 1px solid #ccd6c9;
+  margin: 4px 0 11px;
+}
+aside .total b {
+  font-size: 20px;
+}
+aside p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+aside .chips {
+  gap: 7px;
+  margin-top: 12px;
+}
+aside button {
+  font-size: 13px;
+  flex: 1;
+  min-width: 125px;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer code {
+  font-size: 12px;
+}
+dialog {
+  background: var(--paper);
+  border: 1px solid #bdcdbd;
+  padding: 25px;
+  border-radius: 14px;
+  color: var(--d);
+  width: min(440px, 94vw);
+  max-height: 88dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #142e24ab;
+  backdrop-filter: blur(3px);
+}
+dialog form {
+  display: grid;
+  gap: 14px;
+  margin: 10px 0 0;
+}
+dialog label {
+  font-size: 14px;
+  display: grid;
+  gap: 6px;
+}
+dialog input,
+dialog select {
+  width: 100%;
+  min-width: 0;
+}
+dialog .solid {
+  width: 100%;
+  min-height: 46px;
+}
+#error {
+  color: var(--danger);
+  font-size: 13px;
+}
+#error:empty {
+  display: none;
+}
+.hint {
+  padding: 10px 13px;
+  background: #edf1e8;
+  font-size: 13px;
+  border-radius: 6px;
+  line-height: 1.75;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 920px) {
+  .numbers > div {
+    padding: 0 17px;
+  }
+  .envelope {
+    padding: 0 14px 14px;
+  }
+  .paper {
+    height: 82px;
+    margin: 0 -14px 10px;
+  }
+  .stamp {
+    height: 56px;
+    width: 49px;
+  }
+  .category b {
+    font-size: 21px;
+  }
+  .envelope .line {
+    font-size: 12px;
+  }
+  .numbers b {
+    font-size: 19px;
+  }
+  .sheet {
+    gap: 24px;
+  }
+  .hero {
+    gap: 12px;
+  }
+  .bar {
+    gap: 18px;
+  }
+  .action {
+    gap: 10px;
+  }
+}
+@media (max-width: 770px) {
+  main {
+    width: 92vw;
+  }
+  .bar {
+    display: grid;
+    gap: 13px;
+    padding-top: 19px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .envelope {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px 0 0;
+  }
+  .paper {
+    height: 100%;
+    margin: 0;
+    min-height: 116px;
+  }
+  .paper .id {
+    top: 7px;
+    left: 10px;
+    font-size: 11px;
+  }
+  .stamp {
+    top: 30px;
+    left: 22px;
+  }
+  .inner {
+    padding: 10px 0;
+  }
+  .track {
+    height: 7px;
+    margin: 7px 0;
+  }
+  .sheet {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .row {
+    gap: 8px;
+  }
+  .small,
+  .brand span {
+    font-size: 12px;
+  }
+  .action {
+    margin: 16px 0;
+  }
+  nav {
+    gap: 4px;
+  }
+  .ops button,
+  .filters select {
+    font-size: 13px;
+  }
+  .numbers {
+    justify-content: flex-start;
+  }
+  .numbers b {
+    font-size: 18px;
+  }
+  .numbers small {
+    font-size: 12px;
+  }
+  .ops {
+    width: 100%;
+  }
+  .ops button {
+    flex: 1;
+    padding: 6px 8px;
+  }
+  .sheet .row h2 {
+    font-size: 18px;
+  }
+  .filters select {
+    padding: 5px 6px;
+  }
+  .envelope .line {
+    font-size: 13px;
+  }
+  .warn {
+    font-size: 12px;
+  }
+  header {
+    padding-bottom: 12px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  .brand strong {
+    font-size: 18px;
+  }
+  nav button {
+    padding: 6px 11px;
+  }
+  .brand small {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .numbers {
+    justify-content: space-between;
+  }
+  .numbers > div {
+    padding: 0 11px;
+  }
+  .numbers b {
+    font-size: 16px;
+  }
+  .numbers small {
+    font-size: 11px;
+  }
+  .envelope {
+    gap: 10px;
+    grid-template-columns: 72px 1fr;
+    padding-right: 12px;
+  }
+  .paper .id {
+    font-size: 10px;
+  }
+  .stamp {
+    left: 12px;
+  }
+  .category b {
+    font-size: 20px;
+  }
+  .category h3 {
+    font-size: 16px;
+  }
+  .envelope .line {
+    font-size: 12px;
+  }
+  .ops button {
+    font-size: 12px;
+  }
+  .filters {
+    gap: 4px;
+  }
+  .filters select {
+    font-size: 12px;
+  }
+  .desc {
+    gap: 8px;
+  }
+  .transactions li {
+    gap: 6px;
+  }
+  .sum {
+    font-size: 14px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .footer {
+    font-size: 12px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}
+@media (max-width: 348px) {
+  .numbers b {
+    font-size: 14px;
+  }
+  .numbers > div {
+    padding: 0 9px;
+  }
+  .envelope {
+    grid-template-columns: 58px 1fr;
+  }
+  .stamp {
+    left: 8px;
+    width: 42px;
+    height: 50px;
+  }
+  .envelope .line {
+    font-size: 11px;
+  }
+  nav button {
+    padding: 6px 7px;
+  }
+  .desc b {
+    font-size: 13px;
+  }
+}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 38 34" aria-hidden="true"><rect x="5" y="1" width="32" height="22" rx="4" fill="#dba048"/><rect x="2" y="7" width="32" height="24" rx="4" fill="#284938"/><path d="M4 9l14 12L32 9" fill="none" stroke="#f2f9eb" stroke-width="2"/></svg><strong>三个信封</strong><small>月度预算练习</small></div>
+<nav><button class="link" id="reset">重置</button><button id="undo" disabled>撤销上一步</button></nav></header>
+<div class="bar"><div><div class="eyebrow">04 月　/　本月预算还剩</div><h1 class="amount" id="remaining"></h1></div><div class="numbers">
+<div><small>预算总额</small><b id="limit"></b></div><div><small>净支出</small><b id="used"></b></div><div><small>预算外余额</small><b id="buffer"></b></div></div></div>
+<section class="hero" id="envelopes" aria-label="三项分类额度"></section>
+<div class="action"><p id="notice" role="status">日用超出 ¥15.75。可以从其他信封调拨额度，再核对预算总额。</p>
+<div class="ops"><button id="shift" class="solid">调拨额度</button><button id="add">记一笔</button><button id="return">登记退款</button></div></div>
+<div class="sheet"><section>
+<div class="row"><h2>本月流水</h2><div class="filters"><select id="bucket" aria-label="按信封筛选"></select><select id="kind" aria-label="按类型筛选"><option value="">全部类型</option><option value="spend">支出</option><option value="income">收入</option><option value="refund">退款</option><option value="transfer">调拨</option></select></div></div>
+<ul id="items" class="transactions"></ul></section>
+<aside><h3>余额怎么来的？</h3><div id="formula"></div><p>调拨只改变分类额度。额外收入留在预算外，退款退回原支出的信封。这里使用虚构数据，只在本页试算。</p><div class="chips"><button id="testTransfer">餐饮 → 交通 ¥50</button><button id="testRefund">重放退款 R01</button></div></aside>
+</div>
+<div class="footer"><span>练习账本　·　页面刷新后恢复起始样例</span><code>APR / 2026　 CNY</code></div>
+<dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="link" id="close">关闭</button></div><form id="form"></form></dialog></main>
+<script type="application/json" id="input">
+{
+  "title": "三个信封的月度预算",
+  "period": "2026-04",
+  "units": "CNY/100",
+  "opening": 120000,
+  "buckets": [
+    {
+      "id": "food",
+      "name": "餐饮",
+      "amount": 60000,
+      "color": "#f5c66c",
+      "ink": "#724213"
+    },
+    {
+      "id": "ride",
+      "name": "交通",
+      "amount": 25000,
+      "color": "#90d0bf",
+      "ink": "#0f574b"
+    },
+    {
+      "id": "life",
+      "name": "日用",
+      "amount": 15000,
+      "color": "#c2b3e9",
+      "ink": "#4b397e"
+    }
+  ],
+  "items": [
+    {
+      "id": "E01",
+      "day": 2,
+      "kind": "spend",
+      "to": "food",
+      "value": 24000,
+      "label": "月初餐券"
+    },
+    {
+      "id": "E02",
+      "day": 4,
+      "kind": "spend",
+      "to": "ride",
+      "value": 12000,
+      "label": "通勤月票"
+    },
+    {
+      "id": "E03",
+      "day": 6,
+      "kind": "spend",
+      "to": "life",
+      "value": 8150,
+      "label": "台灯和灯泡"
+    },
+    {
+      "id": "I01",
+      "day": 8,
+      "kind": "income",
+      "value": 20000,
+      "label": "练习收入"
+    },
+    {
+      "id": "E04",
+      "day": 9,
+      "kind": "spend",
+      "to": "ride",
+      "value": 4575,
+      "label": "周末车票"
+    },
+    {
+      "id": "E05",
+      "day": 11,
+      "kind": "spend",
+      "to": "life",
+      "value": 8425,
+      "label": "洗护用品"
+    }
+  ],
+  "refund": {
+    "id": "R01",
+    "day": 13,
+    "kind": "refund",
+    "of": "E01",
+    "value": 4000,
+    "label": "退两张餐券"
+  },
+  "example": {
+    "id": "T01",
+    "day": 14,
+    "kind": "transfer",
+    "from": "food",
+    "to": "ride",
+    "value": 5000,
+    "label": "交通补充"
+  }
+}
+</script><script id="book">
+function pocket(D) {
+  const ids = D.buckets.map((x) => x.id);
+  const amount = (s) => {
+    if (!/^(?:0|[1-9]\d{0,5})(\.\d{1,2})?$/.test(String(s).trim()))
+      throw Error('金额请填正数，最多两位小数。');
+    const [whole, fraction = ''] = String(s).trim().split('.');
+    const v = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    if (v <= 0) throw Error('请输入大于 0 的金额。');
+    return v;
+  };
+  function evaluate(log) {
+    const book = Object.fromEntries(D.buckets.map((x) => [x.id, { ...x, net: 0 }]));
+    const receipts = new Map(),
+      seen = new Map();
+    let income = 0,
+      cash = D.opening,
+      spend = 0,
+      refund = 0;
+    function require(ok, message) {
+      if (!ok) throw Error(message);
+    }
+    for (const e of log) {
+      require(typeof e.id === 'string' && /^[A-Z][A-Z0-9_-]{1,15}$/.test(e.id), '编号格式有误。');
+      require(Number.isSafeInteger(e.value) &&
+        e.value > 0 &&
+        e.value <= 99999999, '金额超出练习范围。');
+      require(!seen.has(e.id), '编号已存在。');
+      seen.set(e.id, e);
+      if (e.kind === 'transfer') {
+        require(ids.includes(e.from) &&
+          ids.includes(e.to) &&
+          e.from !== e.to, '请选择两个不同的信封。');
+        const src = book[e.from];
+        require(src.amount - src.net >= e.value, '调出额度超过这个信封的可用余额。');
+        src.amount -= e.value;
+        book[e.to].amount += e.value;
+      } else if (e.kind === 'income') {
+        income += e.value;
+        cash += e.value;
+      } else if (e.kind === 'spend') {
+        require(ids.includes(e.to), '找不到收支分类。');
+        book[e.to].net += e.value;
+        spend += e.value;
+        cash -= e.value;
+        receipts.set(e.id, { category: e.to, remaining: e.value });
+      } else if (e.kind === 'refund') {
+        const ref = receipts.get(e.of);
+        require(ref, '原支出编号不存在。');
+        require(ref.remaining >= e.value, '退款超出原支出的未退金额。');
+        ref.remaining -= e.value;
+        book[ref.category].net -= e.value;
+        cash += e.value;
+        refund += e.value;
+      } else throw Error('未支持的练习事件。');
+    }
+    const buckets = ids.map((id) => ({ ...book[id], left: book[id].amount - book[id].net }));
+    const limit = buckets.reduce((n, x) => n + x.amount, 0),
+      used = spend - refund;
+    return { buckets, receipts, limit, used, left: limit - used, cash, spend, income, refund };
+  }
+  function append(log, e) {
+    const previous = log.find((item) => item.id === e.id);
+    if (previous) {
+      if (
+        e.kind === 'refund' &&
+        previous.kind === 'refund' &&
+        e.of === previous.of &&
+        e.value === previous.value
+      )
+        return log;
+      throw Error('编号已用于其他记录，请检查后重试。');
+    }
+    const next = log.concat({ ...e });
+    evaluate(next);
+    return next;
+  }
+  const initial = () => [...D.items, D.refund].map((x) => ({ ...x }));
+  return { amount, evaluate, append, initial };
+}
+</script><script>
+const $ = (id) => document.getElementById(id),
+  D = JSON.parse($('input').textContent),
+  P = pocket(D);
+let log = P.initial(),
+  mode = '',
+  serial = 1;
+const count = log.length;
+const money = (n) =>
+  (n < 0 ? '−' : '') +
+  '¥' +
+  (Math.abs(n) / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const type = { spend: '支出', income: '收入', refund: '退款', transfer: '调拨' };
+const group = (id) => D.buckets.find((b) => b.id === id)?.name || '预算外';
+const options = D.buckets.map((x) => '<option value="' + x.id + '">' + x.name + '</option>').join('');
+$('bucket').innerHTML = '<option value="">全部信封</option>' + options;
+const pict = [
+  '<path d="M5 23H39Q36 38 22 38Q8 38 5 23Z" fill="currentColor"/><path d="M12 17Q8 11 14 6M21 17Q17 11 23 6M30 17Q26 11 32 6M12 39H32" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  '<rect x="8" y="6" width="28" height="31" rx="7" fill="currentColor"/><path d="M12 12H32V23H12Z" fill="#e2f2d7"/><path d="M13 39V35M31 39V35" stroke="currentColor" stroke-width="5"/><circle cx="15" cy="29" r="2.4" fill="#cff3e3"/><circle cx="29" cy="29" r="2.4" fill="#cff3e3"/>',
+  '<path d="M8 15H36L39 39H5Z" fill="currentColor"/><path d="M15 18V11a7 7 0 0 1 14 0V18" stroke="currentColor" stroke-width="3" fill="none"/><path d="M16 23q6 9 12 0" fill="none" stroke="#eee7f8" stroke-width="2"/>',
+];
+function cards(s) {
+  $('envelopes').innerHTML = s.buckets
+    .map((x, k) => {
+      const percent = x.amount ? (x.net * 100) / x.amount : 0;
+      const excessive = x.left < 0;
+      return `<article id="box-${x.id}" class="envelope ${excessive ? 'over' : ''}" style="--shade:${x.color};--tone:${x.ink}">
+ <div class="paper" aria-hidden="true"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><path fill="#ffffff4a" d="M0 0H300L161 79Q150 84 139 79Z"/><path d="M-1 6L139 79Q150 86 161 79L301 6M0 96L97 58M300 96L203 58" stroke="${x.ink}" stroke-opacity=".22" stroke-width="1.6" fill="none"/></svg><span class="id">NO. 0${k + 1}</span>
+ <div class="stamp" style="color:${x.ink}"><svg viewBox="0 0 44 44">${pict[k]}</svg></div></div>
+ <div class="inner"><div class="category"><h3>${x.name}</h3><b id="balance-${x.id}">${money(x.left)}</b></div>
+ <div class="line"><span>已用 ${money(x.net)}</span><span>额度 ${money(x.amount)}</span></div>
+ <div class="track" role="img" aria-label="${x.name} 已用 ${percent.toFixed(1)}%"><i style="width:${Math.min(100, percent)}%"></i></div>
+ <div class="line"><span class="warn">${excessive ? '! 超支 ' + money(-x.left) : '剩余 ' + (x.amount ? 100 - percent : 0).toFixed(1) + '%'}</span><button data-see="${x.id}" aria-label="查看${x.name}明细">看明细</button></div></div></article>`;
+    })
+    .join('');
+}
+function transactions() {
+  const kind = $('kind').value,
+    b = $('bucket').value,
+    s = P.evaluate(log);
+  const items = [...log]
+    .reverse()
+    .filter(
+      (e) =>
+        (!kind || e.kind === kind) &&
+        (!b || e.to === b || e.from === b || s.receipts.get(e.of)?.category === b),
+    );
+  $('items').innerHTML =
+    items
+      .map((e) => {
+        const transfer = e.kind === 'transfer',
+          plus = ['refund', 'income'].includes(e.kind);
+        const label = transfer ? group(e.from) + ' → ' + group(e.to) : e.label;
+        const hint = transfer
+          ? '调整额度'
+          : group(e.to || s.receipts.get(e.of)?.category) + (e.of ? ' · 关联 ' + e.of : '');
+        return `<li data-id="${e.id}"><div class="desc"><div class="date"><b>${String(e.day).padStart(2, '0')}</b>04 月</div><div><b>${label}</b><small>${hint}　${e.id}</small></div></div>
+  <div class="sum ${plus ? 'plus' : ''}">${transfer ? '' : plus ? '+' : '−'}${money(e.value)}<small>${type[e.kind]}</small></div></li>`;
+      })
+      .join('') || '<li>没有符合筛选条件的流水。</li>';
+}
+function render(message) {
+  const s = P.evaluate(log);
+  $('remaining').innerHTML = '<span>¥</span>' + money(s.left).replace('¥', '');
+  $('limit').textContent = money(s.limit);
+  $('used').textContent = money(s.used);
+  $('buffer').textContent = money(D.opening + s.income - s.limit);
+  $('undo').disabled = log.length === count;
+  $('formula').innerHTML = [
+    ['月初余额', D.opening],
+    ['＋ 本月收入', s.income],
+    ['− 支出合计', s.spend],
+    ['＋ 已退回', s.refund],
+    ['账面余额', s.cash],
+  ]
+    .map(
+      ([t, a], i) =>
+        `<div class="line ${i === 4 ? 'total' : ''}"><span>${t}</span><b id="f-${i}">${money(a)}</b></div>`,
+    )
+    .join('');
+  cards(s);
+  transactions();
+  if (message) $('notice').textContent = message;
+}
+function commit(e) {
+  const next = P.append(log, e);
+  if (next === log) {
+    render('退款 ' + e.id + ' 已入账，本次未重复计入。');
+    return;
+  }
+  log = next;
+  serial++;
+  $('bucket').value = '';
+  $('kind').value = '';
+  render(
+    type[e.kind] +
+      ' ' +
+      money(e.value) +
+      ' 已记录。' +
+      (e.kind === 'transfer' ? '总预算保持 ' + money(P.evaluate(log).limit) + '。' : ''),
+  );
+}
+const wrapper = (html) =>
+  html +
+  '<p role="alert" id="error"></p><button class="solid" id="apply" type="submit">确认记录</button>';
+const input = '通过本页模拟，金额按元输入，保留两位小数。';
+function open(kind) {
+  mode = kind;
+  let block = '';
+  const books = P.evaluate(log);
+  if (kind === 'transfer') {
+    $('heading').textContent = '调拨信封额度';
+    block =
+      '<label>调出<select name="from">' +
+      options +
+      '</select></label><label>调入<select name="to">' +
+      options +
+      '</select></label>';
+  } else if (kind === 'refund') {
+    $('heading').textContent = '原路退款';
+    block =
+      '<label>原支出<select name="of">' +
+      [...books.receipts]
+        .map(
+          ([id, x]) =>
+            '<option value="' +
+            id +
+            '">' +
+            id +
+            ' · ' +
+            group(x.category) +
+            ' 可退 ' +
+            money(x.remaining) +
+            '</option>',
+        )
+        .join('') +
+      '</select></label>' +
+      '<label>退款编号<input required maxlength="16" name="refundId" value="R' +
+      String(serial + 1).padStart(2, '0') +
+      '" autocomplete="off"></label>';
+  } else {
+    $('heading').textContent = '添加一笔练习流水';
+    block =
+      '<label>类型<select name="type"><option value="spend">支出</option><option value="income">收入</option></select></label><label id="selectBucket">信封<select name="to">' +
+      options +
+      '</select></label>';
+  }
+  $('form').innerHTML = wrapper(
+    block +
+      '<label>金额（元）<input inputmode="decimal" name="value" autocomplete="off" required value="' +
+      (kind === 'transfer' ? '50.00' : '') +
+      '"></label><p class="hint" id="hint">' +
+      input +
+      '</p>',
+  );
+  const fields = $('form').elements;
+  if (kind === 'transfer') fields.namedItem('to').value = 'ride';
+  if (kind === 'entry')
+    fields.namedItem('type').onchange = () => {
+      const additional = fields.namedItem('type').value === 'income';
+      $('selectBucket').hidden = additional;
+      $('hint').textContent = additional ? '本笔收入留在预算外，不更改已分配额度。' : input;
+    };
+  if (kind === 'refund')
+    $('hint').textContent = '同一编号、原支出与金额只生效一次。可试填 R01、E01 和 40 元。';
+  $('panel').showModal();
+}
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  try {
+    const raw = Object.fromEntries(new FormData(e.currentTarget)),
+      value = P.amount(raw.value);
+    const n = {
+      id: 'L' + String(serial).padStart(3, '0'),
+      day: 15,
+      kind: mode === 'entry' ? raw.type : mode,
+      value,
+    };
+    if (n.kind === 'spend') {
+      n.to = raw.to;
+      n.label = '练习支出';
+    }
+    if (n.kind === 'income') n.label = '练习收入';
+    if (n.kind === 'refund') {
+      n.id = raw.refundId.trim().toUpperCase();
+      if (!/^R[A-Z0-9_-]{1,15}$/.test(n.id))
+        throw Error('退款编号以 R 开头，后接 1 至 15 位英文字母、数字、下划线或短横线。');
+      n.of = raw.of;
+      n.label = '练习退款';
+    }
+    if (n.kind === 'transfer') {
+      n.from = raw.from;
+      n.to = raw.to;
+    }
+    commit(n);
+    $('panel').close();
+  } catch (err) {
+    $('error').textContent = err.message;
+  }
+};
+$('close').onclick = () => $('panel').close();
+$('add').onclick = () => open('entry');
+$('return').onclick = () => open('refund');
+$('shift').onclick = () => open('transfer');
+$('testRefund').onclick = () => commit(D.refund);
+$('testTransfer').onclick = () => {
+  try {
+    commit({ ...D.example, id: 'T' + String(serial).padStart(3, '0') });
+  } catch (e) {
+    $('notice').textContent = e.message;
+  }
+};
+$('undo').onclick = () => {
+  if (log.length > count) {
+    log = log.slice(0, -1);
+    render('上一步已撤销，预算与余额已重新计算。');
+  }
+};
+$('reset').onclick = () => {
+  log = P.initial();
+  serial = 1;
+  $('kind').value = '';
+  $('bucket').value = '';
+  render('已恢复月初配置、六笔收支与一笔退款。');
+};
+$('kind').onchange = $('bucket').onchange = transactions;
+$('envelopes').onclick = (e) => {
+  const button = e.target.closest('[data-see]');
+  if (!button) return;
+  $('bucket').value = button.dataset.see;
+  $('kind').value = '';
+  transactions();
+  $('bucket').focus();
+};
+render();
+</script></body></html>

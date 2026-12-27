@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮辐为什么会倒转？ · 采样实验</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eef1ea;
+  color: #14303a;
+  font:
+    15px/1.5 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #acbeb7;
+  background: #fafbf7;
+  border-radius: 7px;
+  padding: 9px 15px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+button[aria-pressed='true'],
+.dark {
+  color: #fff;
+  background: #123840;
+  border-color: #123840;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b25528;
+  outline-offset: 3px;
+}
+input[type='range'] {
+  accent-color: #057561;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #057561;
+}
+main {
+  margin: 0 auto;
+  padding: 22px 0 48px;
+  width: min(1080px, 94vw);
+}
+header,
+.row,
+.mode,
+.line,
+footer,
+.control,
+.cell,
+.legend,
+.exports,
+label,
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.row,
+footer {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 17px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 18px;
+}
+h1,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.mode {
+  gap: 7px;
+}
+.mode button {
+  font-size: 13px;
+  min-height: 38px;
+  padding: 8px 13px;
+}
+.frame {
+  background: #fbfcf9;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #cad6cc;
+}
+canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+}
+section {
+  padding: 14px 22px;
+  border-top: 1px solid #c8d7cd;
+}
+.transport {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+}
+.transport button {
+  min-width: 86px;
+}
+.transport output {
+  font:
+    600 14px ui-monospace,
+    Menlo,
+    monospace;
+}
+.row {
+  margin-top: 13px;
+}
+.control {
+  gap: 8px;
+}
+.control button {
+  font-size: 14px;
+}
+.legend,
+label {
+  font-size: 13px;
+  gap: 7px;
+}
+.legend {
+  color: #48615d;
+}
+.readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 16px 0;
+}
+.cell {
+  border-left: 1px solid #9bb3ab;
+  padding-left: 19px;
+  gap: 4px;
+  align-items: start;
+  flex-direction: column;
+}
+.cell:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.cell span {
+  font-size: 13px;
+  color: #4b6969;
+}
+.cell b {
+  font-size: 22px;
+}
+.cell output {
+  font-weight: 650;
+}
+footer {
+  border-top: 1px solid #c2d2c6;
+  padding-top: 15px;
+}
+.exports {
+  gap: 8px;
+}
+.exports button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+#message {
+  font-size: 13px;
+  color: #375952;
+  max-width: 420px;
+}
+#cue {
+  padding: 12px 16px;
+  background: #e3e9df;
+  border-radius: 7px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: #375952;
+}
+details {
+  margin-top: 22px;
+}
+details p {
+  margin-top: 8px;
+  font-size: 14px;
+  max-width: 760px;
+}
+@media (max-width: 700px) {
+  main {
+    width: 94vw;
+    padding-top: 14px;
+  }
+  section {
+    padding: 12px;
+  }
+  header {
+    gap: 11px;
+  }
+  .transport {
+    gap: 8px;
+  }
+  .transport button {
+    min-width: 61px;
+  }
+  .transport output {
+    font-size: 12px;
+  }
+  .mode button {
+    padding: 7px 11px;
+  }
+  .control button {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 37px;
+  }
+  .control {
+    gap: 5px;
+  }
+  .row {
+    gap: 10px;
+  }
+  .cell {
+    padding-left: 10px;
+  }
+  .cell span {
+    font-size: 12px;
+  }
+  .cell b {
+    font-size: 19px;
+  }
+  .readout {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .cell:nth-child(3) {
+    border: 0;
+    padding-left: 0;
+  }
+  .exports button {
+    padding: 8px 11px;
+  }
+  .legend {
+    font-size: 12px;
+  }
+  #message {
+    font-size: 12px;
+  }
+}
+@media (max-width: 395px) {
+  .transport {
+    grid-template-columns: auto 1fr;
+  }
+  .transport output {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .control button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .exports button {
+    font-size: 12px;
+  }
+  .mode {
+    gap: 6px;
+  }
+  #cue {
+    padding: 10px 12px;
+  }
+}
+</style></head><body><main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#14303a" stroke-width="5"/><circle cx="16" cy="16" r="4" fill="#14303a"/><circle cx="16" cy="4" r="4" fill="#d84f31"/></svg><h1>转速与采样频率</h1></div>
+<div class="mode" aria-label="播放方式"><button data-rate="auto" aria-pressed="true">完整教学</button><button data-rate="10" aria-pressed="false">10 Hz</button><button data-rate="20" aria-pressed="false">20 Hz</button></div></header>
+<div class="frame"><canvas id="film" width="1280" height="720" role="img" aria-label="左轮按真实 7 Hz 顺时针旋转，右轮按 10 Hz 或 20 Hz 的离散时刻更新。"></canvas>
+<section><div class="transport"><button class="dark" id="play">播放</button><input id="scrub" type="range" min="0" max="719" value="0" aria-label="逐帧定位"><output id="stamp" for="scrub"></output></div>
+<div class="row"><div class="control"><button id="prev">上个样本</button><button id="next">下个样本</button><button id="second">跳至 6 秒</button></div>
+<label><input type="checkbox" id="trace" checked>前次色标与最短弧</label></div></section></div>
+<div class="readout">
+<div class="cell"><span>实际转速</span><b>+7 Hz</b></div><div class="cell"><span>采样频率</span><b id="rate"></b></div><div class="cell"><span>相邻色标最短角差</span><b id="delta"></b></div><div class="cell"><span>表观转速</span><b id="seen"></b></div></div>
+<p id="cue"></p><div class="legend" id="values" style="margin-bottom:16px"></div>
+<footer><div class="exports"><button id="export" class="dark">导出无声 WebM</button><button id="table">逐帧表 CSV</button></div>
+<p id="message" role="status">完整教学共 12 秒。前半段 10 Hz，后半段 20 Hz。可切换为固定频率。</p></footer>
+<details><summary>怎样复算色标的位置？</summary><p>顺时针为正，正上方为零度。每次采样相隔 1 / 采样频率秒，实际转角是 360° × 7 / 采样频率。把它折回 [−180°, 180°) 得到最短有符号角差，再乘采样频率并除以 360°。正好半圈时，两种方向一样短。</p><p>本实验只跟踪一枚红色标记。右边按最近一次样本保持，不对两次采样间的运动插值。完整教学在第 360 帧切换采样档，该时刻正好转完 42 圈。首个样本没有前一枚色标，换档点清除上一档的残影。</p></details></main>
+<script type="application/json" id="config">
+{
+  "hz": 7,
+  "samples": [
+    10,
+    20
+  ],
+  "fps": 60,
+  "frames": 720,
+  "change": 360,
+  "frameSize": [
+    1280,
+    720
+  ],
+  "direction": "clockwise",
+  "zero": "north",
+  "shots": [
+    {
+      "at": 0,
+      "title": "轮辐为什么会倒转？",
+      "cue": "只追踪一个色标。两边是同一只轮子，真实转速始终是每秒 7 圈。"
+    },
+    {
+      "at": 120,
+      "title": "两次拍照之间，转了多少？",
+      "cue": "相隔 0.10 秒，色标向前走了 252°。从相邻的照片看，反向走 108° 也能到达同一点。"
+    },
+    {
+      "at": 240,
+      "title": "更短的那条路，指向反方向",
+      "cue": "按最短角差解释相邻画面，−108° × 10 ÷ 360° = −3 圈/秒。倒转发生在观测里。"
+    },
+    {
+      "at": 360,
+      "title": "把相机换成每秒 20 次",
+      "cue": "真实转速保持 7 Hz。采样间隔缩短到 0.05 秒，色标只向前走了 126°。"
+    },
+    {
+      "at": 480,
+      "title": "这次，短弧也向前",
+      "cue": "126° × 20 ÷ 360° = 7 圈/秒。最短角差与实际运动方向一致。"
+    },
+    {
+      "at": 600,
+      "title": "看清转速，先看采样间隔",
+      "cue": "单一色标每秒转 7 圈。若想凭相邻短弧判方向，每次转角要小于半圈，采样频率需大于 14 Hz。"
+    }
+  ]
+}
+</script><script id="sampler">
+function sampler(D) {
+  const turn = (x) => ((x % 360) + 360) % 360;
+  const short = (degrees) => turn(degrees + 180) - 180;
+  function frame(index, mode = 'auto') {
+    const f = Math.min(D.frames - 1, Math.max(0, Math.round(index)));
+    const rate = mode === 'auto' ? (f < D.change ? D.samples[0] : D.samples[1]) : Number(mode);
+    if (!D.samples.includes(rate)) throw Error('未知采样档');
+    const duration = D.fps / rate,
+      mark = Math.floor(f / duration),
+      taken = mark * duration;
+    const trueStep = (360 * D.hz) / rate,
+      delta = short(trueStep);
+    return {
+      f,
+      time: f / D.fps,
+      rate,
+      duration,
+      mark,
+      taken,
+      theta: turn((360 * D.hz * f) / D.fps),
+      sample: turn(mark * trueStep),
+      previous: mark && !(mode === 'auto' && taken === D.change) ? turn((mark - 1) * trueStep) : null,
+      trueStep,
+      delta,
+      seen: (delta * rate) / 360,
+    };
+  }
+  function rows(mode = 'auto') {
+    const lines = [
+      'frame,seconds,real_hz,sample_hz,real_angle_deg,latest_sample_frame,held_angle_deg,unwrapped_step_deg,short_arc_deg,apparent_hz',
+    ];
+    for (let i = 0; i < D.frames; i++) {
+      const a = frame(i, mode);
+      lines.push(
+        [
+          i,
+          a.time.toFixed(6),
+          D.hz,
+          a.rate,
+          a.theta,
+          a.taken,
+          a.sample,
+          a.trueStep,
+          a.delta,
+          a.seen,
+        ].join(','),
+      );
+    }
+    return lines.join('\n') + '\n';
+  }
+  function ticks(rate) {
+    const lines = ['sample_no,frame,seconds,marker_degrees,short_arc_from_prior_deg'];
+    for (let f = 0; f < D.frames; f += D.fps / rate) {
+      const a = frame(f, String(rate));
+      lines.push([a.mark, f, a.time.toFixed(6), a.sample, f ? a.delta : ''].join(','));
+    }
+    return lines.join('\n') + '\n';
+  }
+  return { turn, short, frame, rows, ticks };
+}
+</script><script>
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($('config').textContent),
+  S = sampler(D),
+  canvas = $('film'),
+  c = canvas.getContext('2d', { alpha: false });
+const ink = '#102c36',
+  muted = '#446575',
+  jade = '#057561',
+  wine = '#a32926',
+  paper = '#f5f3eb',
+  red = '#e45539',
+  gold = '#f4c55f',
+  tau = Math.PI * 2;
+const sign = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x);
+const rad = (deg) => (deg * Math.PI) / 180;
+function txt(t, x, y, size, color = ink, align = 'left', bold = 550, family = 'sans-serif') {
+  c.fillStyle = color;
+  c.textAlign = align;
+  c.textBaseline = 'middle';
+  c.font = bold + ' ' + size + 'px ' + family;
+  c.fillText(String(t), x, y);
+}
+function box(x, y, w, h, color, r = 0) {
+  c.fillStyle = color;
+  if (!r) {
+    c.fillRect(x, y, w, h);
+    return;
+  }
+  c.beginPath();
+  c.roundRect(x, y, w, h, r);
+  c.fill();
+}
+function stroke(x, y, a, b, color, w = 1) {
+  c.beginPath();
+  c.moveTo(x, y);
+  c.lineTo(a, b);
+  c.strokeStyle = color;
+  c.lineWidth = w;
+  c.stroke();
+}
+function disk(x, y, r, col) {
+  c.fillStyle = col;
+  c.beginPath();
+  c.arc(x, y, r, 0, tau);
+  c.fill();
+}
+function ring(x, y, r, col, w = 1) {
+  c.beginPath();
+  c.arc(x, y, r, 0, tau);
+  c.lineWidth = w;
+  c.strokeStyle = col;
+  c.stroke();
+}
+function gradient(x, y, w, h, colors) {
+  const g = c.createLinearGradient(x, y, x + w, y + h);
+  colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+  return g;
+}
+function arrowArc(x, y, r, from, move, col) {
+  const a = rad(from - 90),
+    b = rad(from + move - 90);
+  c.beginPath();
+  c.arc(x, y, r, a, b, move < 0);
+  c.strokeStyle = col;
+  c.lineWidth = 5;
+  c.stroke();
+  c.save();
+  c.translate(x + Math.cos(b) * r, y + Math.sin(b) * r);
+  c.rotate(b + (Math.sign(move) * Math.PI) / 2);
+  c.fillStyle = col;
+  c.beginPath();
+  c.moveTo(8, 0);
+  c.lineTo(-8, 8);
+  c.lineTo(-8, -8);
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+function wheel(x, y, deg, ghost, step, isSample) {
+  const col = isSample ? (step < 0 ? wine : jade) : jade;
+  c.save();
+  c.translate(x, y);
+  disk(0, 6, 135, '#213a3320');
+  disk(0, 0, 134, '#f8f8f2');
+  ring(0, 0, 133, '#bdc8c0', 1.6);
+  for (let k = 0; k < 60; k++) {
+    c.save();
+    c.rotate((k * tau) / 60);
+    stroke(
+      0,
+      -132,
+      0,
+      k % 5 === 0 ? -121 : -127,
+      k % 5 === 0 ? '#253f46' : '#abb8b5',
+      k % 5 === 0 ? 2 : 1,
+    );
+    c.restore();
+  }
+  const metal = gradient(-90, -90, 177, 176, ['#b6c3c1', '#24434d', '#547881', '#183845', '#84999c']);
+  const rim = gradient(-100, -115, 199, 188, ['#abc2c2', '#29454f', '#102e3a', '#476e79', '#142f3a']);
+  disk(0, 0, 113, rim);
+  disk(0, 0, 103, '#1f3740');
+  disk(0, 0, 96, '#dbe5df');
+  ring(0, 0, 109, '#ffffff63', 2);
+  for (let i = 0; i < 8; i++) {
+    c.save();
+    c.rotate(rad(deg + i * 45));
+    c.beginPath();
+    c.moveTo(-12, -15);
+    c.lineTo(-7, -92);
+    c.lineTo(-15, -99);
+    c.lineTo(15, -99);
+    c.lineTo(7, -92);
+    c.lineTo(12, -15);
+    c.closePath();
+    c.fillStyle = metal;
+    c.fill();
+    stroke(-8, -20, -5, -88, '#eff6da5e', 2);
+    c.restore();
+  }
+  disk(0, 0, 34, metal);
+  disk(0, 0, 30, '#25424a');
+  disk(0, 0, 18, rim);
+  disk(0, 0, 12, '#183342');
+  ring(0, 0, 20, '#afc1bd', 1.5);
+  for (let k = 0; k < 6; k++) {
+    const a = rad(deg + 60 * k);
+    disk(25 * Math.cos(a), 25 * Math.sin(a), 2.3, '#cedad1');
+  }
+  if (ghost != null) {
+    c.save();
+    c.rotate(rad(ghost));
+    c.setLineDash([4, 3]);
+    ring(0, -104, 13, '#ffffff', 3);
+    c.restore();
+    disk(105 * Math.sin(rad(ghost)), -105 * Math.cos(rad(ghost)), 7, '#ecf3edad');
+  }
+  c.save();
+  c.rotate(rad(deg));
+  box(-6, -111, 12, 48, red, 2);
+  disk(0, -104, 13, '#fcfff2');
+  disk(0, -104, 10, red);
+  disk(-2, -106, 3.5, '#ffcaa5');
+  c.restore();
+  if (isSample && ghost != null) arrowArc(0, 0, 143, ghost, step, col);
+  if (!isSample) arrowArc(0, 0, 143, deg - 64, 59, jade);
+  stroke(-6, -152, 6, -152, '#496470', 2);
+  c.restore();
+}
+function paint(f, mode = 'auto', trail = true) {
+  const a = S.frame(f, mode);
+  const shot =
+    mode === 'auto' ? D.shots.filter((t) => a.f >= t.at).at(-1) : D.shots[a.rate === 10 ? 2 : 4];
+  const col = a.delta > 0 ? jade : wine;
+  box(0, 0, 1280, 720, paper);
+  for (let x = 16; x < 1280; x += 24) for (let y = 16; y < 720; y += 24) disk(x, y, 0.8, '#233e3f12');
+  box(49, 33, 23, 23, ink, 5);
+  disk(60.5, 44.5, 5.5, gold);
+  txt('转动实验室   /   视觉采样', 84, 45, 17, muted, 'left', 600);
+  txt(
+    'FPS 60     ' + String(a.f + 1).padStart(3, '0') + ' / 720',
+    1229,
+    45,
+    16,
+    muted,
+    'right',
+    600,
+    'monospace',
+  );
+  txt(shot.title, 49, 94, 37, ink, 'left', 740);
+  box(970, 74, 259, 44, '#e4eae1', 22);
+  txt('顺时针为正　·　零点在正上', 1099, 96, 17, muted, 'center', 650);
+  for (const [j, x] of [49, 650].entries()) {
+    const sample = j === 1,
+      tint = sample ? col : jade;
+    box(x, 142, 580, 399, '#dfe5dd', 20);
+    box(x + 1.5, 143.5, 577, 396, '#fefdf6', 19);
+    txt(sample ? '右　/　相机采样' : '左　/　连续运动', x + 24, 176, 19, muted, 'left', 650);
+    txt(sample ? a.rate + ' Hz 采样' : '恒定 7 Hz', x + 554, 176, 18, tint, 'right', 650);
+    wheel(
+      x + 200,
+      357,
+      sample ? a.sample : a.theta,
+      sample && trail ? a.previous : null,
+      sample ? a.delta : 42,
+      sample,
+    );
+    txt(sample ? '表观转速' : '真实转速', x + 381, 264, 18, muted);
+    txt(sample ? sign(a.seen) : '+7', x + 380, 319, 61, tint, 'left', 700, 'Georgia');
+    txt('Hz', x + 466, 327, 25, tint, 'left', 650);
+    stroke(x + 381, 366, x + 549, 366, '#cad7cf', 2);
+    txt(sample ? '采样间隔' : '每帧转角', x + 381, 396, 17, muted);
+    txt(sample ? 1000 / a.rate + ' ms' : '+42°', x + 550, 396, 19, ink, 'right', 650);
+    txt(sample ? '最短角差' : '当前转角', x + 381, 434, 17, muted);
+    txt(
+      sample ? sign(a.delta) + '°' : a.theta + '°',
+      x + 550,
+      434,
+      19,
+      sample ? col : ink,
+      'right',
+      650,
+    );
+    txt(
+      sample ? '采样点 ' + a.mark + '  ·  ' + a.sample + '°' : '色标每秒顺转 7 圈',
+      x + 381,
+      476,
+      16,
+      muted,
+    );
+  }
+  box(49, 560, 1181, 110, ink, 16);
+  for (let i = 0; i < 2; i++) {
+    let r = i ? 20 : 10;
+    txt(
+      r + ' Hz',
+      80 + i * 143,
+      587,
+      17,
+      r === a.rate ? '#ffe08b' : '#a7bcb9',
+      'left',
+      600,
+      'monospace',
+    );
+    if (a.rate === r) box(79 + i * 143, 603, 55, 3, gold);
+  }
+  txt(
+    '实际每次转角  +' + a.trueStep + '°     →     最短角差  ' + sign(a.delta) + '°',
+    1202,
+    589,
+    19,
+    '#f8e9bc',
+    'right',
+    600,
+  );
+  const max = 1120;
+  let size = 23;
+  do {
+    c.font = '500 ' + size + 'px sans-serif';
+    if (c.measureText(shot.cue).width <= max) break;
+    size--;
+  } while (size > 16);
+  txt(shot.cue, 79, 637, size, '#f4faf7', 'left', 500);
+  box(50, 693, 1180, 5, '#c5d1ca', 2);
+  box(50, 693, Math.max(3, (1180 * (a.f + 1)) / D.frames), 5, col, 2);
+  if (mode === 'auto') box(638, 690, 4, 11, ink, 1);
+  return a;
+}
+// Minimal single video track writer for this fixed-duration film.
+// Timecode scale is 1 ms. One cluster starts at each requested key frame.
+const ab = (...a) => new Uint8Array(a);
+function concatenate(xs) {
+  const out = new Uint8Array(xs.reduce((s, x) => s + x.length, 0));
+  let p = 0;
+  for (const x of xs) {
+    out.set(x, p);
+    p += x.length;
+  }
+  return out;
+}
+function unsigned(n, width = 1) {
+  while (n >= Math.pow(256, width)) width++;
+  const p = new Uint8Array(width);
+  for (let j = width - 1; j >= 0; j--) {
+    p[j] = n % 256;
+    n = Math.floor(n / 256);
+  }
+  return p;
+}
+function sizeField(n) {
+  let len = 1;
+  while (n >= Math.pow(2, 7 * len) - 1) len++;
+  const data = unsigned(n, len);
+  data[0] |= 1 << (8 - len);
+  return data;
+}
+function tag(id, content) {
+  let b;
+  if (typeof content === 'string') b = new TextEncoder().encode(content);
+  else if (typeof content === 'number') b = unsigned(content);
+  else if (Array.isArray(content)) b = concatenate(content);
+  else b = content;
+  return concatenate([unsigned(id), sizeField(b.length), b]);
+}
+function webm(encoded) {
+  const header = tag(0x1a45dfa3, [
+    tag(0x4286, 1),
+    tag(0x42f7, 1),
+    tag(0x42f2, 4),
+    tag(0x42f3, 8),
+    tag(0x4282, 'webm'),
+    tag(0x4287, 2),
+    tag(0x4285, 2),
+  ]);
+  const duration = new Uint8Array(8);
+  new DataView(duration.buffer).setFloat64(0, (D.frames * 1000) / D.fps);
+  const info = tag(0x1549a966, [
+    tag(0x2ad7b1, 1000000),
+    tag(0x4d80, 'WheelLab'),
+    tag(0x5741, 'WheelLab'),
+    tag(0x4489, duration),
+  ]);
+  const tracks = tag(
+    0x1654ae6b,
+    tag(0xae, [
+      tag(0xd7, 1),
+      tag(0x73c5, 1),
+      tag(0x83, 1),
+      tag(0x9c, 0),
+      tag(0x86, 'V_VP8'),
+      tag(0x23e383, Math.round(1e9 / D.fps)),
+      tag(0xe0, [tag(0xb0, canvas.width), tag(0xba, canvas.height)]),
+    ]),
+  );
+  const chunks = [info, tracks],
+    points = [];
+  let offset = info.length + tracks.length;
+  for (let i = 0; i < encoded.length; ) {
+    const key = encoded[i];
+    if (!key.key) throw Error('缺少关键帧');
+    const entries = [tag(0xe7, key.t)];
+    points.push(tag(0xbb, [tag(0xb3, key.t), tag(0xb7, [tag(0xf7, 1), tag(0xf1, offset)])]));
+    do {
+      const item = encoded[i++],
+        delta = item.t - key.t;
+      const block = concatenate([ab(0x81, delta >> 8, delta & 255, item.key ? 128 : 0), item.data]);
+      entries.push(tag(0xa3, block));
+    } while (i < encoded.length && !encoded[i].key);
+    const cluster = tag(0x1f43b675, entries);
+    chunks.push(cluster);
+    offset += cluster.length;
+  }
+  chunks.push(tag(0x1c53bb6b, points));
+  return new Blob([header, tag(0x18538067, chunks)], { type: 'video/webm' });
+}
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 45000);
+}
+async function exportMovie() {
+  if (rendering) return;
+  pause();
+  if (!globalThis.VideoEncoder || !globalThis.VideoFrame) {
+    $('message').textContent = '当前浏览器缺少 WebCodecs 编码功能。可观看目录中的成片。';
+    return;
+  }
+  rendering = true;
+  const old = frameN,
+    controls = [...document.querySelectorAll('button,input')];
+  const settings = {
+    codec: 'vp8',
+    width: canvas.width,
+    height: canvas.height,
+    bitrate: 3750000,
+    framerate: D.fps,
+    latencyMode: 'quality',
+    hardwareAcceleration: 'prefer-software',
+  };
+  let enc,
+    problem = null;
+  try {
+    controls.forEach((v) => (v.disabled = true));
+    $('message').textContent = '正在检查本机 VP8 编码支持…';
+    if (!(await VideoEncoder.isConfigSupported(settings)).supported)
+      throw Error('本机缺少 VP8 编码器');
+    const frames = [];
+    enc = new VideoEncoder({
+      output: (chunk) => {
+        const data = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(data);
+        frames.push({ t: Math.round(chunk.timestamp / 1000), key: chunk.type === 'key', data });
+      },
+      error: (e) => (problem = e),
+    });
+    enc.configure(settings);
+    for (let i = 0; i < D.frames; i++) {
+      if (problem) throw problem;
+      paint(i, mode, $('trace').checked);
+      const start = Math.round((i * 1e6) / D.fps);
+      const vf = new VideoFrame(canvas, {
+        timestamp: start,
+        duration: Math.round(((i + 1) * 1e6) / D.fps) - start,
+      });
+      try {
+        enc.encode(vf, { keyFrame: i % 60 === 0 });
+      } finally {
+        vf.close();
+      }
+      if (i % 20 === 0) {
+        $('message').textContent = '本机逐帧生成 ' + (i + 1) + ' / ' + D.frames;
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      while (enc.encodeQueueSize > 10 && !problem) await new Promise((r) => setTimeout(r, 4));
+    }
+    await enc.flush();
+    if (problem) throw problem;
+    if (frames.length !== D.frames || frames.some((x, i) => x.t !== Math.round((i * 1000) / D.fps)))
+      throw Error('帧数或时码异常');
+    const result = webm(frames);
+    download(result, 'sample-rate-' + mode + '.webm');
+    $('message').textContent = '导出完成 · 720 帧，12 秒，VP8 无声视频';
+  } catch (e) {
+    $('message').textContent = '导出停止。' + e.message;
+  } finally {
+    if (enc && enc.state !== 'closed') enc.close();
+    rendering = false;
+    controls.forEach((v) => (v.disabled = false));
+    setFrame(old);
+  }
+}
+let frameN = 0,
+  mode = 'auto',
+  timer = 0,
+  start = 0,
+  rendering = false;
+function setFrame(i) {
+  const a = paint(i, mode, $('trace').checked);
+  frameN = a.f;
+  $('scrub').value = frameN;
+  $('stamp').textContent = a.time.toFixed(3) + ' s · f' + frameN;
+  $('rate').textContent = a.rate + ' Hz';
+  $('seen').textContent = sign(a.seen) + ' Hz';
+  $('seen').style.color = a.seen < 0 ? wine : jade;
+  $('delta').textContent = sign(a.delta) + '°';
+  $('cue').textContent = (
+    mode === 'auto' ? D.shots.filter((t) => a.f >= t.at).at(-1) : D.shots[a.rate === 10 ? 2 : 4]
+  ).cue;
+  $('values').textContent =
+    '实际色标 ' +
+    a.theta +
+    '°　｜　前次 ' +
+    (a.previous === null ? '—' : a.previous + '°') +
+    '　→　采样色标 ' +
+    a.sample +
+    '°　｜　间隔 ' +
+    1000 / a.rate +
+    ' ms';
+  $('prev').disabled = frameN === 0;
+  $('next').disabled = a.taken + a.duration >= D.frames;
+  $('play').textContent = timer ? '暂停' : a.f === D.frames - 1 ? '重播' : '播放';
+}
+function pause() {
+  cancelAnimationFrame(timer);
+  timer = 0;
+  $('play').textContent = frameN === D.frames - 1 ? '重播' : '播放';
+}
+function animate(t) {
+  const f = Math.min(D.frames - 1, Math.floor(((t - start) * D.fps) / 1000));
+  if (f >= D.frames - 1) pause();
+  if (f !== frameN) setFrame(f);
+  if (timer) timer = requestAnimationFrame(animate);
+}
+$('play').onclick = () => {
+  if (rendering) return;
+  if (timer) {
+    pause();
+    return;
+  }
+  if (frameN === D.frames - 1) setFrame(0);
+  start = performance.now() - (frameN * 1000) / D.fps;
+  timer = requestAnimationFrame(animate);
+  $('play').textContent = '暂停';
+};
+for (const b of document.querySelectorAll('[data-rate]'))
+  b.onclick = () => {
+    pause();
+    mode = b.dataset.rate;
+    document
+      .querySelectorAll('[data-rate]')
+      .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    setFrame(frameN);
+    $('message').textContent =
+      mode === 'auto'
+        ? '完整教学，6 秒时切换采样频率。'
+        : '固定 ' + mode + ' Hz，真实转速与时刻保持不变。';
+  };
+$('scrub').oninput = (e) => {
+  pause();
+  setFrame(Number(e.target.value));
+};
+$('trace').onchange = () => setFrame(frameN);
+$('second').onclick = () => {
+  pause();
+  setFrame(D.change);
+};
+$('next').onclick = () => {
+  pause();
+  const a = S.frame(frameN, mode);
+  setFrame(a.taken + a.duration);
+};
+$('prev').onclick = () => {
+  pause();
+  setFrame(S.frame(Math.max(0, frameN - 1), mode).taken);
+};
+$('table').onclick = () =>
+  download(
+    new Blob([S.rows(mode)], { type: 'text/csv;charset=utf-8' }),
+    'sample-rate-' + mode + '.csv',
+  );
+$('export').onclick = exportMovie;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !rendering) pause();
+});
+setFrame(0);
+</script></body></html>
